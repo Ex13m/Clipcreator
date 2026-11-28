@@ -247,6 +247,7 @@
     background:radial-gradient(circle, #fff 0 8%, rgba(255,211,107,.9) 14%, rgba(227,30,36,.5) 30%, transparent 55%), repeating-conic-gradient(rgba(255,230,170,.9) 0 4deg, transparent 4deg 22deg); -webkit-mask-image:radial-gradient(circle, #000 25%, transparent 70%); }
   .gfish { position:absolute; width:151px; height:54px; margin:-27px 0 0 -76px; opacity:0; z-index:4; } .gfish svg { width:100%; height:100%; overflow:visible; } .gfish path { fill:#e8edf5; stroke:#ffd36b; stroke-width:.6; } .gfish svg { filter:drop-shadow(0 0 13px rgba(255,211,107,.9)); }
   .lph { position:absolute; inset:0; opacity:0; overflow:hidden; } .lph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; } #lph2 { opacity:0; }
+  #s-glad .kwide, #s-glad .kshot { display:none; }
   .kwide, .kshot { position:absolute; inset:0; overflow:hidden; } .kshot { opacity:0; z-index:2; } .kcamw { position:absolute; inset:0; } .kst { position:absolute; inset:0; width:100%; height:100%; }
   .kline { fill:none; stroke:rgba(240,240,240,.85); stroke-width:1.4; } .kline2 { stroke-width:3; } .ksplash { fill:none; stroke:#e8f4ff; stroke-width:2.5; opacity:0; }
   .kshim path { stroke:rgba(255,255,255,.45); stroke-width:3; stroke-linecap:round; } .krays path { fill:rgba(190,235,255,.18); } .kweed { fill:none; stroke:#2f6b3a; stroke-width:14; stroke-linecap:round; } .kbub circle { fill:none; stroke:rgba(220,245,255,.8); stroke-width:3; opacity:0; }
@@ -402,7 +403,8 @@
       <div class="mega" id="hk-t"><div class="ln"><span>Rybaření,</span></div><div class="ln red"><span>jak ho neznáš.</span></div></div></section>
   <section id="s-what" class="clip" data-start="7.193" data-duration="12.224" data-track-index="2"><div class="ph" id="wh_0" style="background-image:url(assets/photos/p9502.jpg); background-position:50% 40%"></div><div class="ph" id="wh_1" style="background-image:url(assets/photos/p86408.jpg); background-position:55% 35%"></div><div class="ph" id="wh_2" style="background-image:url(assets/photos/p9511.jpg); background-position:50% 55%"></div><div class="pho"></div>
       <div class="blk lft" id="wh-h"><div class="kick"><i></i>Trout Area</div><h1><span>Moderní</span><span class="red">přívlač</span></h1><p>Sportovní disciplína z Japonska. Lov pstruhů a sivenů na menších, dobře zarybněných stojatých vodách.</p></div></section>
-  <section id="s-glad" class="clip" data-start="18.617" data-duration="12.201" data-track-index="2"><div class="kwide" id="kwide"><div class="kcamw" id="kcamw"><svg class="kst" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs>
+  <div class="flyw" id="dlw"><video id="dlv" class="clip fly" src="assets/vid/duel.mp4" muted playsinline data-start="18.617" data-duration="12.201" data-track-index="3"></video></div>
+  <section id="s-glad" class="clip" data-start="18.617" data-duration="12.201" data-track-index="2"><div class="flyo lflyo"></div><div class="kwide" id="kwide"><div class="kcamw" id="kcamw"><svg class="kst" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs>
         <linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1e42"/><stop offset="1" stop-color="#3b6ea8"/></linearGradient>
         <linearGradient id="kwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fc0"/><stop offset="1" stop-color="#17406e"/></linearGradient></defs>
       <rect width="1600" height="900" fill="url(#ksky)"/>
@@ -635,6 +637,8 @@
   tl.fromTo("#wh-h", {"opacity":1}, {"immediateRender":false,"opacity":0,"duration":0.3,"ease":"power2.in"}, 18.717);
   tl.set("#s-glad", {visibility:"hidden"}, 0); tl.set("#s-glad", {visibility:"visible"}, 18.617); tl.set("#s-glad", {visibility:"hidden"}, 30.818);
   tl.fromTo("#s-glad", {opacity:0, scale:1.03}, {opacity:1, scale:1, duration:0.80, ease:"sine.inOut", immediateRender:false}, 18.617);
+  tl.fromTo("#dlv", {"opacity":0}, {"opacity":1,"duration":0.4}, 18.617);
+  tl.fromTo("#dlv", {"opacity":1}, {"immediateRender":false,"opacity":0,"duration":0.4}, 30.418);
   tl.fromTo("#kg0", {"opacity":0,"y":60}, {"opacity":1,"y":0,"duration":0.6,"ease":"back.out(1.6)"}, 19.167);
   tl.fromTo("#kb0", {"y":0}, {"y":-3,"duration":0.476,"ease":"sine.inOut","yoyo":true,"repeat":23}, 19.217);
   tl.fromTo("#ka0", {"rotation":0}, {"rotation":-55,"duration":0.3,"ease":"power2.out","svgOrigin":"118 112"}, 19.817);

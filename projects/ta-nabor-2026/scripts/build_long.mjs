@@ -146,13 +146,16 @@ function build(W, H, file) {
         <g id="krh"><path d="M0 0 L0 -190" stroke="#333" stroke-width="22" stroke-linecap="round"/><ellipse cx="0" cy="-200" rx="26" ry="38" fill="#c99a5b" stroke="#333" stroke-width="6"/></g></g>
       <path d="M640 590 Q700 560 760 585 Q790 610 760 640 Q720 650 680 630 Z" fill="#f1c7a0"/>
     </svg><div class="kcam"><i></i>${nb('DETAIL – NAVIJÁK')}</div>`;
-    scene(id, a, b, `<div class="kwide" id="kwide"><div class="kcamw" id="kcamw">${WIDE}</div></div>
+    const preD = `<div class="flyw" id="dlw"><video id="dlv" class="clip fly" src="assets/vid/duel.mp4" muted playsinline data-start="${(a - 0.4).toFixed(3)}" data-duration="${len(a - 0.4, b + 0.4)}" data-track-index="3"></video></div>`;
+    scene(id, a, b, `<div class="flyo lflyo"></div><div class="kwide" id="kwide"><div class="kcamw" id="kcamw">${WIDE}</div></div>
       <div class="kshot" id="kun">${UNDER}</div><div class="kshot" id="kre">${REEL}</div><i class="kflash" id="kflash"></i>
       <div class="ghud" id="ghud">${F.map(([av, nm], i) => `<div class="gp${i} gpl" id="gp${i}"><span class="gav" style="background-image:url(assets/av/${av}.jpg)"></span><div><b>${nm}</b><small>${nb('počet ryb')}</small></div><em id="gs${i}">0</em></div>`).join('')}
         <div class="gclk"><svg viewBox="0 0 100 100"><circle class="cb" cx="50" cy="50" r="44"/><circle class="cf" id="gck" cx="50" cy="50" r="44" pathLength="1"/></svg><span id="gckt">20:00</span></div></div>
       <div class="gtt" id="gtt">${kick('Souboj jeden na jednoho')}<h2><span>${nb('20 minut. Kdo uloví víc, vyhrává.')}</span></h2></div>
       <div class="gwin" id="gwin"><b>Výhra</b><em>+3</em></div>
-      <div class="gleg" id="gleg"><span>výhra <b>3 b.</b></span><span>remíza s úlovkem <b>2 b.</b></span><span>remíza 0:0 <b>1 b.</b></span><span>prohra <b>0 b.</b></span></div>`);
+      <div class="gleg" id="gleg"><span>výhra <b>3 b.</b></span><span>remíza s úlovkem <b>2 b.</b></span><span>remíza 0:0 <b>1 b.</b></span><span>prohra <b>0 b.</b></span></div>`, preD);
+    T0('#dlv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4);
+    T('#dlv', { opacity: 1 }, { opacity: 0, duration: 0.4 }, b);
     const R = (k) => a + k, cut = (t) => T('#kflash', { opacity: 0.5 }, { opacity: 0, duration: 0.14, ease: 'power1.out' }, t);
     // --- KAMERA 1: celek břehu, dva rybáři nahodí
     [0, 1].forEach((i) => { T0(`#kg${i}`, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.6)' }, R(0.15 + i * 0.2));
@@ -925,6 +928,7 @@ function build(W, H, file) {
     background:radial-gradient(circle, #fff 0 8%, rgba(255,211,107,.9) 14%, rgba(227,30,36,.5) 30%, transparent 55%), repeating-conic-gradient(rgba(255,230,170,.9) 0 4deg, transparent 4deg 22deg); -webkit-mask-image:radial-gradient(circle, #000 25%, transparent 70%); }
   .gfish { position:absolute; width:${px(14)}; height:${px(5)}; margin:${px(-2.5)} 0 0 ${px(-7)}; opacity:0; z-index:4; } .gfish svg { width:100%; height:100%; overflow:visible; } .gfish path { fill:#e8edf5; stroke:#ffd36b; stroke-width:.6; } .gfish svg { filter:drop-shadow(0 0 ${px(1.2)} rgba(255,211,107,.9)); }
   .lph { position:absolute; inset:0; opacity:0; overflow:hidden; } .lph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; } #lph2 { opacity:0; }
+  #s-glad .kwide, #s-glad .kshot { display:none; }
   .kwide, .kshot { position:absolute; inset:0; overflow:hidden; } .kshot { opacity:0; z-index:2; } .kcamw { position:absolute; inset:0; } .kst { position:absolute; inset:0; width:100%; height:100%; }
   .kline { fill:none; stroke:rgba(240,240,240,.85); stroke-width:1.4; } .kline2 { stroke-width:3; } .ksplash { fill:none; stroke:#e8f4ff; stroke-width:2.5; opacity:0; }
   .kshim path { stroke:rgba(255,255,255,.45); stroke-width:3; stroke-linecap:round; } .krays path { fill:rgba(190,235,255,.18); } .kweed { fill:none; stroke:#2f6b3a; stroke-width:14; stroke-linecap:round; } .kbub circle { fill:none; stroke:rgba(220,245,255,.8); stroke-width:3; opacity:0; }
