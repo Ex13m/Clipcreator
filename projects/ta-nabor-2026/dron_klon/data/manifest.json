@@ -1,0 +1,40 @@
+{
+ "ponds": {
+  "velky_sportak_big": {
+   "water_level_used_m_bpv": 105.71,
+   "bbox_utm": [
+    608426.0,
+    5751776.5,
+    608523.5,
+    5751815.0
+   ]
+  },
+  "maly_sportacek_small_HERO": {
+   "water_level_used_m_bpv": 105.72,
+   "bbox_utm": [
+    608116.5,
+    5751756.0,
+    608316.0,
+    5751799.5
+   ]
+  },
+  "north_pond_bozi_voda": {
+   "water_level_used_m_bpv": 108.0,
+   "bbox_utm": [
+    607814.0,
+    5752174.0,
+    607815.0,
+    5752175.0
+   ]
+  },
+  "hatchery_rearing_ponds": {
+   "water_level_used_m_bpv": 105.72,
+   "bbox_utm": [
+    608327.5,
+    5751792.5,
+    608406.5,
+    5751819.5
+   ]
+  }
+ }
+}

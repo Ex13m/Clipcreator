@@ -546,9 +546,10 @@ function build(W, H, file) {
   // ===================== 7c) NAŠE REVÍRY: Líheň Liběchov (přelet dronem) + Kolorowe Pstrągi, Klonówiec PL (3D přelet nad satelitní mapou) =====================
   {
     const id = 's-lakes', a = BAR(BARS.lakes[0]), b = BAR(BARS.lakes[1]), m = a + 4.4;
-    const pre = `<div class="flyw" id="flyw"><video id="fly0" class="clip fly" src="assets/vid/flyover.mp4" muted playsinline data-start="${(a - 0.4).toFixed(3)}" data-duration="${len(a - 0.4, Math.min(m + 0.4, a + 3.6))}" data-track-index="3"></video></div>`;
+    const pre = `<div class="flyw" id="flyw"><video id="fly0" class="clip fly" src="assets/vid/flyover.mp4" muted playsinline data-start="${(a - 0.4).toFixed(3)}" data-duration="${len(a - 0.4, Math.min(m + 0.4, a + 3.6))}" data-track-index="3"></video>
+      <video id="fly1" class="clip fly" src="assets/vid/flyover_klonowiec.mp4" muted playsinline data-start="${(m - 0.4).toFixed(3)}" data-duration="${len(m - 0.4, Math.min(b + 0.4, m - 0.4 + 10.9))}" data-track-index="4"></video></div>`;
     scene(id, a, b, `<div class="lb1" id="lb1"><img class="lstill" src="assets/sat_libechov.jpg" alt=""></div>
-      <div class="sat3d" id="sat3d"><div class="satp" id="satp"><img src="assets/sat_klonowiec.jpg" alt=""><i class="pin" id="kpin"><b>Kolorowe Pstrągi</b></i></div></div><div class="flyo"></div>
+<div class="flyo lflyo"></div>
       <div class="blk lkh" id="lkh">${kick('Naše revíry')}<h2><span>${nb('Závodíme doma i v zahraničí.')}</span></h2></div>
       <div class="lcard lc0" id="lc0"><span class="flag cz"></span><div><b>Líheň Liběchov</b><small>Česko · ${nb('sportovní rybník Malý Sporťáček')}</small></div><span class="plc sm"><img src="assets/partners/libechov.png" alt=""></span></div>
       <div class="lcard lc1" id="lc1"><span class="flag pl"></span><div><b>Kolorowe Pstrągi</b><small>${nb('Polsko · Łowisko Klonówiec u Lešna')}</small></div><span class="plc sm"><img src="assets/partners/klonowiec.png" alt=""></span></div>
@@ -560,10 +561,9 @@ function build(W, H, file) {
     T0('#lb1 img', { scale: 1.05, rotation: 0 }, { scale: 1.35, rotation: 6, duration: len(a + 3.4, m + 0.5), ease: 'none' }, a + 3.4);
     T0('#lc0', { opacity: 0, x: -10 * u }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, a + 1.4);
     T('#lc0', { opacity: 1 }, { opacity: 0, duration: 0.4 }, m);
-    // 3D přelet: kamera klesá a letí nad rybníky Kolorowe Pstrągi, mírná zatáčka
-    T0('#sat3d', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'sine.inOut' }, m - 0.3);
-    T0('#satp', { rotationX: 30, rotationZ: -18, scale: 0.4, y: 0 }, { rotationX: 60, rotationZ: 10, scale: 1.05, y: 6 * u, duration: len(m - 0.3, b + 0.4), ease: 'power1.inOut' }, m - 0.3);
-    T0('#kpin', { opacity: 0, y: -6 * u }, { opacity: 1, y: 0, duration: 0.5, ease: 'back.out(2)' }, m + 1.4);
+    // 3D přelet nad Kolorowe Pstrągi (dron/mesh z ortofota + DSM geoportal.gov.pl, stejná technika jako Liběchov)
+    T0('#fly1', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'sine.inOut' }, m - 0.4);
+    T('#lb1', { opacity: 1 }, { opacity: 0, duration: 0.5 }, m - 0.2);
     T0('#lc1', { opacity: 0, x: 10 * u }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, m + 0.6);
     T0('#lmap', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, m + 1.0);
     T0('#lroute', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, m + 1.2);
@@ -926,7 +926,7 @@ function build(W, H, file) {
   .pdf { position:absolute; right:${px(1)}; top:${px(1)}; background:var(--red); color:#fff; border-radius:${px(0.6)}; padding:${px(0.3)} ${px(0.9)}; font:900 ${px(1.6)} Montserrat; font-style:normal; }
   /* partneři */
   .flyw { position:absolute; inset:0; overflow:hidden; } .fly { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; filter:saturate(1.15) brightness(.95); }
-  .flyo { position:absolute; inset:0; background:radial-gradient(75% 70% at 50% 55%, rgba(5,13,34,.35), rgba(5,13,34,.82)); }
+  .flyo { position:absolute; inset:0; background:radial-gradient(75% 70% at 50% 55%, rgba(5,13,34,.35), rgba(5,13,34,.82)); } .lflyo { background:linear-gradient(180deg, rgba(5,13,34,.6) 0%, rgba(5,13,34,0) 35%, rgba(5,13,34,0) 65%, rgba(5,13,34,.55) 100%); }
   .pmain { position:absolute; left:0; right:0; top:${px(32)}; display:flex; flex-direction:column; align-items:center; gap:${px(1.6)}; }
   .pmain small { font:800 ${px(2.6)} Montserrat; text-transform:uppercase; letter-spacing:.16em; color:var(--gold); opacity:0; }
   .pmain .crsc { opacity:0; } .pmain .crsc img { width:${px(52)}; }

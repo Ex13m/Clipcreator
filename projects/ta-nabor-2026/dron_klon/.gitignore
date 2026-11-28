@@ -1,0 +1,7 @@
+mesh/node_modules/
+mesh/tmp/
+mesh/build/
+data/*.tif
+data/orto_*.jpg
+data/orto_core_6400_nowires.png
+data/water_labels.png
