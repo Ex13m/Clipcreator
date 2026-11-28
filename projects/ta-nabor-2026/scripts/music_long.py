@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 g = json.load(open('03_MUSIC/suno_track.beats.json'))
 D = g['downbeats']; DUR_IN = g['duration']
-SEG = [(68, 72), (18, 115), (116, None)]
+SEG = [(68, 72), (18, 115), (106, 115), (115, None)]
 XF = 0.25
 outdb, parts, t = [], [], 0.0
 for s, e in SEG:
@@ -30,7 +30,7 @@ print('DUR', DUR, 'bars', len(outdb))
 BAR = lambda n: outdb[n] if n < len(outdb) else outdb[-1] + (n - len(outdb) + 1) * (outdb[-1] - outdb[-2])
 # VO: (soubor, takt, offset s)
 VO = [('s00', 2, 0.05), ('s01', 4, 0.5), ('s02', 10, 0.6), ('s03', 24, 0.6), ('s04', 30, 0.5), ('s05', 35, 0.6), ('s06', 42, 0.4), ('s07', 50, 0.5),
-      ('s08', 54, 0.6), ('s09', 62, 0.4), ('s14', 66, 0.5), ('s10', 76, 0.6), ('s11', 83, 0.6), ('s15', 89, 0.4), ('s12', 94, 0.3), ('s16', 94, 3.6), ('s13', 101, 0.6)]
+      ('s08', 54, 0.6), ('s09', 62, 0.4), ('s14', 66, 0.5), ('s10', 76, 0.6), ('s11', 83, 0.6), ('s15', 89, 0.4), ('s12', 94, 0.3), ('s17', 98, 0.5), ('s16', 106, 0.4), ('s13', 112, 0.6)]
 def vdur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 args, fl, prev = ['-i', 'proto/assets/track_long.wav'], [], None
 for i, (f, b, o) in enumerate(VO):
