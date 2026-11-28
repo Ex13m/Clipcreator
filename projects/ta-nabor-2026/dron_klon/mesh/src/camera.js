@@ -6,9 +6,9 @@ import * as THREE from 'three';
 export const DEFAULT_PATH = {
   // UTM 33N E, N, H (m Bpv). Flies SSW (bearing ~200 deg) along the big pond's west shore.
   // Klonówiec (Kolorowe Pstrągi): přílet od jihu přes pole k rybníkům, ~95 → 50 m nad terénem (terén ~106 m n. m.)
-  pts: [[608150.0, 5751330.0, 215.0], [608190.0, 5751520.0, 188.0], [608214.0, 5751690.0, 158.0]],
-  tgtStart: [608240.0, 5751830.0, 106.0],
-  tgtEnd: [608214.0, 5751782.0, 105.7],
+  pts: [[608195.0, 5751330.0, 215.0], [608232.0, 5751520.0, 188.0], [608254.0, 5751690.0, 158.0]],
+  tgtStart: [608270.0, 5751830.0, 106.0],
+  tgtEnd: [608255.0, 5751780.0, 105.7],   // rybník č. 2 (závodní)
   duration: 329 / 30,
   // speed profile v(u) ~ 1 + a*sin(pi u) - b*u^2  (gentle ease-in peak, ease-out towards the pond)
   va: 0.20, vb: 0.38,
