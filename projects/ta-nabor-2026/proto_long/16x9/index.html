@@ -292,7 +292,7 @@
   .pdf { position:absolute; right:11px; top:11px; background:var(--red); color:#fff; border-radius:6px; padding:3px 10px; font:900 17px Montserrat; font-style:normal; }
   /* partneři */
   .flyw { position:absolute; inset:0; overflow:hidden; } .fly { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; filter:saturate(1.15) brightness(.95); }
-  .flyo { position:absolute; inset:0; background:radial-gradient(75% 70% at 50% 55%, rgba(5,13,34,.35), rgba(5,13,34,.82)); }
+  .flyo { position:absolute; inset:0; background:radial-gradient(75% 70% at 50% 55%, rgba(5,13,34,.35), rgba(5,13,34,.82)); } .lflyo { background:linear-gradient(180deg, rgba(5,13,34,.6) 0%, rgba(5,13,34,0) 35%, rgba(5,13,34,0) 65%, rgba(5,13,34,.55) 100%); }
   .pmain { position:absolute; left:0; right:0; top:346px; display:flex; flex-direction:column; align-items:center; gap:17px; }
   .pmain small { font:800 28px Montserrat; text-transform:uppercase; letter-spacing:.16em; color:var(--gold); opacity:0; }
   .pmain .crsc { opacity:0; } .pmain .crsc img { width:562px; }
@@ -540,9 +540,10 @@
   <section id="s-crs" class="clip" data-start="177.976" data-duration="8.369" data-track-index="2"><div class="ph" id="cs_0" style="background-image:url(assets/photos/p86415.jpg); background-position:50% 40%"></div><div class="ph" id="cs_1" style="background-image:url(assets/photos/p9926.jpg); background-position:50% 35%"></div><div class="pho"></div><div class="crbg"></div><i class="cring" id="cring"></i>
       <div class="pmain" id="pmain"><small>Hlavní partner</small><span class="crsc"><img src="assets/crs.png" alt="Český rybářský svaz"></span></div>
       <div class="orgs" id="orgs"><small>Svazy a ligy, kam jezdíme</small><div class="orow"><div class="org" id="og0"><span class="plc"><img src="assets/lg_fips.png" alt=""></span><b>FIPSed</b><em>mistrovství světa</em></div><div class="org" id="og1"><span class="plc"><img src="assets/lg_atlas.png" alt=""></span><b>ATLAS</b><em>týmový World Cup</em></div><div class="org" id="og2"><span class="plc"><img src="assets/lg_hb.png" alt=""></span><b>H-Battle</b><em>evropský pohár HB</em></div></div></div></section>
-  <div class="flyw" id="flyw"><video id="fly0" class="clip fly" src="assets/vid/flyover.mp4" muted playsinline data-start="185.545" data-duration="4" data-track-index="3"></video></div>
+  <div class="flyw" id="flyw"><video id="fly0" class="clip fly" src="assets/vid/flyover.mp4" muted playsinline data-start="185.545" data-duration="4" data-track-index="3"></video>
+      <video id="fly1" class="clip fly" src="assets/vid/flyover_klonowiec.mp4" muted playsinline data-start="189.945" data-duration="10.9" data-track-index="4"></video></div>
   <section id="s-lakes" class="clip" data-start="185.545" data-duration="15.963" data-track-index="2"><div class="lb1" id="lb1"><img class="lstill" src="assets/sat_libechov.jpg" alt=""></div>
-      <div class="sat3d" id="sat3d"><div class="satp" id="satp"><img src="assets/sat_klonowiec.jpg" alt=""><i class="pin" id="kpin"><b>Kolorowe Pstrągi</b></i></div></div><div class="flyo"></div>
+<div class="flyo lflyo"></div>
       <div class="blk lkh" id="lkh"><div class="kick"><i></i>Naše revíry</div><h2><span>Závodíme doma i v zahraničí.</span></h2></div>
       <div class="lcard lc0" id="lc0"><span class="flag cz"></span><div><b>Líheň Liběchov</b><small>Česko · sportovní rybník Malý Sporťáček</small></div><span class="plc sm"><img src="assets/partners/libechov.png" alt=""></span></div>
       <div class="lcard lc1" id="lc1"><span class="flag pl"></span><div><b>Kolorowe Pstrągi</b><small>Polsko · Łowisko Klonówiec u Lešna</small></div><span class="plc sm"><img src="assets/partners/klonowiec.png" alt=""></span></div>
@@ -1769,9 +1770,8 @@
   tl.fromTo("#lb1 img", {"scale":1.05,"rotation":0}, {"scale":1.35,"rotation":6,"duration":1.5,"ease":"none"}, 189.345);
   tl.fromTo("#lc0", {"opacity":0,"x":-108}, {"opacity":1,"x":0,"duration":0.6,"ease":"expo.out"}, 187.345);
   tl.fromTo("#lc0", {"opacity":1}, {"immediateRender":false,"opacity":0,"duration":0.4}, 190.345);
-  tl.fromTo("#sat3d", {"opacity":0}, {"opacity":1,"duration":0.6,"ease":"sine.inOut"}, 190.045);
-  tl.fromTo("#satp", {"rotationX":30,"rotationZ":-18,"scale":0.4,"y":0}, {"rotationX":60,"rotationZ":10,"scale":1.05,"y":64.80000000000001,"duration":11.463,"ease":"power1.inOut"}, 190.045);
-  tl.fromTo("#kpin", {"opacity":0,"y":-64.80000000000001}, {"opacity":1,"y":0,"duration":0.5,"ease":"back.out(2)"}, 191.745);
+  tl.fromTo("#fly1", {"opacity":0}, {"opacity":1,"duration":0.6,"ease":"sine.inOut"}, 189.945);
+  tl.fromTo("#lb1", {"opacity":1}, {"immediateRender":false,"opacity":0,"duration":0.5}, 190.145);
   tl.fromTo("#lc1", {"opacity":0,"x":108}, {"opacity":1,"x":0,"duration":0.6,"ease":"expo.out"}, 190.945);
   tl.fromTo("#lmap", {"opacity":0,"scale":0.8}, {"opacity":1,"scale":1,"duration":0.5,"ease":"back.out(2)"}, 191.345);
   tl.fromTo("#lroute", {"strokeDashoffset":1}, {"strokeDashoffset":0,"duration":1.2,"ease":"power2.inOut"}, 191.545);
