@@ -87,20 +87,18 @@ function build(W, H, file) {
     outT('#wh-h', b);
   }
 
-  // ===================== 2a) SOUBOJ JAKO GLADIÁTOŘI: dva kreslení rybáři se zhmotní z hologramu, šermují pruty a podběráky; úspěšný výpad = ryba na straně vítěze =====================
+  // ===================== 2a) SOUBOJ 1 NA 1 – kreslený 2D lov, různé kamery: celek břehu → podvodní kamera (záběr) → detail navijáku → vyvádění a podběrák, skóre =====================
   {
     const id = 's-glad', a = BAR(BARS.glad[0]), b = BAR(BARS.glad[1]);
     const F = [['a08', 'Dominik Švub', '#2a5bd6', '#13306e', false], ['a21', 'Miroslav Kučera', '#e31e24', '#6e1014', true]];
-    const FH = 80 * u, FW = (FH * 340) / 320;
-    const WIN = [0, 1, 0, 0, 1, 0], LT = [4.5, 6.5, 8.5, 10.5, 12.5, 14.5].map((k) => a + BEAT * k);
-    const fishSvg = `<svg viewBox="0 0 120 40"><path d="${TAIL}"/><path d="${REAR}"/><path d="${FRONT}"/></svg>`;
-    // kreslený rybář (bokem, čelem doprava): nohy, dres, hlava s kšiltovkou a brýlemi, přední ruka s přívlačovým prutem a navijákem, zadní ruka s podběrákem
-    const angler = (i, ids) => { const [, , jc, cap, beard] = F[i], I = (n) => (ids ? ` id="${n}${i}"` : '');
-      return `<svg viewBox="0 0 340 320" class="ang">
-        <g${I('fb')}>
-          <g${I('fn')}><path d="M96 110 L70 146 L80 152 L104 120Z" fill="${jc}"/><path d="M72 146 L62 186 L72 189 L82 150Z" fill="#f1c7a0"/><circle cx="67" cy="190" r="6" fill="#f1c7a0"/>
+    const fishP = (cls = '') => `<path class="kf1 ${cls}" d="${TAIL}"/><path class="kf1 ${cls}" d="${REAR}"/><path class="kf2 ${cls}" d="${FRONT}"/><path d="M20 18.6 L112 19.6" stroke="#e9779a" stroke-width="2.6" opacity=".75"/><circle cx="104" cy="17" r="1.6" fill="#111"/>`;
+    // kreslený rybář bokem (čelem doprava), prut se šňůrou a splávkem/nástrahou na hladině, ryba na konci šňůry (skrytá), podběrák s rybou (skrytá)
+    const angler = (i) => { const [, , jc, cap, beard] = F[i];
+      return `<g id="kb${i}">
+          <g id="kn${i}"><path d="M96 110 L70 146 L80 152 L104 120Z" fill="${jc}"/><path d="M72 146 L62 186 L72 189 L82 150Z" fill="#f1c7a0"/><circle cx="67" cy="190" r="6" fill="#f1c7a0"/>
             <path d="M67 190 L150 222" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/><path d="M150 222 L160 226" stroke="#ffd36b" stroke-width="5"/>
             <ellipse cx="185" cy="232" rx="27" ry="17" fill="rgba(200,220,240,.18)" stroke="#2b2b2b" stroke-width="3.5"/>
+            <g id="knf${i}" opacity="0"><g transform="translate(160 224) scale(.42)">${fishP()}</g></g>
             <path d="M162 226 L208 238 M166 220 L206 246 M172 216 L198 248 M182 215 L190 249 M160 234 L210 230 M164 242 L206 222" stroke="rgba(30,30,30,.45)" stroke-width="1.2"/></g>
           <path d="M88 200 L80 262 L74 300 L96 300 L100 262 L106 200 Z" fill="#1a2550"/><path d="M112 200 L122 258 L132 300 L154 300 L140 256 L130 200 Z" fill="#1f2b5c"/>
           <path d="M70 296 h30 v12 h-34 q0-8 4-12Z" fill="#111"/><path d="M130 296 h28 q8 4 8 12 h-36Z" fill="#111"/>
@@ -109,79 +107,120 @@ function build(W, H, file) {
           <circle cx="108" cy="74" r="22" fill="#f1c7a0"/>${beard ? '<path d="M90 78 Q92 102 110 102 Q128 102 130 80 Q124 92 110 92 Q96 92 90 78Z" fill="#5b3a22"/>' : ''}
           <path d="M86 70 Q88 46 110 46 Q131 46 132 66 Z" fill="${cap}"/><path d="M124 62 Q146 60 154 68 Q138 71 126 70Z" fill="${cap}"/><rect x="104" y="52" width="10" height="7" rx="2" fill="#fff" opacity=".85"/>
           <path d="M108 71 h24 v7 q-12 5 -24 0 Z" fill="#111"/><path d="M112 72 h8" stroke="#7fd0ff" stroke-width="1.5" opacity=".8"/>
-          <g${I('fa')}><path d="M112 108 L148 140 L142 150 L108 120 Z" fill="${jc}"/><path d="M144 138 L176 150 L172 160 L140 150 Z" fill="#f1c7a0"/>
+          <g id="ka${i}"><path d="M112 108 L148 140 L142 150 L108 120 Z" fill="${jc}"/><path d="M144 138 L176 150 L172 160 L140 150 Z" fill="#f1c7a0"/>
             <path d="M166 162 L186 150" stroke="#c99a5b" stroke-width="7" stroke-linecap="round"/><path d="M184 151 Q262 104 334 72" stroke="#1d1d1d" stroke-width="2.6" fill="none" stroke-linecap="round"/>
             <circle cx="214" cy="133" r="2.6" fill="none" stroke="#999" stroke-width="1.2"/><circle cx="250" cy="111" r="2.2" fill="none" stroke="#999" stroke-width="1.1"/><circle cx="290" cy="91" r="1.8" fill="none" stroke="#999" stroke-width="1"/>
             <circle cx="176" cy="167" r="8" fill="#c8ccd4" stroke="#333" stroke-width="2"/><circle cx="176" cy="167" r="3" fill="#e31e24"/><circle cx="178" cy="154" r="6" fill="#f1c7a0"/>
-            <circle cx="334" cy="72" r="3" fill="#ffd36b"/></g>
-        </g></svg>`; };
-    scene(id, a, b, `${photos('gl', [9526, 9704], a, b, { op: 0.32 })}<div class="arena" id="arena"><i class="spot s0"></i><i class="spot s1"></i><div class="gvs" id="gvs">VS</div>
-      ${F.map((_, i) => `<div class="gf gf${i}" id="gf${i}" style="width:${FW.toFixed(0)}px; height:${FH.toFixed(0)}px"><i class="hpad" id="hp${i}"></i><i class="hbeam" id="hb${i}"></i>
-        <div class="gfi" id="gfi${i}"><div class="gcol" id="gc${i}">${angler(i, true)}</div><div class="ghol" id="gh${i}">${angler(i, false)}<i class="scan" id="sc${i}"></i></div></div></div>`).join('')}
-      <i class="clash" id="clash"></i>
-      ${WIN.map((w, k) => `<div class="gfish" id="gfs${k}">${fishSvg}</div>`).join('')}</div>
+            <path id="kl${i}" class="kline" d="M334 72 Q420 66 473 136" pathLength="1"/>
+            <ellipse id="ksp${i}" class="ksplash" cx="473" cy="138" rx="18" ry="5"/>
+            <g id="kfl${i}"><circle cx="473" cy="134" r="5" fill="#e31e24"/><path d="M468 134 a5 5 0 0 0 10 0Z" fill="#fff"/></g>
+            <g id="khf${i}" opacity="0"><g transform="translate(473 136) rotate(-90) translate(-117 -20) scale(1.1)">${fishP()}</g></g></g>
+        </g>`; };
+    const AX = [[120, 500, 1.1], [1480, 500, -1.1]];
+    const WIDE = `<svg class="kst" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs>
+        <linearGradient id="ksky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1e42"/><stop offset="1" stop-color="#3b6ea8"/></linearGradient>
+        <linearGradient id="kwat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d8fc0"/><stop offset="1" stop-color="#17406e"/></linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#ksky)"/>
+      <path d="M0 430 Q120 360 240 420 Q330 350 450 410 Q560 340 690 405 Q800 345 930 410 Q1040 350 1160 408 Q1280 340 1400 405 Q1500 360 1600 400 V500 H0Z" fill="#14304f"/>
+      <path d="M0 455 Q200 420 400 450 Q600 425 800 452 Q1000 428 1200 450 Q1400 425 1600 450 V520 H0Z" fill="#1d4466"/>
+      <rect y="470" width="1600" height="300" fill="url(#kwat)"/>
+      <g class="kshim" id="kshim">${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<path d="M${100 + k * 190} ${500 + (k % 3) * 70} h${60 + (k % 4) * 25}"/>`).join('')}</g>
+      <path d="M0 745 Q400 725 800 742 Q1200 728 1600 745 V900 H0Z" fill="#2f6b3a"/><path d="M0 790 Q400 770 800 788 Q1200 772 1600 790 V900 H0Z" fill="#245a2f"/>
+      ${AX.map(([x, y, s], i) => `<g transform="translate(${x} ${y}) scale(${s} ${Math.abs(s)})"><g id="kg${i}">${angler(i)}</g></g>`).join('')}
+    </svg>`;
+    const UNDER = `<svg class="kst" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs>
+        <linearGradient id="kuw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7896"/><stop offset=".55" stop-color="#0d3e5e"/><stop offset="1" stop-color="#051a2c"/></linearGradient></defs>
+      <rect width="1600" height="900" fill="url(#kuw)"/>
+      <g class="krays" id="krays"><path d="M300 0 L420 0 L260 900 L60 900Z"/><path d="M700 0 L780 0 L760 900 L560 900Z"/><path d="M1150 0 L1260 0 L1420 900 L1200 900Z"/></g>
+      <path d="M0 820 Q200 790 420 815 Q700 780 980 812 Q1260 785 1600 810 V900 H0Z" fill="#2c3a2a"/>
+      ${[[180, 820, 1], [260, 815, -1], [1320, 812, 1], [1400, 818, -1]].map(([x, y, d], k) => `<path class="kweed" id="kwd${k}" d="M${x} ${y} Q${x + 30 * d} ${y - 120} ${x - 10 * d} ${y - 240}" />`).join('')}
+      <g id="krig"><path class="kline" d="M800 -10 L800 420"/><g transform="translate(800 420)"><path d="M0 0 L0 10" stroke="#ccc" stroke-width="2"/><ellipse cx="0" cy="26" rx="10" ry="18" fill="#ffd36b" stroke="#a87a10" stroke-width="2"/><path d="M0 44 q8 10 0 16 q-6 0 -6 -6" stroke="#ccc" stroke-width="2.4" fill="none"/></g></g>
+      <g id="ktr"><g transform="translate(225 345) scale(5)">${fishP('kun')}<circle cx="44" cy="15" r=".9" fill="#2b2b2b"/><circle cx="36" cy="22" r=".9" fill="#2b2b2b"/><circle cx="52" cy="24" r=".8" fill="#2b2b2b"/><circle cx="28" cy="17" r=".8" fill="#2b2b2b"/></g></g>
+      <g class="kbub" id="kbub">${[[760, 400], [835, 380], [790, 330], [860, 300], [740, 260], [820, 220]].map(([x, y], k) => `<circle cx="${x}" cy="${y}" r="${6 + (k % 3) * 4}"/>`).join('')}</g>
+    </svg><div class="kcam"><i></i>${nb('PODVODNÍ KAMERA')}</div><div class="kbite" id="kbite">${nb('Záběr!')}</div>`;
+    const REEL = `<svg class="kst" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="kbk" cx=".6" cy=".3" r=".9"><stop offset="0" stop-color="#4d7a9e"/><stop offset="1" stop-color="#0b1e42"/></radialGradient></defs>
+      <rect width="1600" height="900" fill="url(#kbk)"/>${[[1200, 200, 90], [1400, 420, 60], [980, 120, 50], [1320, 700, 80]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,.07)"/>`).join('')}
+      <path id="krl" class="kline kline2" d="M1640 40 Q1500 200 1700 300"/>
+      <path id="krod" class="krod" d="M120 900 Q860 520 1660 40"/>
+      <g transform="translate(560 700)"><rect x="-18" y="-130" width="36" height="110" rx="10" fill="#3a3f4a"/><circle r="120" fill="#c8ccd4" stroke="#333" stroke-width="10"/><circle r="84" fill="#9aa3b1"/><circle r="84" fill="none" stroke="#e31e24" stroke-width="8" stroke-dasharray="20 14"/><circle r="22" fill="#333"/>
+        <g id="krh"><path d="M0 0 L0 -190" stroke="#333" stroke-width="22" stroke-linecap="round"/><ellipse cx="0" cy="-200" rx="26" ry="38" fill="#c99a5b" stroke="#333" stroke-width="6"/></g></g>
+      <path d="M640 590 Q700 560 760 585 Q790 610 760 640 Q720 650 680 630 Z" fill="#f1c7a0"/>
+    </svg><div class="kcam"><i></i>${nb('DETAIL – NAVIJÁK')}</div>`;
+    scene(id, a, b, `<div class="kwide" id="kwide"><div class="kcamw" id="kcamw">${WIDE}</div></div>
+      <div class="kshot" id="kun">${UNDER}</div><div class="kshot" id="kre">${REEL}</div><i class="kflash" id="kflash"></i>
       <div class="ghud" id="ghud">${F.map(([av, nm], i) => `<div class="gp${i} gpl" id="gp${i}"><span class="gav" style="background-image:url(assets/av/${av}.jpg)"></span><div><b>${nm}</b><small>${nb('počet ryb')}</small></div><em id="gs${i}">0</em></div>`).join('')}
         <div class="gclk"><svg viewBox="0 0 100 100"><circle class="cb" cx="50" cy="50" r="44"/><circle class="cf" id="gck" cx="50" cy="50" r="44" pathLength="1"/></svg><span id="gckt">20:00</span></div></div>
       <div class="gtt" id="gtt">${kick('Souboj jeden na jednoho')}<h2><span>${nb('20 minut. Kdo uloví víc, vyhrává.')}</span></h2></div>
       <div class="gwin" id="gwin"><b>Výhra</b><em>+3</em></div>
       <div class="gleg" id="gleg"><span>výhra <b>3 b.</b></span><span>remíza s úlovkem <b>2 b.</b></span><span>remíza 0:0 <b>1 b.</b></span><span>prohra <b>0 b.</b></span></div>`);
-    // hologram: projektor → paprsek → skenovací linka odspodu vykreslí obrys → probliknutí → plné barvy
-    [0, 1].forEach((i) => { const t = a + 0.1 + i * 0.25;
-      T0(`#hp${i}`, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: 'expo.out' }, t);
-      T0(`#hb${i}`, { opacity: 0, scaleY: 0 }, { opacity: 0.9, scaleY: 1, duration: 0.45, ease: 'power2.out' }, t + 0.15);
-      T0(`#gh${i}`, { opacity: 1, clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power1.inOut' }, t + 0.3);
-      T0(`#sc${i}`, { top: '100%', opacity: 1 }, { top: '0%', duration: 0.9, ease: 'power1.inOut' }, t + 0.3);
-      T(`#sc${i}`, { opacity: 1 }, { opacity: 0, duration: 0.15 }, t + 1.2);
-      T(`#gh${i}`, { opacity: 1 }, { opacity: 0.35, duration: 0.05, yoyo: true, repeat: 5, ease: 'none' }, t + 1.2);
-      T0(`#gc${i}`, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: 'sine.inOut' }, t + 1.5);
-      T(`#gh${i}`, { opacity: 1 }, { opacity: 0, duration: 0.5 }, t + 1.6);
-      T(`#hb${i}`, { opacity: 0.9 }, { opacity: 0, duration: 0.6 }, t + 1.6);
-      T(`#hp${i}`, { opacity: 1 }, { opacity: 0.35, duration: 0.6 }, t + 1.8);
-      // postoj: houpání, prut se chvěje
-      T0(`#fb${i}`, { y: 0 }, { y: -3, duration: BEAT, ease: 'sine.inOut', yoyo: true, repeat: 22 }, t);
-      T0(`#fa${i}`, { rotation: -2 }, { rotation: 3, duration: BEAT / 2, ease: 'sine.inOut', yoyo: true, repeat: 44, svgOrigin: '118 112' }, t); });
-    T0('#gvs', { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }, a + BEAT * 3);
-    T0('#ghud', { opacity: 0, y: -6 * u }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, a + BEAT);
-    rise('#gtt .kick', a + BEAT * 2); rise('#gtt h2 span', a + BEAT * 3);
-    const ca = a + BEAT * 4, cb = LT.at(-1) + BEAT * 1.5;
+    const R = (k) => a + k, cut = (t) => T('#kflash', { opacity: 0.5 }, { opacity: 0, duration: 0.14, ease: 'power1.out' }, t);
+    // --- KAMERA 1: celek břehu, dva rybáři nahodí
+    [0, 1].forEach((i) => { T0(`#kg${i}`, { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.6)' }, R(0.15 + i * 0.2));
+      T0(`#kb${i}`, { y: 0 }, { y: -3, duration: BEAT, ease: 'sine.inOut', yoyo: true, repeat: 23 }, R(0.2));
+      const tc = R(1.1 + i * 0.45);
+      T0(`#ka${i}`, { rotation: 0 }, { rotation: -55, duration: 0.3, ease: 'power2.out', svgOrigin: '118 112' }, tc - 0.3);
+      T(`#ka${i}`, { rotation: -55 }, { rotation: 0, duration: 0.28, ease: 'power3.in', svgOrigin: '118 112' }, tc);
+      T0(`#kl${i}`, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.35, ease: 'power2.out' }, tc + 0.1);
+      T0(`#kfl${i}`, { opacity: 0 }, { opacity: 1, duration: 0.05 }, tc + 0.42);
+      T(`#ksp${i}`, { opacity: 0.9, scale: 0.2, svgOrigin: '473 138' }, { opacity: 0, scale: 2.2, duration: 0.6, ease: 'expo.out', svgOrigin: '473 138' }, tc + 0.42);
+      T0(`#kfl${i}`, { y: 0 }, { y: 3, duration: BEAT / 2, ease: 'sine.inOut', yoyo: true, repeat: 30 }, tc + 0.5); });
+    T0('#kcamw', { scale: 1.0 }, { scale: 1.07, duration: 3.3, ease: 'none', transformOrigin: '50% 60%' }, R(0));
+    T0('#kshim path', { x: -20, opacity: 0.25 }, { x: 20, opacity: 0.6, duration: 1.2, ease: 'sine.inOut', yoyo: true, repeat: 9, stagger: 0.15 }, R(0));
+    T0('#ghud', { opacity: 0, y: -6 * u }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out' }, R(0.3));
+    rise('#gtt .kick', R(0.5)); rise('#gtt h2 span', R(0.5 + BEAT));
+    T('#gtt', { opacity: 1 }, { opacity: 0, duration: 0.25 }, R(3.05));
+    const ca = R(1.2), cb = R(9.6);
     T0('#gck', { strokeDashoffset: 0 }, { strokeDashoffset: 1, duration: len(ca, cb), ease: 'none' }, ca);
     out.push(`{ const o={v:1200}, el=document.getElementById("gckt"); tl.fromTo(o,{v:1200},{v:0,duration:${len(ca, cb)},ease:"none",immediateRender:false,onUpdate(){const s=Math.round(o.v);el.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}}, ${ca.toFixed(3)}); }`);
-    // výpady: oba vyrazí, vítěz dosáhne bodnutím prutu (výpad + náklon + prut do vodorovné), poražený uhne; vítěz nabere podběrákem
-    const sc = [0, 0];
-    LT.forEach((t, k) => { const w = WIN[k], l = 1 - w, hit = t + 0.22;
-      T(`#gfi${w}`, { x: 0 }, { x: 11 * u, duration: 0.22, ease: 'power3.in' }, t);
-      T(`#gfi${w}`, { x: 11 * u }, { x: 0, duration: 0.55, ease: 'power2.out' }, hit + 0.1);
-      T(`#gfi${l}`, { x: 0 }, { x: 4 * u, duration: 0.18, ease: 'power2.in' }, t);
-      T(`#gfi${l}`, { x: 4 * u }, { x: -3 * u, duration: 0.15, ease: 'power2.out' }, hit);
-      T(`#gfi${l}`, { x: -3 * u }, { x: 0, duration: 0.45, ease: 'power2.out' }, hit + 0.15);
-      T0(`#fb${w}`, { rotation: 0 }, { rotation: 7, duration: 0.22, ease: 'power3.in', svgOrigin: '110 300', immediateRender: false }, t);
-      T(`#fb${w}`, { rotation: 7 }, { rotation: 0, duration: 0.5, ease: 'power2.out', svgOrigin: '110 300' }, hit + 0.1);
-      T(`#fa${w}`, { rotation: 0 }, { rotation: 26, duration: 0.22, ease: 'power3.in', svgOrigin: '118 112' }, t);
-      T(`#fa${w}`, { rotation: 26 }, { rotation: 0, duration: 0.5, ease: 'power2.out', svgOrigin: '118 112' }, hit + 0.1);
-      T(`#fa${l}`, { rotation: 0 }, { rotation: -22, duration: 0.18, ease: 'power2.out', svgOrigin: '118 112' }, hit - 0.05);
-      T(`#fa${l}`, { rotation: -22 }, { rotation: 0, duration: 0.5, ease: 'power2.out', svgOrigin: '118 112' }, hit + 0.15);
-      T(`#fb${l}`, { rotation: 0 }, { rotation: -6, duration: 0.15, ease: 'power2.out', svgOrigin: '110 300' }, hit);
-      T(`#fb${l}`, { rotation: -6 }, { rotation: 0, duration: 0.45, ease: 'power2.out', svgOrigin: '110 300' }, hit + 0.15);
-      T(`#fn${w}`, { rotation: 0 }, { rotation: -55, duration: 0.3, ease: 'back.out(2)', svgOrigin: '96 112' }, hit + 0.1);
-      T(`#fn${w}`, { rotation: -55 }, { rotation: 0, duration: 0.5, ease: 'power2.inOut', svgOrigin: '96 112' }, hit + 0.75);
-      T0('#clash', { opacity: 1, scale: 0.2, rotation: k * 37 }, { opacity: 0, scale: 1.5, rotation: k * 37 + 25, duration: 0.45, ease: 'expo.out' }, hit);
-      T('#arena', { x: 0 }, { x: (k % 2 ? 1 : -1) * 0.8 * u, duration: 0.05, yoyo: true, repeat: 3, ease: 'none' }, hit);
-      T0(`#gfs${k}`, { opacity: 0, scale: 0.2, left: '50%', top: '50%', rotation: 0, scaleX: w ? -1 : 1 }, { opacity: 1, scale: 1.3, rotation: -15, duration: 0.2, ease: 'back.out(2)' }, hit + 0.05);
-      T(`#gfs${k}`, { left: '50%', top: '50%', scale: 1.3, rotation: -15 }, { left: w ? '84%' : '16%', top: '13%', scale: 0.45, rotation: w ? 30 : -30, duration: 0.55, ease: 'power2.in' }, hit + 0.3);
-      T(`#gfs${k}`, { opacity: 1 }, { opacity: 0, duration: 0.1 }, hit + 0.8);
-      sc[w]++; SET(`#gs${w}`, { textContent: sc[w] }, hit + 0.85);
-      T(`#gp${w}`, { scale: 1.12 }, { scale: 1, duration: 0.4, ease: 'power2.out' }, hit + 0.85);
-      T(`#gp${w} em`, { color: '#ffffff' }, { color: '#ffd36b', duration: 0.5 }, hit + 0.85); });
-    const tw = LT.at(-1) + BEAT * 2;
-    T('#gtt', { opacity: 1 }, { opacity: 0, duration: 0.3 }, tw - 0.3);
-    T('#gf1', { opacity: 1 }, { opacity: 0.45, duration: 0.4 }, tw);
-    T('#gfi0', { y: 0 }, { y: -2 * u, duration: 0.25, ease: 'power2.out', yoyo: true, repeat: 3 }, tw);
+    // --- KAMERA 2: pod vodou – pstruh připlave k nástraze, záběr, tah nahoru
+    const u0 = R(3.3), u1 = R(5.0);
+    SET('#kun', { opacity: 1 }, u0); SET('#kun', { opacity: 0 }, u1); cut(u0);
+    T0('#krays', { opacity: 0.35, x: -30 }, { opacity: 0.6, x: 30, duration: len(u0, u1), ease: 'none' }, u0);
+    [0, 1, 2, 3].forEach((k) => T0(`#kwd${k}`, { rotation: -4, svgOrigin: '0 900' }, { rotation: 4, duration: 0.8, ease: 'sine.inOut', yoyo: true, repeat: 2, svgOrigin: '0 900' }, u0));
+    T0('#krig', { y: 0 }, { y: 10, duration: 0.35, ease: 'sine.inOut', yoyo: true, repeat: 2 }, u0);
+    T0('#ktr', { x: -900, y: 60, rotation: 0 }, { x: 0, y: 0, duration: 0.95, ease: 'power2.out' }, u0 + 0.05);
+    T0('#ktr', { rotation: -3, svgOrigin: '800 420' }, { rotation: 3, duration: 0.12, ease: 'sine.inOut', yoyo: true, repeat: 7, svgOrigin: '800 420' }, u0 + 0.05);
+    const bite = u0 + 1.0;
+    T0('#kbite', { opacity: 0, scale: 0.4, rotation: -10 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.3, ease: 'back.out(3)' }, bite);
+    T('#ktr, #krig', { y: 0 }, { y: -700, duration: 0.6, ease: 'power3.in' }, bite + 0.1);
+    T0('#kbub circle', { opacity: 0, y: 0 }, { opacity: 0.8, y: -260, duration: 0.6, ease: 'power1.out', stagger: 0.04 }, bite);
+    // --- KAMERA 3: detail navijáku – kličkou se točí, prut se ohýbá
+    const r0 = u1, r1 = R(6.5);
+    SET('#kre', { opacity: 1 }, r0); SET('#kre', { opacity: 0 }, r1); cut(r0);
+    T0('#krh', { rotation: 0, svgOrigin: '0 0' }, { rotation: 1440, duration: len(r0, r1), ease: 'none', svgOrigin: '0 0' }, r0);
+    T0('#krod', { attr: { d: 'M120 900 Q860 520 1660 40' } }, { attr: { d: 'M120 900 Q1080 300 1560 620' }, duration: 0.35, ease: 'power2.out' }, r0 + 0.05);
+    T('#krod', { attr: { d: 'M120 900 Q1080 300 1560 620' } }, { attr: { d: 'M120 900 Q1040 330 1580 560' }, duration: 0.1, ease: 'sine.inOut', yoyo: true, repeat: 9 }, r0 + 0.4);
+    T0('#krl', { attr: { d: 'M1560 620 Q1600 760 1640 950' } }, { attr: { d: 'M1560 620 Q1590 780 1640 950' }, duration: 0.06, yoyo: true, repeat: 20, ease: 'none' }, r0 + 0.05);
+    T0('#kre .kst', { scale: 1.12, x: 0 }, { scale: 1.0, x: -20, duration: len(r0, r1), ease: 'power1.out', transformOrigin: '35% 75%' }, r0);
+    // --- KAMERA 4: zpět na břeh – vyvádění, podběrák, skóre; kamera najede na rybáře, který zrovna tahá
+    cut(r1);
+    const LAND = [[0, R(6.6)], [1, R(7.8)], [0, R(8.8)]], sc = [0, 0];
+    T('#kcamw', { scale: 1.07, x: 0 }, { scale: 1.32, x: 30 * u, duration: 0.5, ease: 'power3.inOut', transformOrigin: '50% 70%' }, R(6.5));
+    T('#kcamw', { scale: 1.32, x: 30 * u }, { scale: 1.32, x: -30 * u, duration: 0.6, ease: 'power3.inOut', transformOrigin: '50% 70%' }, R(7.55));
+    T('#kcamw', { scale: 1.32, x: -30 * u }, { scale: 1.32, x: 30 * u, duration: 0.6, ease: 'power3.inOut', transformOrigin: '50% 70%' }, R(8.55));
+    T('#kcamw', { scale: 1.32, x: 30 * u }, { scale: 1.0, x: 0, duration: 0.7, ease: 'power3.inOut', transformOrigin: '50% 70%' }, R(9.6));
+    LAND.forEach(([i, t]) => {
+      T(`#ka${i}`, { rotation: 0 }, { rotation: -26, duration: 0.3, ease: 'power2.out', svgOrigin: '118 112' }, t);
+      T(`#ka${i}`, { rotation: -26 }, { rotation: -20, duration: 0.08, ease: 'sine.inOut', yoyo: true, repeat: 3, svgOrigin: '118 112' }, t + 0.3);
+      SET(`#kfl${i}`, { opacity: 0 }, t + 0.1);
+      T(`#ksp${i}`, { opacity: 0.9, scale: 0.3, svgOrigin: '473 138' }, { opacity: 0, scale: 2.6, duration: 0.5, ease: 'expo.out', svgOrigin: '473 138' }, t + 0.05);
+      T0(`#khf${i}`, { opacity: 0 }, { opacity: 1, duration: 0.08 }, t + 0.1);
+      T0(`#khf${i}`, { rotation: -12, svgOrigin: '473 136' }, { rotation: 12, duration: 0.09, ease: 'sine.inOut', yoyo: true, repeat: 5, svgOrigin: '473 136' }, t + 0.1);
+      T(`#kn${i}`, { rotation: 0 }, { rotation: -42, duration: 0.25, ease: 'back.out(2)', svgOrigin: '96 112' }, t + 0.4);
+      SET(`#khf${i}`, { opacity: 0 }, t + 0.62); SET(`#knf${i}`, { opacity: 1 }, t + 0.62);
+      T(`#kn${i}`, { rotation: -42 }, { rotation: 0, duration: 0.35, ease: 'power2.inOut', svgOrigin: '96 112' }, t + 0.65);
+      T(`#ka${i}`, { rotation: -20 }, { rotation: 0, duration: 0.35, ease: 'power2.inOut', svgOrigin: '118 112' }, t + 0.65);
+      sc[i]++; SET(`#gs${i}`, { textContent: sc[i] }, t + 0.7);
+      T(`#gp${i}`, { scale: 1.14 }, { scale: 1, duration: 0.4, ease: 'power2.out' }, t + 0.7);
+      T(`#gp${i} em`, { color: '#ffffff' }, { color: '#ffd36b', duration: 0.5 }, t + 0.7);
+      SET(`#knf${i}`, { opacity: 0 }, t + 1.0); SET(`#kfl${i}`, { opacity: 1 }, t + 1.0); });
+    const tw = R(9.7);
+    T('#kg1', { opacity: 1 }, { opacity: 0.5, duration: 0.4 }, tw);
+    T('#kg0', { y: 0 }, { y: -14, duration: 0.22, ease: 'power2.out', yoyo: true, repeat: 3 }, tw);
     T0('#gwin', { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.45, ease: 'back.out(2.5)' }, tw);
-    T0('#gleg span', { opacity: 0, y: 2 * u }, { opacity: 1, y: 0, duration: 0.35, ease: 'expo.out', stagger: BEAT / 2 }, tw + BEAT);
-    T('#gvs', { opacity: 1 }, { opacity: 0.25, duration: 0.4 }, tw);
-    outT('#ghud, #gwin, #gleg, #gf0, #gf1, #gvs', b);
+    T0('#gleg span', { opacity: 0, y: 2 * u }, { opacity: 1, y: 0, duration: 0.35, ease: 'expo.out', stagger: 0.12 }, tw + 0.3);
+    outT('#ghud, #gwin, #gleg', b);
   }
-
   // ===================== 2b) ROTACE PO RYBNÍKU: skuteční závodníci (avatary), lichá místa jedním směrem, sudá opačným =====================
   {
     const id = 's-duel', a = BAR(BARS.duel[0]), b = BAR(BARS.duel[1]), BB = (k) => BAR(BARS.duel[0] + k);
@@ -545,10 +584,10 @@ function build(W, H, file) {
 
   // ===================== 7c) NAŠE REVÍRY: Líheň Liběchov (přelet dronem) + Kolorowe Pstrągi, Klonówiec PL (3D přelet nad satelitní mapou) =====================
   {
-    const id = 's-lakes', a = BAR(BARS.lakes[0]), b = BAR(BARS.lakes[1]), m = a + 4.4;
+    const id = 's-lakes', a = BAR(BARS.lakes[0]), b = BAR(BARS.lakes[1]), m = a + 4.4, KLON_PH = process.env.KLON_PH || 'p9802';
     const pre = `<div class="flyw" id="flyw"><video id="fly0" class="clip fly" src="assets/vid/flyover.mp4" muted playsinline data-start="${(a - 0.4).toFixed(3)}" data-duration="${len(a - 0.4, Math.min(m + 0.4, a + 3.6))}" data-track-index="3"></video>
-      <video id="fly1" class="clip fly" src="assets/vid/flyover_klonowiec.mp4" muted playsinline data-start="${(m - 0.4).toFixed(3)}" data-duration="${len(m - 0.4, Math.min(b + 0.4, m - 0.4 + 10.9))}" data-track-index="4"></video></div>`;
-    scene(id, a, b, `<div class="lb1" id="lb1"><img class="lstill" src="assets/sat_libechov.jpg" alt=""></div>
+      <video id="fly1" class="clip fly" src="assets/vid/flyover_klonowiec.mp4" muted playsinline data-start="${(m - 0.4).toFixed(3)}" data-duration="${len(m - 0.4, m + 5.1)}" data-track-index="4"></video></div>`;
+    scene(id, a, b, `<div class="lb1" id="lb1"><img class="lstill" src="assets/sat_libechov.jpg" alt=""></div><div class="lph" id="lph"><img src="assets/photos/${KLON_PH}.jpg" alt=""></div>
 <div class="flyo lflyo"></div>
       <div class="blk lkh" id="lkh">${kick('Naše revíry')}<h2><span>${nb('Závodíme doma i v zahraničí.')}</span></h2></div>
       <div class="lcard lc0" id="lc0"><span class="flag cz"></span><div><b>Líheň Liběchov</b><small>Česko · ${nb('sportovní rybník Malý Sporťáček')}</small></div><span class="plc sm"><img src="assets/partners/libechov.png" alt=""></span></div>
@@ -564,6 +603,9 @@ function build(W, H, file) {
     // 3D přelet nad Kolorowe Pstrągi (dron/mesh z ortofota + DSM geoportal.gov.pl, stejná technika jako Liběchov)
     T0('#fly1', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'sine.inOut' }, m - 0.4);
     T('#lb1', { opacity: 1 }, { opacity: 0, duration: 0.5 }, m - 0.2);
+    // po přeletu (zrychlený 2×, končí nad rybníkem č. 2) prolnutí na fotku rybníka
+    T0('#lph', { opacity: 0 }, { opacity: 1, duration: 0.6, ease: 'sine.inOut' }, m + 4.5);
+    T0('#lph img', { scale: 1.0 }, { scale: 1.12, duration: len(m + 4.5, b + 0.4), ease: 'none' }, m + 4.5);
     T0('#lc1', { opacity: 0, x: 10 * u }, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, m + 0.6);
     T0('#lmap', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)' }, m + 1.0);
     T0('#lroute', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, m + 1.2);
@@ -880,6 +922,15 @@ function build(W, H, file) {
   .clash { position:absolute; left:50%; top:52%; width:${px(30)}; height:${px(30)}; margin:${px(-15)} 0 0 ${px(-15)}; border-radius:50%; opacity:0; z-index:3; mix-blend-mode:screen;
     background:radial-gradient(circle, #fff 0 8%, rgba(255,211,107,.9) 14%, rgba(227,30,36,.5) 30%, transparent 55%), repeating-conic-gradient(rgba(255,230,170,.9) 0 4deg, transparent 4deg 22deg); -webkit-mask-image:radial-gradient(circle, #000 25%, transparent 70%); }
   .gfish { position:absolute; width:${px(14)}; height:${px(5)}; margin:${px(-2.5)} 0 0 ${px(-7)}; opacity:0; z-index:4; } .gfish svg { width:100%; height:100%; overflow:visible; } .gfish path { fill:#e8edf5; stroke:#ffd36b; stroke-width:.6; } .gfish svg { filter:drop-shadow(0 0 ${px(1.2)} rgba(255,211,107,.9)); }
+  .lph { position:absolute; inset:0; opacity:0; overflow:hidden; } .lph img { width:100%; height:100%; object-fit:cover; }
+  .kwide, .kshot { position:absolute; inset:0; overflow:hidden; } .kshot { opacity:0; z-index:2; } .kcamw { position:absolute; inset:0; } .kst { position:absolute; inset:0; width:100%; height:100%; }
+  .kline { fill:none; stroke:rgba(240,240,240,.85); stroke-width:1.4; } .kline2 { stroke-width:3; } .ksplash { fill:none; stroke:#e8f4ff; stroke-width:2.5; opacity:0; }
+  .kshim path { stroke:rgba(255,255,255,.45); stroke-width:3; stroke-linecap:round; } .krays path { fill:rgba(190,235,255,.18); } .kweed { fill:none; stroke:#2f6b3a; stroke-width:14; stroke-linecap:round; } .kbub circle { fill:none; stroke:rgba(220,245,255,.8); stroke-width:3; opacity:0; }
+  .kf1 { fill:#8a9a6a; } .kf2 { fill:#a9b884; } .kun.kf1 { fill:#6f8456; } .kun.kf2 { fill:#9fb27a; }
+  .krod { fill:none; stroke:#1d1d1d; stroke-width:14; stroke-linecap:round; }
+  .kflash { position:absolute; inset:0; background:#fff; opacity:0; z-index:4; pointer-events:none; }
+  .kcam { position:absolute; left:${px(6)}; bottom:${px(6)}; display:flex; align-items:center; gap:${px(1)}; font:800 ${px(2)} Montserrat; letter-spacing:.14em; color:#fff; background:rgba(5,13,34,.6); padding:${px(0.6)} ${px(1.4)}; border-radius:${px(0.8)}; } .kcam i { width:${px(1.2)}; height:${px(1.2)}; border-radius:50%; background:var(--red); }
+  .kbite { position:absolute; left:52%; top:30%; font:900 ${px(7)}/1 Montserrat; text-transform:uppercase; color:var(--gold); text-shadow:0 ${px(0.5)} ${px(2)} rgba(0,0,0,.7); opacity:0; }
   .ghud { position:absolute; left:${px(28)}; right:${px(6)}; top:${px(4)}; display:flex; justify-content:space-between; align-items:center; opacity:0; z-index:5; }
   .gpl { display:flex; align-items:center; gap:${px(1.4)}; background:rgba(5,13,34,.8); border-radius:${px(6)}; padding:${px(0.8)} ${px(2.2)} ${px(0.8)} ${px(0.8)}; box-shadow:inset 0 0 0 1px rgba(238,242,249,.18); min-width:${px(52)}; }
   .gp1 { flex-direction:row-reverse; padding:${px(0.8)} ${px(0.8)} ${px(0.8)} ${px(2.2)}; text-align:right; }
