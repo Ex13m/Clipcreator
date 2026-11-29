@@ -81,9 +81,11 @@ function build(W, H, file) {
   // ===================== 2) CO TO JE: moderní přívlač =====================
   {
     const id = 's-what', a = BAR(BARS.what[0]), b = BAR(BARS.what[1]);
-    scene(id, a, b, `${photos('wh', [9502, 86408, 9511], a, b, { op: 0.55 })}
-      <div class="blk lft" id="wh-h">${kick('Trout Area')}<h1><span>Moderní</span><span class="red">přívlač</span></h1><p>${nb('Sportovní disciplína z Japonska. Lov pstruhů a sivenů na menších, dobře zarybněných stojatých vodách.')}</p></div>`);
-    rise('#wh-h .kick', a + 0.05); rise('#wh-h h1 span', a + BEAT, 0.6, BEAT); pop('#wh-h p', a + BEAT * 3);
+    const preW = `<div class="flyw"><video id="whv" class="clip fly" src="assets/vid/comp.mp4" muted playsinline data-start="${(a - 0.4).toFixed(3)}" data-duration="${len(a - 0.4, b + 0.4)}" data-track-index="3"></video></div>`;
+    scene(id, a, b, `<div class="flyo"></div>
+      <div class="blk lft" id="wh-h">${kick('Trout Area')}<h1><span>Moderní</span><span class="red">přívlač</span></h1><p>${nb('Sportovní disciplína z Japonska. Lov pstruhů a sivenů na menších, dobře zarybněných stojatých vodách.')}</p></div>`, preW);
+T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { opacity: 1 }, { opacity: 0, duration: 0.4 }, b);
+        rise('#wh-h .kick', a + 0.05); rise('#wh-h h1 span', a + BEAT, 0.6, BEAT); pop('#wh-h p', a + BEAT * 3);
     outT('#wh-h', b);
   }
 
@@ -217,11 +219,11 @@ function build(W, H, file) {
       T(`#gp${i}`, { scale: 1.14 }, { scale: 1, duration: 0.4, ease: 'power2.out' }, t + 0.7);
       T(`#gp${i} em`, { color: '#ffffff' }, { color: '#ffd36b', duration: 0.5 }, t + 0.7);
       SET(`#knf${i}`, { opacity: 0 }, t + 1.0); SET(`#kfl${i}`, { opacity: 1 }, t + 1.0); });
-    const tw = R(9.7);
+    const tw = R(9.4);
     T('#kg1', { opacity: 1 }, { opacity: 0.5, duration: 0.4 }, tw);
     T('#kg0', { y: 0 }, { y: -14, duration: 0.22, ease: 'power2.out', yoyo: true, repeat: 3 }, tw);
     T0('#gwin', { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.45, ease: 'back.out(2.5)' }, tw);
-    T0('#gleg span', { opacity: 0, y: 2 * u }, { opacity: 1, y: 0, duration: 0.35, ease: 'expo.out', stagger: 0.12 }, tw + 0.3);
+    T0('#gleg span', { opacity: 0, y: 2 * u }, { opacity: 1, y: 0, duration: 0.3, ease: 'expo.out', stagger: 0.1 }, tw + 0.2);
     outT('#ghud, #gwin, #gleg', b);
   }
   // ===================== 2b) ROTACE PO RYBNÍKU: skuteční závodníci (avatary), lichá místa jedním směrem, sudá opačným =====================
@@ -246,6 +248,9 @@ function build(W, H, file) {
     const opp = (r) => { const sa = nrm(at(0, r)), sp = sa % 2 ? sa + 1 : sa - 1; return st0.findIndex((_, j) => nrm(at(j, r)) === sp); };
     const res1 = [3, 0, 2, 2, 0, 3, 3, 0, 1, 1, 3, 0, 0, 3, 3, 0];
     const xy0 = (n) => XY(sOf(n));
+    const NMS = { a21: 'Kučera', a16: 'Zaikin', a11: 'Kulaev', a14: 'Tosecký', a08: 'Švub' };
+    const RX = [[2, 1, 'w', 'výhra +3'], [1, 3, 'l', 'prohra 0'], [2, 2, 'd', 'remíza +2'], [0, 0, 'z', 'remíza 0:0 +1']];
+    const RB = RX.map(([x, y, c, t], k) => [AV[k === 0 ? 1 : opp(k)], x, y, c, t]);
     scene(id, a, b, `<div class="dbg"></div>
       <div class="blk dhd" id="dhd">${kick('Rotace po rybníku')}<h2><span>${nb('12 kol. Pořád nový soupeř.')}</span></h2></div>
       <div class="pond" id="pond" style="width:${CW.toFixed(0)}px; height:${CH.toFixed(0)}px; left:${((W - CW) / 2).toFixed(0)}px">
@@ -255,6 +260,7 @@ function build(W, H, file) {
           return `<i class="pr" id="pr${p}" style="left:${x1.toFixed(1)}px; top:${y1.toFixed(1)}px; width:${w.toFixed(1)}px; transform:rotate(${ang.toFixed(1)}deg)"></i>`; }).join('')}
         ${st0.map((n, i) => { const [x, y] = xy0(n); return `<i class="ag" id="ag${i}" style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px; --c:${COLS[i]}; background-image:url(assets/av/${AV[i]}.jpg)"><s class="pt" id="pt${i}">+${res1[i]}</s></i>`; }).join('')}
         <span class="ntag" id="ntag">nový soupeř</span>
+        <div class="rbd" id="rbd"><small>${nb('Výsledky – Dominik Švub')}</small>${RB.map(([o, x, y, c, t], k) => `<div class="rl ${c}" id="rl${k}"><em class="rk">${k + 1}. kolo</em><i class="ra" style="background-image:url(assets/av/a08.jpg)"></i><b>Švub</b><strong>${x}:${y}</strong><b>${NMS[o] || 'soupeř'}</b><i class="ra" style="background-image:url(assets/av/${o}.jpg)"></i><span class="rs">${t}</span></div>`).join('')}</div>
       </div>
       <div class="dcap" id="dcap2"><b>Rotace</b> <span class="lg lo">● lichá místa ↻</span> <span class="lg le">● sudá místa ↺</span><br>${nb('posun o 2–10 míst podle počtu závodníků (40–50 závodníků: 6–8 míst)')}</div>
       <div class="rnd" id="rnd"><small>kolo</small><b id="rndn">1</b><small>/ 12</small></div>
@@ -291,11 +297,15 @@ function build(W, H, file) {
       T(`#ag${o}`, { scale: 1.35 }, { scale: 1, duration: 0.3 }, tl2 + BEAT * 3 - 0.1);
       SET('#rndn', { textContent: r + 1 }, tl2);
       T('#rnd', { scale: 1.25 }, { scale: 1, duration: 0.3, ease: 'power2.out' }, tl2); });
+    T0('#rbd', { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, tp);
+    T0('#rl0', { opacity: 0, x: -3 * u }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, tp + 0.1);
+    [1, 2].forEach((r) => T0(`#rl${r}`, { opacity: 0, x: -3 * u }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, BB(1 + r * 2) + BEAT * 3 + 0.2));
     const t7 = BB(7) - BEAT;
     T(others([0]), { opacity: 0.4 }, { opacity: 1, duration: 0.3 }, t7 - BEAT);
     out.push(`{ const o={v:3}, el=document.getElementById("rndn"); tl.fromTo(o,{v:3},{v:12,duration:${(BEAT * 2).toFixed(3)},ease:"power1.in",immediateRender:false,onUpdate(){el.textContent=Math.round(o.v);}}, ${(t7 - BEAT * 2).toFixed(3)}); }`);
     T('#dcap2', { opacity: 1 }, { opacity: 0, duration: 0.25 }, t7 - 0.2);
     pop('#dcap3', t7);
+    T0('#rl3', { opacity: 0, x: -3 * u }, { opacity: 1, x: 0, duration: 0.35, ease: 'expo.out' }, t7 - BEAT);
     outT('#pond, #dhd, #rnd, #dcap3', b);
   }
 
@@ -319,7 +329,7 @@ function build(W, H, file) {
   // ===================== 4) PRAVIDLA (jednotná) =====================
   {
     const id = 's-cr', a = BAR(BARS.cr[0]), b = BAR(BARS.cr[1]);
-    const RU = [['Umělé nástrahy', 'plandavky, woblery i gumy'], ['Jeden jednoháček', 'originální, bez protihrotu'], ['Nástraha min. 18 mm', 'zátěž uvnitř těla'], ['Prut max. 2,7 m', 'bez teleskopů a baitcastu'], ['Podběrák', 'bezuzlová gumová síťka'], ['Chyť a pusť', 'každá ryba zpět do vody']];
+    const RU = [['Umělé nástrahy', 'plandavky, woblery i gumy'], ['Jednoháčky bez protihrotu', 'wobler může mít 2 háčky'], ['Nástraha min. 18 mm', 'zátěž uvnitř těla'], ['Prut max. 2,7 m', 'bez teleskopů a baitcastu'], ['Podběrák', 'bezuzlová gumová síťka'], ['Chyť a pusť', 'každá ryba zpět do vody']];
     scene(id, a, b, `${photos('cr', [9513, 86438, 9508], a, b, { op: 0.35 })}
       <div class="blk rlh" id="rlh">${kick('Soutěžní a závodní řád')}<h2><span>Jednotná pravidla</span></h2><h2 class="red"><span>pro všechny.</span></h2></div>
       <div class="rules" id="rules">${RU.map(([t, s2], i) => `<div class="ru" id="ru${i}"><i>${String(i + 1).padStart(2, '0')}</i><b>${nb(t)}</b><small>${nb(s2)}</small></div>`).join('')}</div>`);
@@ -929,6 +939,10 @@ function build(W, H, file) {
   .gfish { position:absolute; width:${px(14)}; height:${px(5)}; margin:${px(-2.5)} 0 0 ${px(-7)}; opacity:0; z-index:4; } .gfish svg { width:100%; height:100%; overflow:visible; } .gfish path { fill:#e8edf5; stroke:#ffd36b; stroke-width:.6; } .gfish svg { filter:drop-shadow(0 0 ${px(1.2)} rgba(255,211,107,.9)); }
   .lph { position:absolute; inset:0; opacity:0; overflow:hidden; } .lph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; } #lph2 { opacity:0; }
   #s-glad .kwide, #s-glad .kshot { display:none; }
+  .rbd { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(1.25); width:56%; display:flex; flex-direction:column; gap:${px(0.7)}; opacity:0; z-index:1; } .rbd small { font:800 ${px(1.6)} Montserrat; text-transform:uppercase; letter-spacing:.14em; color:var(--lb); text-align:center; }
+  .rl { display:flex; align-items:center; gap:${px(0.9)}; background:rgba(5,13,34,.72); border-radius:${px(1)}; padding:${px(0.5)} ${px(1.2)}; opacity:0; font:800 ${px(1.9)} Montserrat; text-transform:uppercase; } .rl .rk { font-style:normal; color:var(--lb); font-size:${px(1.4)}; min-width:${px(6.5)}; }
+  .rl .ra { width:${px(3)}; height:${px(3)}; border-radius:50%; background-size:cover; background-position:center; flex:none; } .rl b { flex:1; } .rl b:nth-of-type(2) { text-align:right; } .rl strong { font:900 ${px(2.6)} Montserrat; color:#fff; min-width:${px(5)}; text-align:center; }
+  .rl .rs { min-width:${px(11)}; text-align:center; border-radius:${px(0.6)}; padding:${px(0.3)} ${px(0.8)}; font-size:${px(1.5)}; } .rl.w .rs { background:var(--red); } .rl.l .rs { background:#3a4560; } .rl.d .rs { background:#b8860b; } .rl.z .rs { background:#5b6b8c; }
   .kwide, .kshot { position:absolute; inset:0; overflow:hidden; } .kshot { opacity:0; z-index:2; } .kcamw { position:absolute; inset:0; } .kst { position:absolute; inset:0; width:100%; height:100%; }
   .kline { fill:none; stroke:rgba(240,240,240,.85); stroke-width:1.4; } .kline2 { stroke-width:3; } .ksplash { fill:none; stroke:#e8f4ff; stroke-width:2.5; opacity:0; }
   .kshim path { stroke:rgba(255,255,255,.45); stroke-width:3; stroke-linecap:round; } .krays path { fill:rgba(190,235,255,.18); } .kweed { fill:none; stroke:#2f6b3a; stroke-width:14; stroke-linecap:round; } .kbub circle { fill:none; stroke:rgba(220,245,255,.8); stroke-width:3; opacity:0; }
