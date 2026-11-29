@@ -249,7 +249,8 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     const res1 = [3, 0, 2, 2, 0, 3, 3, 0, 1, 1, 3, 0, 0, 3, 3, 0];
     const xy0 = (n) => XY(sOf(n));
     const NMS = { a21: 'Kučera', a16: 'Zaikin', a11: 'Kulaev', a14: 'Tosecký', a08: 'Švub' };
-    const RX = [[2, 1, 'w', 'výhra +3'], [1, 3, 'l', 'prohra 0'], [2, 2, 'd', 'remíza +2'], [0, 0, 'z', 'remíza 0:0 +1']];
+    const RX = [[2, 1, 'w', 'výhra +3'], [1, 3, 'l', 'prohra 0'], [2, 2, 'd', 'remíza +2'], [0, 0, 'z', 'remíza +1']];
+    const OPP = { w: ['l', 'prohra 0'], l: ['w', 'výhra +3'], d: ['d', 'remíza +2'], z: ['z', 'remíza +1'] };
     const RB = RX.map(([x, y, c, t], k) => [AV[k === 0 ? 1 : opp(k)], x, y, c, t]);
     scene(id, a, b, `<div class="dbg"></div>
       <div class="blk dhd" id="dhd">${kick('Rotace po rybníku')}<h2><span>${nb('12 kol. Pořád nový soupeř.')}</span></h2></div>
@@ -260,7 +261,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
           return `<i class="pr" id="pr${p}" style="left:${x1.toFixed(1)}px; top:${y1.toFixed(1)}px; width:${w.toFixed(1)}px; transform:rotate(${ang.toFixed(1)}deg)"></i>`; }).join('')}
         ${st0.map((n, i) => { const [x, y] = xy0(n); return `<i class="ag" id="ag${i}" style="left:${x.toFixed(1)}px; top:${y.toFixed(1)}px; --c:${COLS[i]}; background-image:url(assets/av/${AV[i]}.jpg)"><s class="pt" id="pt${i}">+${res1[i]}</s></i>`; }).join('')}
         <span class="ntag" id="ntag">nový soupeř</span>
-        <div class="rbd" id="rbd"><small>${nb('Výsledky – Dominik Švub')}</small>${RB.map(([o, x, y, c, t], k) => `<div class="rl ${c}" id="rl${k}"><em class="rk">${k + 1}. kolo</em><i class="ra" style="background-image:url(assets/av/a08.jpg)"></i><b>Švub</b><strong>${x}:${y}</strong><b>${NMS[o] || 'soupeř'}</b><i class="ra" style="background-image:url(assets/av/${o}.jpg)"></i><span class="rs">${t}</span></div>`).join('')}</div>
+        <div class="rbd" id="rbd"><small>${nb('Výsledky – Dominik Švub')}</small>${RB.map(([o, x, y, c, t], k) => `<div class="rl" id="rl${k}"><em class="rk">${k + 1}. kolo</em><span class="rs ${c}">${t}</span><i class="ra" style="background-image:url(assets/av/a08.jpg)"></i><b>Švub</b><strong>${x}:${y}</strong><b>${NMS[o] || 'soupeř'}</b><i class="ra" style="background-image:url(assets/av/${o}.jpg)"></i><span class="rs ${OPP[c][0]}">${OPP[c][1]}</span></div>`).join('')}</div>
       </div>
       <div class="dcap" id="dcap2"><b>Rotace</b> <span class="lg lo">● lichá místa ↻</span> <span class="lg le">● sudá místa ↺</span><br>${nb('posun o 2–10 míst podle počtu závodníků (40–50 závodníků: 6–8 míst)')}</div>
       <div class="rnd" id="rnd"><small>kolo</small><b id="rndn">1</b><small>/ 12</small></div>
@@ -939,10 +940,10 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   .gfish { position:absolute; width:${px(14)}; height:${px(5)}; margin:${px(-2.5)} 0 0 ${px(-7)}; opacity:0; z-index:4; } .gfish svg { width:100%; height:100%; overflow:visible; } .gfish path { fill:#e8edf5; stroke:#ffd36b; stroke-width:.6; } .gfish svg { filter:drop-shadow(0 0 ${px(1.2)} rgba(255,211,107,.9)); }
   .lph { position:absolute; inset:0; opacity:0; overflow:hidden; } .lph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; } #lph2 { opacity:0; }
   #s-glad .kwide, #s-glad .kshot { display:none; }
-  .rbd { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(1.25); width:56%; display:flex; flex-direction:column; gap:${px(0.7)}; opacity:0; z-index:1; } .rbd small { font:800 ${px(1.6)} Montserrat; text-transform:uppercase; letter-spacing:.14em; color:var(--lb); text-align:center; }
+  .rbd { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(1.25); width:66%; display:flex; flex-direction:column; gap:${px(0.7)}; opacity:0; z-index:1; } .rbd small { font:800 ${px(1.6)} Montserrat; text-transform:uppercase; letter-spacing:.14em; color:var(--lb); text-align:center; }
   .rl { display:flex; align-items:center; gap:${px(0.9)}; background:rgba(5,13,34,.72); border-radius:${px(1)}; padding:${px(0.5)} ${px(1.2)}; opacity:0; font:800 ${px(1.9)} Montserrat; text-transform:uppercase; } .rl .rk { font-style:normal; color:var(--lb); font-size:${px(1.4)}; min-width:${px(6.5)}; }
   .rl .ra { width:${px(3)}; height:${px(3)}; border-radius:50%; background-size:cover; background-position:center; flex:none; } .rl b { flex:1; } .rl b:nth-of-type(2) { text-align:right; } .rl strong { font:900 ${px(2.6)} Montserrat; color:#fff; min-width:${px(5)}; text-align:center; }
-  .rl .rs { min-width:${px(11)}; text-align:center; border-radius:${px(0.6)}; padding:${px(0.3)} ${px(0.8)}; font-size:${px(1.5)}; } .rl.w .rs { background:#1f9d55; } .rl.l .rs { background:var(--red); } .rl.d .rs { background:#b8860b; } .rl.z .rs { background:#5b6b8c; }
+  .rl .rs { min-width:${px(9)}; text-align:center; border-radius:${px(0.6)}; padding:${px(0.3)} ${px(0.8)}; font-size:${px(1.5)}; } .rl .rs.w { background:#1f9d55; } .rl .rs.l { background:var(--red); } .rl .rs.d { background:#b8860b; } .rl .rs.z { background:#5b6b8c; }
   .kwide, .kshot { position:absolute; inset:0; overflow:hidden; } .kshot { opacity:0; z-index:2; } .kcamw { position:absolute; inset:0; } .kst { position:absolute; inset:0; width:100%; height:100%; }
   .kline { fill:none; stroke:rgba(240,240,240,.85); stroke-width:1.4; } .kline2 { stroke-width:3; } .ksplash { fill:none; stroke:#e8f4ff; stroke-width:2.5; opacity:0; }
   .kshim path { stroke:rgba(255,255,255,.45); stroke-width:3; stroke-linecap:round; } .krays path { fill:rgba(190,235,255,.18); } .kweed { fill:none; stroke:#2f6b3a; stroke-width:14; stroke-linecap:round; } .kbub circle { fill:none; stroke:rgba(220,245,255,.8); stroke-width:3; opacity:0; }
