@@ -151,7 +151,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     const preD = `<div class="flyw" id="dlw"><video id="dlv" class="clip fly" src="assets/vid/duel.mp4" muted playsinline data-start="${(a - 0.4).toFixed(3)}" data-duration="${len(a - 0.4, b + 0.4)}" data-track-index="3"></video></div>`;
     scene(id, a, b, `<div class="flyo lflyo"></div><div class="kwide" id="kwide"><div class="kcamw" id="kcamw">${WIDE}</div></div>
       <div class="kshot" id="kun">${UNDER}</div><div class="kshot" id="kre">${REEL}</div><i class="kflash" id="kflash"></i>
-      <div class="ghud" id="ghud">${F.map(([av, nm], i) => `<div class="gp${i} gpl" id="gp${i}"><span class="gav" style="background-image:url(assets/av/${av}.jpg)"></span><div><b>${nm}</b><small>${nb('počet ryb')}</small></div><em id="gs${i}">0</em></div>`).join('')}
+      <div class="ghud" id="ghud">${F.map(([av, nm], i) => `<div class="gp${i} gpl" id="gp${i}"><span class="gav gavx">${'AB'[i]}</span><div><b>${nb('Závodník ' + 'AB'[i])}</b><small>${nb('počet ryb')}</small></div><em id="gs${i}">0</em></div>`).join('')}
         <div class="gclk"><svg viewBox="0 0 100 100"><circle class="cb" cx="50" cy="50" r="44"/><circle class="cf" id="gck" cx="50" cy="50" r="44" pathLength="1"/></svg><span id="gckt">20:00</span></div></div>
       <div class="gtt" id="gtt">${kick('Souboj jeden na jednoho')}<h2><span>${nb('20 minut. Kdo uloví víc, vyhrává.')}</span></h2></div>
       <div class="gwin" id="gwin"><b>Výhra</b><em>+3</em></div>
@@ -330,7 +330,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   // ===================== 4) PRAVIDLA (jednotná) =====================
   {
     const id = 's-cr', a = BAR(BARS.cr[0]), b = BAR(BARS.cr[1]);
-    const RU = [['Umělé nástrahy', 'plandavky, woblery i gumy'], ['Jednoháčky bez protihrotu', 'wobler může mít 2 háčky'], ['Nástraha min. 18 mm', 'zátěž uvnitř těla'], ['Prut max. 2,7 m', 'bez teleskopů a baitcastu'], ['Podběrák', 'bezuzlová gumová síťka'], ['Chyť a pusť', 'každá ryba zpět do vody']];
+    const RU = [['Umělé nástrahy', 'plandavky, woblery, gumy · dle propozic'], ['Jednoháčky bez protihrotu', 'wobler může mít 2 háčky'], ['Nástraha min. 18 mm', 'zátěž uvnitř těla'], ['Prut max. 2,7 m', 'bez teleskopů a baitcastu'], ['Podběrák', 'bezuzlová síťka · max. 2 m · peán'], ['Chyť a pusť', 'ryby šetrně zpět do vody']];
     scene(id, a, b, `${photos('cr', [9513, 86438, 9508], a, b, { op: 0.35 })}
       <div class="blk rlh" id="rlh">${kick('Soutěžní a závodní řád')}<h2><span>Jednotná pravidla</span></h2><h2 class="red"><span>pro všechny.</span></h2></div>
       <div class="rules" id="rules">${RU.map(([t, s2], i) => `<div class="ru" id="ru${i}"><i>${String(i + 1).padStart(2, '0')}</i><b>${nb(t)}</b><small>${nb(s2)}</small></div>`).join('')}</div>`);
@@ -347,7 +347,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     scene(id, a, b, `${photos('se', [9802, 9812, 9820], a, b, { op: 0.3 })}<div class="gridbg"></div>
       <div class="blk seh" id="seh">${kick('Jak probíhá sezóna')}<h2><span>${nb('4 dvoudenní víkendy.')}</span></h2><h2 class="red"><span>${nb('8 závodních dnů.')}</span></h2></div>
       <div class="cal" id="cal"><i class="tline" id="tline"></i>
-        <div class="sea s1" id="sea0"><b>Jaro</b><small>březen – květen</small></div><div class="sea s2" id="sea1"><b>Podzim</b><small>září – listopad</small></div>
+        <div class="sea s1" id="sea0"><b>Jaro</b><small>březen – duben</small></div><div class="sea s2" id="sea1"><b>Podzim</b><small>říjen</small></div>
         <div class="wks">${WK.map(([s2, n], k) => `<div class="wk${n === 'MČR' ? ' mcr' : ''}" id="wk${k}"><small>${n}</small><div class="dd">${[1, 2].map((dn) => `<span class="dpin" id="dp${k * 2 + dn - 1}"><em>${k * 2 + dn}</em><s>den ${dn}</s></span>`).join('')}</div></div>`).join('')}</div>
         <div class="free" id="free"><b>${nb('Volné termíny')}</b><small>${nb('pro další závody doma i v zahraničí')}</small></div></div>`);
     rise('#seh .kick', a + 0.05); rise('#seh h2:nth-of-type(1) span', a + BEAT); rise('#seh h2:nth-of-type(2) span', a + BEAT * 10);
@@ -372,16 +372,16 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     const NM = { A: ['a16', 'Denis Zaikin'], B: ['a08', 'Dominik Švub'], C: ['a11', 'Alexandr Kulaev'], D: ['a14', 'Radim Tosecký'], E: ['a21', 'Miroslav Kučera'] };
     const K = Object.keys(R), CC = { A: '#ffd36b', B: '#d0d6e2', C: '#e0a066', D: '#7fd0ff', E: '#7fd0ff' }, ND = 8;
     const sum = (k, n = ND) => R[k].slice(0, n).reduce((x, y) => x + y, 0);
-    const avg = (k, n = ND) => sum(k, n) / n, cz = (v) => v.toFixed(2).replace('.', ',');
+    const avg = (k, n = ND) => sum(k, n), cz = (v) => String(Math.round(v));
     const worst2 = (k) => R[k].map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 2).map(([, i]) => i);
-    const fin = (k) => (sum(k) - worst2(k).reduce((s2, i) => s2 + R[k][i], 0)) / (ND - 2);
+    const fin = (k) => sum(k) - worst2(k).reduce((s2, i) => s2 + R[k][i], 0);
     const RH = P ? 9.2 * u : 6.4 * u;
     scene(id, a, b, `<div class="rbg"></div>
-      <div class="blk rkh" id="rkh">${kick('Celoroční žebříček')}<h2><span>${nb('Umístění = body.')}</span></h2><h2 class="red"><span>${nb('Nejnižší průměr vede.')}</span></h2></div>
-      <div class="tbl t8" id="tbl"><div class="thd"><span></span>${Array.from({ length: ND }, (_, n) => `<span>${n + 1}</span>`).join('')}<span>Ø</span></div>
+      <div class="blk rkh" id="rkh">${kick('Celoroční žebříček')}<h2><span>${nb('Umístění = body.')}</span></h2><h2 class="red"><span>${nb('Nejnižší součet vede.')}</span></h2></div>
+      <div class="tbl t8" id="tbl"><div class="thd"><span></span>${Array.from({ length: ND }, (_, n) => `<span>${n + 1}</span>`).join('')}<span>Σ</span></div>
         <div class="tbd" style="height:${(RH * 5).toFixed(0)}px">${K.map((k) => `<div class="tr" id="tr${k}" style="height:${RH.toFixed(0)}px"><span class="who" style="--c:${CC[k]}"><i class="wav" style="background-image:url(assets/av/${NM[k][0]}.jpg)"></i><b>${NM[k][1]}</b></span>${R[k].map((v, c) => `<span class="cl${v === AB ? ' ab' : ''}" id="c${k}${c}"><em>${v === AB ? '×' : v}</em><s class="x" id="x${k}${c}"></s></span>`).join('')}<span class="sm" id="sm${k}">0</span><i class="lead" id="ld${k}">1.</i></div>`).join('')}</div>
         <div class="tleg"><span><i>×</i> ${nb('neúčast = počet závodníků + 20 bodů')}</span></div></div>
-      <div class="rksrc" id="rksrc">${nb('Skutečný žebříček sezóny 2026 · troutareacz.cz')}</div><div class="rnote" id="rnote"><b>${nb('Ø = součet umístění / počet závodů')}</b><small>${nb('z 8 dnů se 2 nejhorší škrtají · pojistka, když nestihneš víkend')}</small></div>`);
+      <div class="rksrc" id="rksrc">${nb('Skutečný žebříček sezóny 2026 · troutareacz.cz')}</div><div class="rnote" id="rnote"><b>${nb('Σ = součet umístění, nejnižší vede')}</b><small>${nb('z 8 dnů se 2 nejhorší škrtají · pojistka, když nestihneš víkend')}</small></div>`);
     rise('#rkh .kick', a + 0.05); rise('#rkh h2:nth-of-type(1) span', a + BEAT); rise('#rkh h2:nth-of-type(2) span', a + BEAT * 8);
     K.forEach((k, r) => SET(`#tr${k}`, { y: r * RH }, a));
     T0('#tbl', { opacity: 0, y: 4 * u }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, a + BEAT * 2);
@@ -396,7 +396,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     K.forEach((k) => { worst2(k).forEach((w, j) => {
         T0(`#x${k}${w}`, { scaleX: 0, rotation: -14 }, { scaleX: 1, rotation: -14, duration: 0.3, ease: 'power2.out' }, t2 + j * 0.25);
         T(`#c${k}${w} em`, { opacity: 1 }, { opacity: 0.35, duration: 0.3 }, t2 + 0.1 + j * 0.25); });
-      out.push(`{ const o={v:${avg(k)}}, el=document.getElementById("sm${k}"); tl.fromTo(o,{v:${avg(k)}},{v:${fin(k)},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate(){el.textContent=o.v.toFixed(2).replace(".",",");}}, ${(t2 + 0.5).toFixed(3)}); }`); });
+      out.push(`{ const o={v:${avg(k)}}, el=document.getElementById("sm${k}"); tl.fromTo(o,{v:${avg(k)}},{v:${fin(k)},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate(){el.textContent=String(Math.round(o.v));}}, ${(t2 + 0.5).toFixed(3)}); }`); });
     const ord2 = sortRows(fin, t2 + BEAT * 3);
     T0('#rksrc', { opacity: 0 }, { opacity: 1, duration: 0.5 }, a + BEAT * 3);
     T0(`#ld${ord2[0]}`, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(3)' }, t2 + BEAT * 5);
@@ -497,7 +497,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
       return { y: band, s: 0.5 + d * 1.0, d, half: (4.5 + rnd(i * 5 + 3) * 3) * (1.4 - d * 0.5), ph: rnd(i * 11 + 4), x0: 6 + rnd(i * 17) * 22, x1: (P ? 55 : 45) + rnd(i * 19) * 35, beat: 0.26 + rnd(i * 23) * 0.06 }; });
     scene(id, a, b, `<div class="sysbg"></div><div class="fishes">${FISH.map((fh, i) => `<div class="fw" id="fw${i}" style="top:${fh.y.toFixed(1)}%; --s:${fh.s.toFixed(2)}; opacity:${(0.45 + fh.d * 0.45).toFixed(2)}; filter:blur(${((1 - fh.d) * 3).toFixed(1)}px)"><div class="ff" id="ff${i}"><svg viewBox="0 0 120 40"><g id="fr${i}"><g id="ft${i}"><path d="${TAIL}"/></g><path d="${REAR}"/></g><path d="${FRONT}"/></svg></div></div>`).join('')}</div>
       <div class="blk sysh" id="sysh">${kick('Otevřený systém')}<h1><span>Přihlásit se</span><span class="red">může každý.</span></h1>
-        <div class="sysl" id="sysl">${['Registrace a platba online', 'Losování automaticky', 'Výsledky a žebříček online'].map((t, i) => `<span id="sl${i}"><i>✓</i>${t}</span>`).join('')}</div></div>
+        <div class="sysl" id="sysl">${['Registrace a platba online', 'Losování automaticky', 'Výsledky a žebříček online', 'MČR: nejlepší ze žebříčku'].map((t, i) => `<span id="sl${i}"><i>✓</i>${t}</span>`).join('')}</div></div>
       <div class="dev" id="dev"><img class="lap" id="lap" src="assets/screens/a036.png" alt=""><img class="phn" id="phn" src="assets/screens/a050.png" alt=""></div>`);
     // ryby: plavou tam a zpět v záběru, na konci úseku plynulá otočka (scaleX) s náklonem, ocas a zadek těla kmitají s fázovým posunem
     FISH.forEach((fh, i) => { const dur = len(a, b) + 1, st = a - fh.ph * fh.half, legs = Math.ceil((b - st) / fh.half) + 1, dir0 = i % 2 ? 1 : -1;
@@ -523,7 +523,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   // ===================== 7) JAK ZAČÍT – reálné vybavení (výřezy produktů) v kartách s animací =====================
   {
     const id = 's-start', a = BAR(BARS.start[0]), b = BAR(BARS.start[1]);
-    const KIT = [['Prut', 'Rodio Craft 999.9 Chimera 62L+', 'rod'], ['Naviják', 'Daiwa Exist', 'reel'], ['Nástrahy', 'Rodio Craft NOA', 'lure'], ['Podběrák', 'Timon T-Connection', 'net']];
+    const KIT = [['Prut', 'do 2,7 m · UL / L', 'rod'], ['Naviják', 'velikost 1000–2000', 'reel'], ['Nástrahy', 'plandavky a woblery', 'lure'], ['Podběrák', 'gumová síťka · peán', 'net']];
     const VIS = {
       rod: `<img class="pr-rod" src="assets/cut/g2_rod.png" alt="">`,
       reel: `<img class="pr-reel" src="assets/cut/g2_reel.png" alt="">`,
@@ -955,7 +955,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   .ghud { position:absolute; left:${px(28)}; right:${px(6)}; top:${px(4)}; display:flex; justify-content:space-between; align-items:center; opacity:0; z-index:5; }
   .gpl { display:flex; align-items:center; gap:${px(1.4)}; background:rgba(5,13,34,.8); border-radius:${px(6)}; padding:${px(0.8)} ${px(2.2)} ${px(0.8)} ${px(0.8)}; box-shadow:inset 0 0 0 1px rgba(238,242,249,.18); min-width:${px(52)}; }
   .gp1 { flex-direction:row-reverse; padding:${px(0.8)} ${px(0.8)} ${px(0.8)} ${px(2.2)}; text-align:right; }
-  .gav { width:${px(7.4)}; height:${px(7.4)}; border-radius:50%; background:center/cover; box-shadow:0 0 0 ${px(0.4)} var(--red); flex-shrink:0; } .gp1 .gav { box-shadow:0 0 0 ${px(0.4)} #2a5bd6; }
+  .gav { width:${px(7.4)}; height:${px(7.4)}; border-radius:50%; background:center/cover; box-shadow:0 0 0 ${px(0.4)} var(--red); flex-shrink:0; } .gp1 .gav { box-shadow:0 0 0 ${px(0.4)} #2a5bd6; } .gavx { display:flex; align-items:center; justify-content:center; background:#0d1a33; color:#fff; font-weight:900; font-size:${px(3.4)}; }
   .gpl div { flex:1; } .gpl b { display:block; font:900 ${px(2.4)} Montserrat; text-transform:uppercase; } .gpl small { font:700 ${px(1.6)} Montserrat; text-transform:uppercase; letter-spacing:.12em; color:var(--lb); }
   .gpl em { font:900 ${px(6)}/1 Montserrat; font-style:normal; color:var(--gold); font-variant-numeric:tabular-nums; min-width:${px(4)}; text-align:center; }
   .gclk { position:relative; width:${px(11)}; height:${px(11)}; } .gclk svg { width:100%; height:100%; transform:rotate(-90deg); } .gclk circle { fill:rgba(5,13,34,.6); stroke-width:7; }
