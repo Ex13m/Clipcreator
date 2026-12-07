@@ -12,9 +12,9 @@ Trout Area je moderní sportovní přívlač z Japonska. Lov pstruhů a sivenů 
 
 👉 Chcete to zkusit? Zaregistrujte se už teď na troutareacz.cz, vytvořte si profil a buďte připraveni, až spustíme přihlašování na první závody 2027. Muži, ženy, junioři i začátečníci – všichni za stejných podmínek.
 
-🥈 Všichni, kdo se v roce 2026 zúčastnili mezinárodních závodů, získávají na sezónu 2027 stříbrný účet – automatické přihlašování na všechny vypsané závody.
+🥈 Všichni, kdo se v roce 2026 zúčastnili mezinárodních závodů, získávají stříbrný účet platný po celý rok 2027 – automatické přihlašování na všechny vypsané závody.
 
-🥇 Mistr České republiky Trout Area Denis Zaikin získává na sezónu 2027 zlatý účet. Gratulujeme!
+🥇 Mistr České republiky Trout Area Denis Zaikin získává zlatý účet platný po celý rok 2027. Gratulujeme!
 
 Pravidla najdete na webu v sekci Dokumenty: závodní řád, soutěžní řád, nominační řád a kodex závodníka.
 
@@ -26,5 +26,5 @@ Ve spolupráci s Českým rybářským svazem.
 
 Kalendář sezóny 2027 už brzy! 🎣
 Chceš závodit v Trout Area? Zaregistruj se na troutareacz.cz a buď připraven na první závod.
-Účastníci mezinárodních závodů 2026 = stříbrný účet 🥈 · Denis Zaikin = zlatý účet 🥇
+Účastníci mezinárodních závodů 2026 = stříbrný účet na rok 2027 🥈 · Denis Zaikin = zlatý účet na rok 2027 🥇
 #troutarea #přívlač #pstruh
