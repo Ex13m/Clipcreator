@@ -20,6 +20,7 @@ const len = (a, b) => +(b - a).toFixed(3);
 const rnd = (seed) => { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); };
 const nb = (s) => s.replace(/ ([vkszouaiVKSZOUAI]|na|do|po|za|ke|ve|se|ze|od) /g, ' $1\u00a0');   // čeština: předložky nenechat na konci řádku
 
+const NRY = 4;
 const BARS = { hook: [0, 4], what: [4, 10], glad: [10, 16], duel: [16, 24], cr: [24, 30], all: [30, 35], season: [35, 42], rank: [42, 50], champ: [50, 54], world: [54, 62], num: [62, 66], nomr: [66, 72], sys: [72, 79], start: [79, 85], docs: [85, 90], crs: [90, 94], lakes: [94, 102], spon: [102, 108], cta: [108, 113] };
 // ohniska fotek (x% y%) – ať ořez nesebere hlavy
 const FOC = { 9027: '50% 30%', 9032: '50% 25%', 9005: '50% 30%', 9030: '50% 25%', 9050: '50% 40%', 9028: '50% 20%', 9033: '50% 40%', 9054: '45% 40%', 9014: '50% 60%', 9055: '60% 60%', 9016: '40% 55%', 9006: '35% 60%', 9008: '35% 55%', 9015: '60% 60%', 9007: '50% 40%', 9000: '50% 50%', 86451: '95% 35%', 86406: '50% 30%', 86407: '40% 30%', 86408: '55% 35%', 86409: '50% 55%', 86410: '50% 20%', 86412: '50% 30%', 86422: '60% 25%', 86423: '60% 15%', 86425: '60% 25%',
@@ -70,7 +71,7 @@ function build(W, H, file) {
   // ===================== 1) HOOK: rychlé střihy akce + „Rybaření, jak ho neznáš.“ =====================
   {
     const id = 's-hook', a = 0, b = BAR(BARS.hook[1]), t1 = BAR(2);
-    const fast = [9513, 9302, 9526, 9709, 9308, 9527, 9304, 9707];
+    const fast = [86444, 9302, 9526, 9709, 9308, 9527, 9304, 9707];
     scene(id, a, b, `${photos('hk', fast, BAR(0) + 0.0001, t1, { hard: true })}${photos('hk2', [86442], t1, b, { op: 0.7 })}
       <div class="mega" id="hk-t"><div class="ln"><span>Rybaření,</span></div><div class="ln red"><span>jak ho neznáš.</span></div></div>`);
     rise('#hk-t .ln:nth-child(1) span', t1); rise('#hk-t .ln:nth-child(2) span', t1 + BEAT * 2);
@@ -331,7 +332,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   {
     const id = 's-cr', a = BAR(BARS.cr[0]), b = BAR(BARS.cr[1]);
     const RU = [['Umělé nástrahy', 'plandavky, woblery, gumy · dle propozic'], ['Jednoháčky bez protihrotu', 'wobler může mít 2 háčky'], ['Nástraha min. 18 mm', 'zátěž uvnitř těla'], ['Prut max. 2,7 m', 'bez teleskopů a baitcastu'], ['Podběrák', 'bezuzlová síťka · max. 2 m · peán'], ['Chyť a pusť', 'ryby šetrně zpět do vody']];
-    scene(id, a, b, `${photos('cr', [9513, 86438, 9508], a, b, { op: 0.35 })}
+    scene(id, a, b, `${photos('cr', [9014, 86438, 9508], a, b, { op: 0.35 })}
       <div class="blk rlh" id="rlh">${kick('Soutěžní a závodní řád')}<h2><span>Jednotná pravidla</span></h2><h2 class="red"><span>pro všechny.</span></h2></div>
       <div class="rules" id="rules">${RU.map(([t, s2], i) => `<div class="ru" id="ru${i}"><i>${String(i + 1).padStart(2, '0')}</i><b>${nb(t)}</b><small>${nb(s2)}</small></div>`).join('')}</div>`);
     rise('#rlh .kick', a + 0.05); rise('#rlh h2:nth-of-type(1) span', a + BEAT); rise('#rlh h2:nth-of-type(2) span', a + BEAT * 2);
@@ -665,15 +666,15 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     T0('#pfill', { scaleX: 0 }, { scaleX: 1, duration: DUR, ease: 'none' }, 0);
     T0('#spec', { opacity: 0 }, { opacity: 0.6, duration: 0.8 }, 0.2);
     T('#spec', { opacity: 0.6 }, { opacity: 0, duration: 1.2 }, DUR - 1.4);
-    T0('#bokeh i', { opacity: 0 }, { opacity: 0.8, duration: 1.0, stagger: 0.05 }, 0.5);
-    for (let i = 0; i < 22; i++) T0(`#bk${i}`, { x: 0, y: 0 }, { x: (rnd(i * 3) - 0.5) * 16 * u, y: -(6 + rnd(i * 7) * 14) * u, duration: DUR, ease: 'none' }, 0);
+    T0('#rays i', { opacity: 0 }, { opacity: 1, duration: 1.5, stagger: 0.2 }, 0.5);
+    for (let i = 0; i < NRY; i++) { const sw = 4 + rnd(i * 11) * 6; for (let k = 0, t = 0; t < DUR; k++, t += 12) T0(`#ry${i}`, { rotation: (k % 2 ? sw : -sw) * 0.5 }, { rotation: (k % 2 ? -sw : sw) * 0.5, duration: Math.min(12, DUR - t), ease: 'sine.inOut' }, t); }
     G.downbeats.forEach((t, i) => { if (i % 8 === 4 && t > 2 && t < DUR - 4) T0('#leak', { opacity: 0, xPercent: -40 }, { opacity: 1, xPercent: 40, duration: 1.6, ease: 'sine.inOut', yoyo: false }, t); });
     G.downbeats.forEach((t, i) => { if (i % 8 === 4 && t > 2 && t < DUR - 4) T('#leak', { opacity: 1 }, { opacity: 0, duration: 0.6 }, t + 1.1); });
-    out.push(`{ const SP=${JSON.stringify(SPEC.spec)}, RM=${JSON.stringify(SPEC.rms)}, sb=[...document.querySelectorAll("#spec i")], eq=[...document.querySelectorAll("#peq i")], bk=[...document.querySelectorAll("#bokeh i")], pt=document.getElementById("ptime"), st=document.getElementById("stage"), o={t:0};
+    out.push(`{ const SP=${JSON.stringify(SPEC.spec)}, RM=${JSON.stringify(SPEC.rms)}, sb=[...document.querySelectorAll("#spec i")], eq=[...document.querySelectorAll("#peq i")], bk=[...document.querySelectorAll("#rays i")], pt=document.getElementById("ptime"), st=document.getElementById("stage"), o={t:0};
       tl.fromTo(o,{t:0},{t:${DUR.toFixed(2)},duration:${DUR.toFixed(2)},ease:"none",onUpdate(){ const f=Math.min(SP.length-1,Math.max(0,Math.round(o.t*30))), fr=SP[f], r=RM[f]/99;
         for(let i=0;i<sb.length;i++){ sb[i].style.transform="scaleY("+(0.04+0.96*Math.pow(fr[i]/99,1.6)).toFixed(3)+")"; }
         for(let i=0;i<eq.length;i++){ eq[i].style.transform="scaleY("+(0.15+0.85*fr[2+i*4]/99).toFixed(3)+")"; }
-        for(let i=0;i<bk.length;i++){ bk[i].style.filter="brightness("+(0.6+1.4*r*(0.5+((i*37)%10)/20)).toFixed(2)+")"; }
+        for(let i=0;i<bk.length;i++){ bk[i].style.opacity=(0.35+0.9*r*(0.6+((i*37)%10)/25)).toFixed(3); }
         pt.textContent=Math.floor(o.t/60)+":"+String(Math.floor(o.t%60)).padStart(2,"0");
         st.style.setProperty("--pulse",(r*r).toFixed(3)); }},0); }`);
   }
@@ -1056,7 +1057,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   /* hudební prvky */
   #spec { position:absolute; left:0; right:0; bottom:0; height:${px(P ? 7 : 6)}; display:flex; align-items:flex-end; gap:${px(0.35)}; padding:0 ${px(1)}; z-index:4; pointer-events:none; opacity:.0; mix-blend-mode:screen; }
   #spec i { flex:1; height:100%; transform-origin:50% 100%; transform:scaleY(.05); background:linear-gradient(0deg, rgba(227,30,36,.95), rgba(255,211,107,.85) 60%, rgba(238,242,249,.6)); border-radius:${px(0.3)} ${px(0.3)} 0 0; }
-  #bokeh { position:absolute; inset:0; pointer-events:none; z-index:3; mix-blend-mode:screen; } #bokeh i { position:absolute; width:${px(1.6)}; height:${px(1.6)}; border-radius:50%; background:radial-gradient(circle, rgba(255,230,170,.9), rgba(255,211,107,0) 70%); scale:var(--z); opacity:.0; }
+  #rays { position:absolute; left:-10%; right:-10%; top:-25%; height:150%; pointer-events:none; z-index:3; mix-blend-mode:screen; transform:rotate(22deg); transform-origin:30% 0; } #rays i { position:absolute; top:0; height:100%; transform-origin:50% 0; opacity:0; background:linear-gradient(180deg, rgba(255,236,190,.16), rgba(255,220,150,.05) 40%, transparent 75%); filter:blur(${px(3)}); }
   #leak { position:absolute; inset:-20%; pointer-events:none; z-index:7; mix-blend-mode:screen; opacity:0; background:linear-gradient(115deg, transparent 30%, rgba(255,150,60,.35) 45%, rgba(255,230,180,.5) 50%, rgba(227,30,36,.25) 56%, transparent 70%); }
   #player { position:absolute; ${P ? `left:${px(6)}; right:${px(6)}; bottom:${px(8.5)}; height:${px(12)}` : `right:${px(3)}; bottom:${px(8)}; width:${px(44)}; height:${px(11)}`}; z-index:6; opacity:0; }
   #pcard { position:absolute; inset:0; border-radius:${px(3)}; background:rgba(11,30,66,.72); backdrop-filter:blur(${px(2)}); box-shadow:0 ${px(1.2)} ${px(4)} rgba(0,0,0,.45), inset 0 0 0 1px rgba(238,242,249,.14); }
@@ -1084,7 +1085,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   </div>
   <div id="corner"><img src="assets/ta_logo.png" alt=""></div>
   <div id="spec">${Array.from({ length: 24 }, (_, i) => `<i id="sb${i}"></i>`).join('')}</div>
-  <div id="bokeh">${Array.from({ length: 22 }, (_, i) => `<i id="bk${i}" style="left:${(rnd(i * 31 + 7) * 100).toFixed(1)}%; top:${(rnd(i * 17 + 3) * 100).toFixed(1)}%; --z:${(0.4 + rnd(i * 5 + 1) * 1.2).toFixed(2)}"></i>`).join('')}</div>
+  <div id="rays">${Array.from({ length: NRY }, (_, i) => `<i id="ry${i}" style="left:${(6 + i * 22 + rnd(i * 5) * 8).toFixed(1)}%; width:${(7 + rnd(i * 9 + 2) * 9).toFixed(1)}%; rotate:${(18 + rnd(i * 4) * 10).toFixed(1)}deg"></i>`).join('')}</div>
   <div id="leak"></div>
   <div id="player"><div id="pcard"></div>
     <div id="vwrap"><div id="vinyl"><img src="assets/ta_label.png" alt=""><div class="hole"></div></div><div id="sheen"></div></div>
