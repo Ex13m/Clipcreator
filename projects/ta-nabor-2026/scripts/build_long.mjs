@@ -20,7 +20,7 @@ const len = (a, b) => +(b - a).toFixed(3);
 const rnd = (seed) => { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); };
 const nb = (s) => s.replace(/ ([vkszouaiVKSZOUAI]|na|do|po|za|ke|ve|se|ze|od) /g, ' $1\u00a0');   // čeština: předložky nenechat na konci řádku
 
-const BARS = { hook: [0, 4], what: [4, 10], glad: [10, 16], duel: [16, 24], cr: [24, 30], all: [30, 35], season: [35, 42], rank: [42, 50], champ: [50, 54], world: [54, 62], num: [62, 66], nomr: [66, 76], sys: [76, 83], start: [83, 89], docs: [89, 94], crs: [94, 98], lakes: [98, 106], spon: [106, 112], cta: [112, 117] };
+const BARS = { hook: [0, 4], what: [4, 10], glad: [10, 16], duel: [16, 24], cr: [24, 30], all: [30, 35], season: [35, 42], rank: [42, 50], champ: [50, 54], world: [54, 62], num: [62, 66], nomr: [66, 72], sys: [72, 79], start: [79, 85], docs: [85, 90], crs: [90, 94], lakes: [94, 102], spon: [102, 108], cta: [108, 113] };
 // ohniska fotek (x% y%) – ať ořez nesebere hlavy
 const FOC = { 9027: '50% 30%', 9032: '50% 25%', 9005: '50% 30%', 9030: '50% 25%', 9050: '50% 40%', 9028: '50% 20%', 9033: '50% 40%', 9054: '45% 40%', 9014: '50% 60%', 9055: '60% 60%', 9016: '40% 55%', 9006: '35% 60%', 9008: '35% 55%', 9015: '60% 60%', 9007: '50% 40%', 9000: '50% 50%', 86451: '95% 35%', 86406: '50% 30%', 86407: '40% 30%', 86408: '55% 35%', 86409: '50% 55%', 86410: '50% 20%', 86412: '50% 30%', 86422: '60% 25%', 86423: '60% 15%', 86425: '60% 25%',
   86429: '50% 25%', 86430: '50% 20%', 86431: '50% 30%', 86432: '50% 40%', 86434: '50% 45%', 86435: '50% 55%', 86436: '50% 25%', 86437: '50% 50%', 86438: '50% 60%', 86439: '50% 45%',
@@ -456,35 +456,18 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     outT('#nmh', b);
   }
 
-  // ===================== 5f) PRAVIDLA NOMINACE: H-Battle/ATLAS = 6 z 8; MS FIPSed = 2 žebříček + 2 trenér + 5. trenér se souhlasem týmu =====================
+  // ===================== 5f) NOMINACE: jen odkaz na Nominační řád (bez detailů) =====================
   {
     const id = 's-nomr', a = BAR(BARS.nomr[0]), b = BAR(BARS.nomr[1]);
-    const RES = [4, 12, 2, 7, 15, 3, 5, 9], worst = [1, 4];
-    const SEAT = [['1', 'žebříček', 'rk'], ['2', 'žebříček', 'rk'], ['3', 'trenér', 'co'], ['4', 'trenér', 'co'], ['5', 'trenér + tým', 'tm']];
     scene(id, a, b, `${photos('nr', [9901, 9601], a, b, { op: 0.22 })}<div class="nrbg"></div>
       <div class="blk nrh" id="nrh">${kick('Nominace na mezinárodní závody')}<h2><span>Jak se nominuje?</span></h2></div>
-      <div class="nc nc0" id="nc0"><div class="nct"><span class="ncl"><img src="assets/lg_hb.png" alt=""></span><span class="ncl"><img src="assets/lg_atlas.png" alt=""></span><div><b>H-Battle · ATLAS</b><small>${nb('rozhoduje průběžný žebříček')}</small></div></div>
-        <div class="slots">${RES.map((v, i) => `<span class="slt" id="nsl${i}"><em>${v}.</em><s class="x" id="slx${i}"></s><i>${i + 1}</i></span>`).join('')}</div>
-        <div class="ncf" id="ncf0"><b>6</b> ${nb('nejlepších výsledků z posledních')} <b>8</b> ${nb('závodů')}</div></div>
-      <div class="nc nc1" id="nc1"><div class="nct"><span class="ncl"><img src="assets/lg_fips.png" alt=""></span><div><b>Mistrovství světa</b><small>FIPSed · reprezentace ČR</small></div></div>
-        <div class="seats">${SEAT.map(([n, t, c], i) => `<div class="seat ${c}" id="se${i}"><i>${n}</i><small>${t}</small></div>`).join('')}<span class="tok" id="tok">✓ ${nb('schvaluje tým')}</span></div>
-        <div class="ncf" id="ncf1"><span class="lgd rk">● žebříček 6 z 8</span><span class="lgd co">● návrh trenéra</span><span class="lgd tm">● trenér + souhlas týmu</span></div></div>`);
+      <div class="nc ncx" id="ncx"><div class="nct"><span class="ncd">PDF</span><div><b>${nb('Nominační řád')}</b><small>${nb('základem je žebříček · troutareacz.cz › Dokumenty')}</small></div></div>
+        <div class="ncls">${['lg_hb', 'lg_atlas', 'lg_fips'].map((l, i) => `<span class="ncl" id="ncl${i}"><img src="assets/${l}.png" alt=""></span>`).join('')}</div></div>`);
     rise('#nrh .kick', a + 0.05); rise('#nrh h2 span', a + BEAT);
-    T0('#nc0', { opacity: 0, x: -8 * u, rotationY: 25, transformPerspective: 1400 }, { opacity: 1, x: 0, rotationY: 0, duration: 0.7, ease: 'expo.out' }, a + 1.5);
-    T0('#nc0 .ncl', { scale: 0.3, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)', stagger: 0.12 }, a + 1.7);
-    T0('.slt', { opacity: 0, y: -3 * u, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(2.5)', stagger: 0.16 }, a + 3.3);
-    worst.forEach((w, j) => { T0(`#slx${w}`, { scaleX: 0, rotation: -14 }, { scaleX: 1, rotation: -14, duration: 0.3, ease: 'power2.out' }, a + 6.2 + j * 0.25);
-      T(`#nsl${w}`, { opacity: 1 }, { opacity: 0.4, duration: 0.3 }, a + 6.3 + j * 0.25); });
-    T(RES.map((_, i) => i).filter((i) => !worst.includes(i)).map((i) => `#nsl${i}`).join(', '), { backgroundColor: 'rgba(255,211,107,0)' }, { backgroundColor: 'rgba(255,211,107,.9)', color: '#0b1e42', duration: 0.3, stagger: 0.07 }, a + 6.9);
-    pop('#ncf0', a + 7.2);
-    T0('#nc1', { opacity: 0, x: 8 * u, rotationY: -25, transformPerspective: 1400 }, { opacity: 1, x: 0, rotationY: 0, duration: 0.7, ease: 'expo.out' }, a + 8.6);
-    T0('#nc1 .ncl', { scale: 0.3, rotation: 40 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2)' }, a + 8.8);
-    T(`#nc0`, { opacity: 1 }, { opacity: 0.55, duration: 0.4 }, a + 8.6);
-    [[0, 1, 10.3], [2, 3, 12.6], [4, 4, 14.4]].forEach(([i0, i1, t]) => { for (let i = i0; i <= i1; i++) T0(`#se${i}`, { opacity: 0, y: 4 * u, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(2.2)' }, a + t + (i - i0) * 0.2); });
-    T0('#tok', { opacity: 0, scale: 0.4, rotation: -10 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.45, ease: 'back.out(3)' }, a + 16.0);
-    T('#se4', { boxShadow: '0 0 0 0px rgba(227,30,36,0)' }, { boxShadow: `0 0 0 ${px(0.8)} rgba(227,30,36,.9)`, duration: 0.3, yoyo: true, repeat: 3 }, a + 16.0);
-    T0('#ncf1 span', { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.15 }, a + 10.8);
-    outT('#nrh, #nc0, #nc1', b);
+    T0('#ncx', { opacity: 0, y: 6 * u, rotationX: 25, transformPerspective: 1400 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.8, ease: 'expo.out' }, a + 1.8);
+    T0('#ncx .ncd', { scale: 0.3, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2.5)' }, a + 2.1);
+    T0('#ncx .ncl', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2.2)', stagger: 0.25 }, a + 3.6);
+    outT('#nrh, #ncx', b);
   }
 
   // ===================== 6) OTEVŘENÝ SYSTÉM (jen krátce, pozadí: tmavé siluety pstruhů) =====================
@@ -971,7 +954,9 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
   .nrbg { position:absolute; inset:0; background:radial-gradient(70% 70% at 50% 60%, rgba(42,74,168,.55), rgba(5,13,34,.6) 70%); }
   .nrh { top:${px(13)}; }
   .nc { position:absolute; top:${px(36)}; width:${px(78)}; background:rgba(238,242,249,.97); color:var(--navy); border-radius:${px(2)}; padding:${px(2.4)}; opacity:0; box-shadow:0 ${px(1.4)} ${px(5)} rgba(0,0,0,.5); }
-  .nc0 { left:${px(7)}; } .nc1 { left:${px(92)}; }
+  .nc0 { left:${px(7)}; } .nc1 { left:${px(92)}; } .ncx { left:50%; margin-left:${px(-48)}; width:${px(96)}; top:${px(38)}; padding:${px(3.4)}; }
+  .ncd { width:${px(10)}; height:${px(12.5)}; border-radius:${px(1)}; background:var(--red); color:#fff; font:900 ${px(2.8)} Montserrat; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ncx .nct b { font-size:${px(5)}; } .ncx .nct small { font-size:${px(2.4)}; } .ncls { display:flex; gap:${px(2.4)}; margin-top:${px(3)}; padding-left:${px(11.4)}; }
   .nct { display:flex; align-items:center; gap:${px(1.4)}; } .ncl { width:${px(8.4)}; height:${px(8.4)}; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:0 0 0 ${px(0.3)} rgba(48,66,133,.25); flex-shrink:0; } .ncl img { width:92%; height:92%; object-fit:contain; }
   .nct b { display:block; font:900 ${px(3.4)} Montserrat; text-transform:uppercase; color:var(--blue); } .nct small { display:block; font:700 ${px(1.9)} Montserrat; color:#5a6a9a; }
   .slots { display:grid; grid-template-columns:repeat(8, 1fr); gap:${px(0.9)}; margin-top:${px(2.6)}; }
