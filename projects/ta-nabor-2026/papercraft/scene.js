@@ -33,6 +33,11 @@ const IMGS = { ta: 'assets/ta_logo.png', taRound: 'assets/ta_round.png', crs: 'a
   docZR: 'assets/docs/tournament-rules-02.png', docSR: 'assets/docs/competition-rules-2.png', docNR: 'assets/docs/nomination-regulations-2.png', docKZ: 'assets/docs/codex-2.png' };
 await Promise.all(Object.entries(IMGS).map(([k, src]) => new Promise((res) => { const im = new Image(); im.onload = () => { IMG[k] = im; res(); }; im.onerror = () => { console.error('image failed: ' + src); res(); }; im.src = src; })));
 
+// the paper billboard's footage (scripts/screen_frames.py): every frame preloaded, swapped on the fixed clock
+const SCREEN = await (await fetch('assets/screen/index.json')).json();
+await Promise.all(Object.entries(SCREEN).map(([name, c]) => { c.frames = []; return Promise.all(Array.from({ length: c.n }, (_, i) => new Promise((res) => {
+  const im = new Image(); im.onload = () => { c.frames[i] = im; res(); }; im.onerror = () => { console.error('screen frame failed', name, i); res(); }; im.src = `assets/screen/${name}/f${String(i).padStart(3, '0')}.jpg`; }))); }));
+
 // ---- 1. palette -------------------------------------------------------------------------------------------------------
 const C = {
   ground: '#d6cba6', wash: '#b6ad84', washB: '#c7bb90', washC: '#d9cca2', path: '#ebdfc4', bankGrass: '#b3ad7f', pageBase: '#d3c89f',
@@ -353,9 +358,9 @@ function calendarPage(season, wk, d0, { mcr = false } = {}) {
       for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) g.strokeRect(b.x0 + 0.2 + c * (b.w - 0.4) / 7, b.y0 + 0.2 + r * 0.82, (b.w - 0.4) / 7, 0.82);
     });
     [0, 1].forEach((k) => {
-      const x = b.x0 + 0.2 + (5 + k) * (b.w - 0.4) / 7, cw = (b.w - 0.4) / 7;
-      P.layer((g) => rrect(g, x - cw * 0.55, b.y0 + 0.45, cw * 2.0, 2.3, 0.12), mcr ? C.red : C.navy, { lip: 0.7, shadow: 1 });
-      P.draw((g) => { T(g, String(d0 + k), x + cw * 0.45, b.y0 + 1.45, 1.0, { align: 'center', color: C.paper }); T(g, `den ${k + 1}`, x + cw * 0.45, b.y0 + 0.75, 0.3, { align: 'center', color: C.paper, weight: 800 }); });
+      const cw = (b.w - 0.4) / 7, x = b.x0 + 0.2 + (3.6 + k * 1.75) * cw;
+      P.layer((g) => rrect(g, x - cw * 0.3, b.y0 + 0.45, cw * 1.5, 2.3, 0.12), mcr ? C.red : C.navy, { lip: 0.7, shadow: 1 });
+      P.draw((g) => { T(g, String(d0 + k), x + cw * 0.45, b.y0 + 1.45, 0.95, { align: 'center', color: C.paper }); T(g, `den ${k + 1}`, x + cw * 0.45, b.y0 + 0.75, 0.3, { align: 'center', color: C.paper, weight: 800 }); });
     });
   } });
 }
@@ -403,6 +408,32 @@ function backdrop(seed, { z0 = -15, z1 = -11, x0 = -26, x1 = 26, kinds = ['birch
     tree(kinds[k++ % kinds.length], x, between(z0, z1), between(0.85, 1.1));
     if (rnd() < bushes) bush(x + between(-1.5, 1.5), between(z1 + 1.5, z1 + 3.5), { scale: 0.75 });
   }
+}
+
+// the paper billboard: a folded frame on two posts, cream mat, red sill, the TA logo card on top; the screen itself
+// is a printed sheet (paperMaterial: lit like the rest) whose print is swapped on the fixed clock (real footage,
+// re-styled as paper by scripts/screen_frames.py). program: [{ t0, t1 (s into the scene), clip, fps, kb: [z0, z1], focus: [fx, fy] }]
+const SCREENS = [];
+function bigScreen(dx, dz, { w = 12, legH = 3.0, at, yaw = 0, program = [] } = {}) {
+  const h = w * 9 / 16, x = CUR.x + dx, z = CUR.z + dz, rim = 0.55, ax = w / 2 - 1.6, lw = 0.55, top = legH + h + rim * 2, cw = 4.4, ch = 1.7;
+  const pts = [[-ax - lw / 2, 0], [-ax + lw / 2, 0], [-ax + lw / 2, legH], [ax - lw / 2, legH], [ax - lw / 2, 0], [ax + lw / 2, 0], [ax + lw / 2, legH], [w / 2 + rim, legH], [w / 2 + rim, top],
+    [cw / 2, top], [cw / 2, top + ch], [-cw / 2, top + ch], [-cw / 2, top], [-w / 2 - rim, top], [-w / 2 - rim, legH], [-ax - lw / 2, legH]];
+  const cut = P2.roughen(pts, rnd, { amp: 0.02 });
+  const paint = (P) => { P.fill(C.woodD); P.felt(0.35);
+    P.layer((g) => rrect(g, -w / 2 - rim + 0.12, legH + 0.12, w + 2 * rim - 0.24, h + 2 * rim - 0.24, 0.12), C.navy, { lip: 0.6, shadow: 0.6 });
+    P.layer((g) => rrect(g, -w / 2 - 0.18, legH + rim - 0.18, w + 0.36, h + 0.36, 0.06), C.cream, { lip: 0.5, shadow: 0.7 });
+    P.layer((g) => g.fillRect(-w / 2 - rim + 0.12, legH + 0.12, w + 2 * rim - 0.24, 0.18), C.red, { lip: 0.3 });
+    P.layer((g) => rrect(g, -cw / 2 + 0.12, top - 0.2, cw - 0.24, ch + 0.08, 0.12), C.navy, { lip: 0.6, shadow: 0.8 });
+    P.draw((g) => fitIM(g, IMG.ta, 0, top + ch / 2 - 0.08, cw - 0.6, ch - 0.45));
+    P.innerShade('#2a1a10', { alpha: 0.22 }); };
+  const card = makeCard(cut, { paint, ...H.cardOpts(x, z, 1, null, 1.6) });
+  const tex = new THREE.Texture(); tex.colorSpace = THREE.SRGBColorSpace; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), paperMaterial({ map: tex })); mesh.receiveShadow = true;
+  const base = legH + rim + h / 2; mesh.position.set(0, base, 0.1); mesh.visible = false;
+  const node = new THREE.Group(); node.add(card, mesh);
+  const hh = putNode(node, { dx, dz, height: top + ch, yaw, at });
+  const S = { st: CUR, tex, mesh, program, cur: null, h: hh, base, hgt: h, center: [dx, base, dz], w };
+  SCREENS.push(S); return S;
 }
 
 // ---- 8. the printed page: the meadow, a track linking the stations, one printed "spread" per station ---------------------------
@@ -504,7 +535,7 @@ function pondWorld(st, seed, { rx = 11, rz = 6, cx = 1, cz = -3, pegs = [3.0, 3.
   pegs.forEach((a, i) => {
     const [x, z] = ellAt(cx, cz, rx, rz, a, 1.2), dir = x < cx ? 1 : -1;
     put(...angler(i + seed, dir), { dx: x, dz: z, sway: 0.15, at: rb(z) });
-    const [px, pz] = ellAt(cx, cz, rx, rz, a - 0.09 * dir, 1.34); put(...pegPost(i), { dx: px, dz: pz, at: rb(pz) });
+    const [px, pz] = ellAt(cx, cz, rx, rz, a - 0.09 * dir, 1.34); put(...pegPost(i, i + 1), { dx: px, dz: pz, at: rb(pz), res: 1.4 });
     const [gx, gz] = ellAt(cx, cz, rx, rz, a - 0.05 * dir, 1.46);
     put(...(i % 2 ? net() : bucket(pick(['#c9c2a8', '#5a7a8a', C.red]))), { dx: gx + 0.8, dz: gz, at: rb(gz) });
   });
@@ -526,14 +557,15 @@ TL(CUR, [
 ]);
 
 // --- 2 WHAT: modern lure fishing from Japan; a caster, a sakura, a JP flag, trout and char
-shot('what', { yaw: [-12, 8], pitch: [40, 44], dist: [42, 36], off: [[-8, 1.6, -1], [-6, 1.6, 0]] });
+shot('what', { yaw: [-12, 4], pitch: [38, 30], dist: [40, 30], off: [[-4, 1.8, -1], [8, 5.0, -10]] });
 CUR = ST.what; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { pondPrint(g, r, 4, -2, 9, 5); mat(g, r, -5.5, 2.5, 0.4); mat(g, r, 10, 5, -0.3); });
 rnd = P2.rng(41);
 put(...angler(2, 1, { pose: 'cast', jacket: C.navy, cap: C.red }), { dx: -6.5, dz: 3.2, at: 0.9 });
 put(...angler(5, -1, { pose: 'fight', jacket: C.red, cap: C.navy }), { dx: 13.5, dz: 3.5, at: 1.0 });
 put(...net(), { dx: 11.5, dz: 5.5, at: 1.1 }); put(...pegPost(1, 1), { dx: -8.2, dz: 4.4 }); put(...pegPost(2, 2), { dx: 15.5, dz: 4.6 });
-tree('blossom', 15, -9, 1.1); tree('blossom', 9, -11, 0.9); put(...nationFlag('jp'), { dx: 18, dz: -4 }); put(...nationFlag('cz'), { dx: -10, dz: -5 });
+tree('blossom', 22, -8, 1.1); tree('blossom', -15, -9, 0.9); put(...nationFlag('jp'), { dx: 20.5, dz: -3 });
+bigScreen(12, -10, { w: 12, legH: 2.4, at: 0.9, program: [{ t0: 1.6, t1: 12.5, clip: 'comp' }] }); put(...nationFlag('cz'), { dx: -10, dz: -5 });
 backdrop(42, { z0: -17, z1: -13, x0: -22, x1: 6, kinds: ['birch', 'pine', 'rowan'] });
 for (const [x, z] of [[-3, 3.6], [8, -7.6], [-4, -6.4]]) put(...reedsPiece(), { dx: x, dz: z, sway: 0.9 });
 put(...rock(), { dx: 4, dz: 5.4, scale: 0.7 }); bush(-14, 2); bush(20, 6, { scale: 0.9 });
@@ -546,7 +578,7 @@ TL(CUR, [
 ]);
 
 // --- 3 GLAD: one-on-one duel across the water, flip-card score 0:0 -> 1:0 -> 1:1 -> 2:1
-shot('glad', { yaw: [-8, 8], pitch: [38, 42], dist: [40, 36], off: [[0, 1.6, 1], [0, 1.6, 1]] });
+shot('glad', { yaw: [-8, 4], pitch: [38, 32], dist: [42, 44], off: [[0, 2.0, 1], [3, 3.4, -2]] });
 CUR = ST.glad; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { pondPrint(g, r, 0, -2, 8, 4.4); mat(g, r, -10, -1.5, 1.57); mat(g, r, 10, -1.5, 1.57); gravelPlaza(g, r, 0, 7.5, 8, 2.4); });
 rnd = P2.rng(51);
@@ -562,7 +594,8 @@ SCORE.forEach(([t, side, n], k) => { const nxt = SCORE.slice(k + 1).find((s) => 
   put(...digit(n, side === 'A' ? '#2a5bd6' : C.red), { dx: side === 'A' ? -2.5 : 2.5, dz, at: t ? t + 0.25 : 1.6, fall: nxt ? CUR.a + nxt[0] : undefined, res: 1.5 }); });
 leap(CUR, 2.4, -5, -2, { span: 2.6 }); leap(CUR, 4.7, 5, -2.5, { span: 2.6, kind: 'char' }); leap(CUR, 7.2, -4.5, -1, { span: 2.4 });
 leap(CUR, 3.6, -8.6, -0.6, { span: 2.2, h: 1.6, scale: 1.1 }); leap(CUR, 5.9, 8.6, -0.6, { span: 2.2, h: 1.6, scale: 1.1 }); leap(CUR, 8.4, -8.6, -0.4, { span: 2.2, h: 1.6, scale: 1.1 });
-backdrop(52, { z0: -15, z1: -11, x0: -22, x1: 22 }); bush(-16, 4); bush(16, 5);
+backdrop(52, { z0: -21, z1: -18, x0: -22, x1: 22 }); bush(-16, 4); bush(16, 5);
+bigScreen(11, -12, { w: 9.5, legH: 2.0, yaw: -0.15, at: 0.9, program: [{ t0: 4.2, t1: 12, clip: 'duel' }] });
 TL(CUR, [
   { t0: 0.5, x: L0, y: 150, text: 'Souboj jeden na jednoho', style: 'kick', hinge: 'left' },
   { t0: 0.5 + B(1), x: L0, y: 200, text: '20 minut. Kdo uloví víc, vyhrává.', style: 'h2', rot: -0.5 },
@@ -597,14 +630,15 @@ TL(CUR, [
 ]);
 
 // --- 5 CR: six rule cards rise on the beat
-shot('cr', { yaw: [-6, 6], pitch: [34, 38], dist: [40, 37], off: [[-3.5, 3.4, -1], [-2.5, 3.4, -1]] });
+shot('cr', { yaw: [-4, -10], pitch: [36, 34], dist: [44, 44], off: [[0, 3.0, 0], [5, 3.6, -1]] });
 CUR = ST.cr; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { gravelPlaza(g, r, 2, 0, 17, 8); pondPrint(g, r, 2, -14, 14, 3.2, { ring: false }); });
 rnd = P2.rng(71);
 const RULES = [['01', 'lure', 'Umělé nástrahy', 'plandavky, woblery, gumy · dle propozic'], ['02', 'hook', 'Jednoháčky bez protihrotu', 'wobler může mít 2 háčky'], ['03', 'ruler', 'Nástraha min. 18 mm', 'zátěž uvnitř těla'],
   ['04', 'rod', 'Prut max. 2,7 m', 'bez teleskopů a baitcastu'], ['05', 'net', 'Podběrák', 'bezuzlová síťka · max. 2 m · peán'], ['06', 'release', 'Chyť a pusť', 'ryby šetrně zpět do vody']];
 RULES.forEach(([num, ic, title, sub], i) => { const row = i < 3 ? 0 : 1, col = i % 3;
-  put(...infoCard({ num, ic, title, sub, legH: row ? 0.5 : 3.6 }), { dx: -4 + col * 6.2, dz: row ? 4.2 : -2.2, at: 0.9 + B(2) + i * B(2), res: 2.4, yaw: 0 }); });
+  put(...infoCard({ num, ic, title, sub, legH: row ? 0.5 : 3.6 }), { dx: -4 + col * 6.2, dz: row ? 4.2 : -2.2, at: [1.5, 2.4, 3.3, 4.2, 6.2, 7.3][i], res: 2.4, yaw: 0 }); });
+bigScreen(18, -7, { w: 10, legH: 2.0, at: 1.2, yaw: -0.15, program: [{ t0: 6.0, t1: 7.6, clip: 'netw', kb: [1.0, 1.06] }, { t0: 7.6, t1: 12, clip: 'release', kb: [1.0, 1.14], focus: [0.6, 0.45] }] });
 put(...angler(3, -1, { pose: 'net' }), { dx: 13.5, dz: 5, at: 0.8 }); put(...bucket(C.red), { dx: 15, dz: 6.5 });
 backdrop(72, { z0: -22, z1: -18, x0: -22, x1: 24 }); bush(-14, 3); tree('rowan', -16, -7);
 TL(CUR, [
@@ -649,7 +683,7 @@ TL(CUR, [
 ]);
 
 // --- 8 RANK: the season ranking as a stepped stack of row strips (each its own card)
-shot('rank', { yaw: [-5, 5], pitch: [30, 34], dist: [36, 33], off: [[1.5, 4.2, -2], [1.5, 4.0, -2]] });
+shot('rank', { yaw: [-5, 5], pitch: [30, 32], dist: [38, 36], off: [[1.5, 5.6, -2], [1.5, 5.4, -2]] });
 CUR = ST.rank; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { gravelPlaza(g, r, 2, 0, 16, 7); });
 rnd = P2.rng(101);
@@ -661,28 +695,31 @@ const strip = (k, cells) => board(RW, 1.25, { legH: 0.6 + (5 - k) * 1.12, frame:
 put(...strip(0, (g, b) => { for (let c = 0; c < 8; c++) T(g, String(c + 1), COLX(c), b.y0 + 0.3, 0.55, { align: 'center', color: C.paper }); T(g, 'Σ', COLX(8.3), b.y0 + 0.3, 0.62, { align: 'center', color: C.gold }); T(g, 'den', -RW / 2 + 0.5, b.y0 + 0.32, 0.45, { color: '#b8c0d8', weight: 800 }); }), { dx: 1, dz: -3.6, at: 0.6, res: 2.2, yaw: 0 });
 Object.keys(RK).forEach((key, k) => {
   const v = RK[key], w2 = worst2(v), sum = v.reduce((a, b) => a + b, 0) - w2.reduce((s, i) => s + v[i], 0);
-  put(...strip(k + 1, (g, b) => {
+  const row = (full) => strip(k + 1, (g, b) => {
     T(g, `${k + 1}.`, -RW / 2 + 0.35, b.y0 + 0.3, 0.55, { color: C.red });
     T(g, RN[key], -RW / 2 + 1.25, b.y0 + 0.3, 0.5, { maxW: 4.3 });
-    v.forEach((n, c) => { const cut = w2.includes(c); T(g, String(n), COLX(c), b.y0 + 0.3, 0.55, { align: 'center', color: cut ? '#9a8f80' : C.navy, weight: cut ? 800 : 900 });
+    v.forEach((n, c) => { const cut = full && w2.includes(c); T(g, String(n), COLX(c), b.y0 + 0.3, 0.55, { align: 'center', color: cut ? '#9a8f80' : C.navy, weight: cut ? 800 : 900 });
       if (cut) { g.strokeStyle = C.red; g.lineWidth = 0.09; g.beginPath(); g.moveTo(COLX(c) - 0.42, b.y0 + 0.26); g.lineTo(COLX(c) + 0.42, b.y0 + 0.66); g.stroke(); } });
-    g.fillStyle = k === 0 ? C.gold : '#e8dcc0'; D.rect(g, COLX(8.3) - 0.72, b.y0 + 0.06, 1.44, b.h - 0.12, 0.08);
-    T(g, String(sum), COLX(8.3), b.y0 + 0.28, 0.62, { align: 'center', color: C.navy });
-  }), { dx: 1, dz: -3.6 + (k + 1) * 0.95, at: B(2) + k * B(2), res: 2.2, yaw: 0 });
+    g.fillStyle = full ? (k === 0 ? C.gold : '#e8dcc0') : '#efe8da'; D.rect(g, COLX(8.3) - 0.72, b.y0 + 0.06, 1.44, b.h - 0.12, 0.08);
+    if (full) T(g, String(sum), COLX(8.3), b.y0 + 0.28, 0.62, { align: 'center', color: C.navy });
+  });
+  // first the plain row (placings = points), then the summed row with the two worst days struck folds up over it
+  put(...row(false), { dx: 1, dz: -3.6 + (k + 1) * 0.95, at: B(2) + k * B(2), res: 2.2, yaw: 0 });
+  put(...row(true), { dx: 1, dz: -3.6 + (k + 1) * 0.95 + 0.05, at: 7.4 + k * 0.25, res: 2.2, yaw: 0 });
 });
-put(...board(6.4, 1.3, { legH: 0.3, frame: C.navy, bg: C.paper, rim: 0.1, content: (P, b) => P.draw((g) => { T(g, '×', b.x0 + 0.25, b.y0 + 0.27, 0.7, { color: C.red }); T(g, 'neúčast = počet závodníků + 20 bodů', b.x0 + 0.95, b.y0 + 0.36, 0.36, { weight: 600, family: 'Source Sans 3', maxW: b.w - 1.1 }); }) }), { dx: 12, dz: 4.8, at: B(14), res: 2, yaw: -0.1 });
+put(...board(6.4, 1.3, { legH: 0.3, frame: C.navy, bg: C.paper, rim: 0.1, content: (P, b) => P.draw((g) => { T(g, '×', b.x0 + 0.25, b.y0 + 0.27, 0.7, { color: C.red }); T(g, 'neúčast = počet závodníků + 20 bodů', b.x0 + 0.95, b.y0 + 0.36, 0.36, { weight: 600, family: 'Source Sans 3', maxW: b.w - 1.1 }); }) }), { dx: 7.5, dz: 5.6, at: B(14), res: 2, yaw: -0.1 });
 put(...figure(5, { jacket: C.navy, cap: C.red }), { dx: -12, dz: 3.5 }); put(...flagPole(0), { dx: -14.5, dz: 0 }); put(...flagPole(1), { dx: 16.5, dz: 0 });
 backdrop(102, { z0: -18, z1: -14, x0: -22, x1: 24 });
 TL(CUR, [
   { t0: 0.35, x: L0, y: 120, text: 'Celoroční žebříček', style: 'kick', hinge: 'left' },
   { t0: 0.35 + B(1), x: L0, y: 168, text: 'Umístění = body.', style: 'h2', rot: -0.5 },
-  { t0: 0.35 + B(8), x: L0 + 10, y: 252, text: 'Nejnižší součet vede.', style: 'h2', variant: 'red', rot: 0.5 },
+  { t0: 6.2, x: L0 + 10, y: 252, text: 'Nejnižší součet vede.', style: 'h2', variant: 'red', rot: 0.5 },
   { t0: B(12), x: L0, y: 900, text: 'Σ = součet umístění, nejnižší vede\nz 8 dnů se 2 nejhorší škrtají · pojistka, když nestihneš víkend', style: 'small', hinge: 'bottom', stripe: C.red },
   { t0: B(16), x: 1830, y: 120, anchor: 'tr', text: 'Skutečný žebříček sezóny 2026 · troutareacz.cz', style: 'small', variant: 'navy', hinge: 'top' },
 ]);
 
 // --- 9 CHAMP: podium, cup, sunburst, confetti
-shot('champ', { yaw: [-6, 6], pitch: [30, 33], dist: [34, 30], off: [[0, 5.5, 0], [0, 5.2, 0]] });
+shot('champ', { yaw: [-6, 6], pitch: [30, 30], dist: [34, 36], off: [[0, 5.5, 0], [-5, 5.2, -1]] });
 CUR = ST.champ; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { gravelPlaza(g, r, 0, 1, 14, 6); });
 rnd = P2.rng(111);
@@ -707,7 +744,8 @@ const rays = (() => { const pts = [[0, 0]]; for (let i = 0; i <= 24; i++) { cons
   return [P2.roughen(pts.slice(0, -1), rnd, { amp: 0.03 }), (P) => { P.fill(C.gold); P.felt(0.4); P.layer((g) => { for (let i = 0; i < 24; i += 2) { const a0 = Math.PI * (0.06 + 0.88 * i / 24), a1 = Math.PI * (0.06 + 0.88 * (i + 1) / 24); g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a0) * 10, Math.sin(a0) * 10); g.lineTo(Math.cos(a1) * 10, Math.sin(a1) * 10); g.fill(); } }, '#f3d68a', { lip: 0.5 }); P.innerShade('#6a3a10', { alpha: 0.3 }); }]; })();
 put(...rays, { dx: 0, dz: -3.5, at: 0.3, yaw: 0 });
 put(...bunting(), { dx: -9, dz: -2 }); put(...bunting(), { dx: 9.5, dz: -2 });
-for (const [x, k] of [[-12, 0], [12.5, 1], [-6.5, 2], [7, 0]]) put(...flagPole(k), { dx: x, dz: 3 + (k % 2) });
+for (const [x, k] of [[-19, 0], [12.5, 1], [-6.5, 2], [7, 0]]) put(...flagPole(k), { dx: x, dz: 3 + (k % 2) });
+bigScreen(-14, -5, { w: 9, legH: 2.0, at: 0.6, yaw: 0.2, program: [{ t0: 2.0, t1: 9, clip: 'podium', kb: [1.0, 1.12], focus: [0.5, 0.55] }] });
 backdrop(112, { z0: -16, z1: -12, x0: -22, x1: 22 });
 const CONFETTI = [1.1, 1.1 + B(4), 1.1 + B(8), 1.1 + B(12)].map((t) => CUR.a + t);
 TL(CUR, [
@@ -718,9 +756,9 @@ TL(CUR, [
 ]);
 
 // --- 10 WORLD: a printed map, a door that opens, flags + routes from CZ, three international boards
-shot('world', { yaw: [-10, 10], pitch: [40, 44], dist: [44, 40], off: [[-1, 2.4, 0], [0, 2.2, 0]] });
+shot('world', { yaw: [-10, 6], pitch: [38, 34], dist: [48, 47], off: [[-2, 3.0, -2], [1, 3.6, -2]] });
 CUR = ST.world; setBuildCamera(CUR);
-const FLAGS = [['cz', -6, 3], ['pl', -2, -8], ['sk', 4, -4.5], ['de', -12, -7], ['at', 2, 1.5], ['it', -9, -1], ['hu', 9, -1], ['si', 7, 4], ['jp', 15, -9]];
+const FLAGS = [['cz', -6, 3], ['pl', -2, -8], ['sk', 4, -4.5], ['de', -12, -7], ['at', 2, 1.5], ['it', -9, -1], ['hu', 9, -1], ['si', 7, 4], ['jp', 19, -2]];
 stationPage(CUR, (g, r) => {
   tornFill(g, r, [[-26, -20], [27, -21], [26, 18], [-25, 19]], '#e8dcbc');
   g.strokeStyle = 'rgba(28,42,90,0.16)'; g.lineWidth = 0.08; for (let x = -24; x <= 24; x += 4) { g.beginPath(); g.moveTo(x, -20); g.lineTo(x + 1.2, 18); g.stroke(); } for (let z = -18; z <= 16; z += 4) { g.beginPath(); g.moveTo(-25, z); g.lineTo(26, z - 0.6); g.stroke(); }
@@ -735,7 +773,8 @@ FLAGS.forEach(([c, x, z], k) => put(...nationFlag(c, { pole: c === 'cz' ? 5.2 : 
 put(...board(4.0, 6.2, { legH: 0, frame: C.cream, bg: '#2a3a6a', rim: 0.35, content: (P, b) => P.draw((g) => { const gr = g.createLinearGradient(0, b.y0, 0, b.y0 + b.h); gr.addColorStop(0, '#f6dca0'); gr.addColorStop(1, '#fff3d6'); g.fillStyle = gr; g.fillRect(b.x0, b.y0, b.w, b.h); }) }), { dx: -15.5, dz: 4, at: 0.5, yaw: 0.25 });
 const doorH = put(P2.roughen([[0, 0], [3.25, 0], [3.25, 5.45], [0, 5.45]], rnd, { amp: 0.01 }), (P) => { P.fill(C.red); P.felt(0.4); P.layer((g) => { D.rect(g, 0.35, 0.4, 2.55, 2.1, 0.08); D.rect(g, 0.35, 2.9, 2.55, 2.2, 0.08); }, P2.shade(C.red, -0.12), { lip: 0.6 }); P.layer((g) => D.ell(g, 2.75, 2.7, 0.17, 0.17), C.gold); P.innerShade('#3a1008', { alpha: 0.3 }); }, { dx: -15.5 - 1.6 * Math.cos(0.25), dz: 4.05 + 1.6 * Math.sin(0.25), at: 0.5, yaw: 0.25, self: false });
 const WC = [['hb', 'H-Battle', 'evropský pohár na tvrdé nástrahy · dvoudenní'], ['atlas', 'ATLAS', 'mezinárodní unie lig · týmový World Cup'], ['fips', 'Mistrovství světa', 'FIPSed · reprezentace ČR']];
-WC.forEach(([k, t, s], i) => put(...logoCard(IMG[k], { w: 5.8, h: 4.4, legH: 1.6, cap: t, sub: s, frame: C.navy }), { dx: 5 + i * 6.6, dz: 7.5 - i * 0.4, at: 1.8 + i * 0.5, res: 2.2, yaw: -0.08 }));
+WC.forEach(([k, t, s], i) => put(...logoCard(IMG[k], { w: 5.8, h: 4.4, legH: 1.6, cap: t, sub: s, frame: C.navy }), { dx: -1 + i * 6.6, dz: 7 - i * 0.4, at: [6.6, 8.0, 9.3][i], res: 2.2, yaw: -0.08 }));
+bigScreen(11, -14, { w: 10, legH: 2.2, yaw: -0.12, at: 0.8, program: [{ t0: 3.6, t1: 16, clip: 'worldc', kb: [1.0, 1.15], focus: [0.4, 0.5] }] });
 backdrop(122, { z0: -24, z1: -21, x0: -24, x1: 26 });
 TL(CUR, [
   { t0: 0.35, x: L0, y: 150, text: 'Mezinárodní scéna', style: 'kick', hinge: 'left' },
@@ -744,7 +783,7 @@ TL(CUR, [
 ]);
 
 // --- 11 NUM: the league ladder is crossed out; one season: ranking -> nomination -> national team
-shot('num', { yaw: [-8, 6], pitch: [36, 40], dist: [40, 37], off: [[0, 2.6, -1], [1, 2.6, -1]] });
+shot('num', { yaw: [-8, 6], pitch: [36, 38], dist: [46, 43], off: [[2, 3.0, -1], [4, 3.0, -1]] });
 CUR = ST.num; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { gravelPlaza(g, r, -10, 0, 9, 6);
   const route = P2.pathLine([[-4, 5], [3, 3], [9, 5], [15, 2.5], [21, 4]]); tornFill(g, r, [...route.pts.map(([x, z]) => [x, z - 1.1]), ...route.pts.slice().reverse().map(([x, z]) => [x, z + 1.1])], C.path);
@@ -763,7 +802,7 @@ TL(CUR, [
 ]);
 
 // --- 12 NOMR: the nomination rules as a folded document with a red PDF tab + three international medallions
-shot('nomr', { yaw: [-8, 6], pitch: [32, 36], dist: [34, 31], off: [[2, 3.8, -1], [2, 3.8, -1]] });
+shot('nomr', { yaw: [-8, 6], pitch: [32, 34], dist: [40, 37], off: [[4, 4.6, 0], [5, 4.6, 0]] });
 CUR = ST.nomr; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { gravelPlaza(g, r, 3, 0, 13, 6); });
 rnd = P2.rng(141);
@@ -812,7 +851,7 @@ CUR = ST.start; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => { gravelPlaza(g, r, 1, 1, 16, 6); pondPrint(g, r, 3, -15, 14, 3.4, { ring: false }); });
 rnd = P2.rng(161);
 [['Prut', 'do 2,7 m · UL / L', 'rod'], ['Naviják', 'velikost 1000–2000', 'reel'], ['Nástrahy', 'plandavky a woblery', 'lures'], ['Podběrák', 'gumová síťka · peán', 'net']].forEach(([t, s, ic], i) =>
-  put(...infoCard({ ic, title: t, sub: s, w: 5.2, h: 4.4, legH: 0.6 }), { dx: -7.5 + i * 5.9, dz: 3, at: 1.0 + i * B(1), res: 2.4, yaw: 0 }));
+  put(...infoCard({ ic, title: t, sub: s, w: 5.2, h: 4.4, legH: 0.6 }), { dx: -7.5 + i * 5.9, dz: 3, at: 1.5 + i * 0.65, res: 2.4, yaw: 0 }));
 judgeTent(CUR, 14, -6, undefined, -0.3);
 put(...angler(4, 1, { pose: 'stand', jacket: C.navy, cap: C.red }), { dx: -12, dz: -4 }); put(...angler(6, -1, { pose: 'stand', jacket: '#9a5a32', cap: C.cream }), { dx: -8, dz: -4.5 });
 put(...tackle('#4f6e5a'), { dx: -10, dz: -2.5 }); put(...stool(), { dx: -14, dz: -2.6 });
@@ -856,7 +895,7 @@ TL(CUR, [
 ]);
 
 // --- 17 LAKES: two pond dioramas: Líheň Liběchov (CZ) and Kolorowe Pstrągi, Klonówiec (PL); the camera travels across
-shot('lakes', { yaw: [-10, 10], pitch: [40, 42], dist: [36, 36], off: [[-11, 1.6, 0], [11, 1.6, 0]] });
+shot('lakes', { yaw: [-12, 12], pitch: [32, 32], dist: [40, 40], off: [[-8, 6.6, -2], [8, 6.6, -2]] });
 CUR = ST.lakes; setBuildCamera(CUR);
 stationPage(CUR, (g, r) => {
   pondPrint(g, r, -12, -1, 7, 4, { ph: 1 });
@@ -868,15 +907,16 @@ rnd = P2.rng(191);
 house(CUR, -17.5, -5.5, { w: 5, d: 3, wall: C.cream, roofC: '#8a3a2a' });
 for (const [x, z] of [[-6, -7], [-20, 1], [-9, -9]]) tree('birch', x, z, 0.9);
 put(...nationFlag('cz'), { dx: -19, dz: 4 });
-put(...logoCard(IMG.libechov, { w: 5.2, h: 5.0, legH: 0.8, cap: 'Líheň Liběchov', sub: 'Česko · sportovní rybník Malý Sporťáček' }), { dx: -9.5, dz: 5.5, at: 1.0, res: 2.2, yaw: 0.05 });
+put(...logoCard(IMG.libechov, { w: 5.2, h: 5.0, legH: 0.8, cap: 'Líheň Liběchov', sub: 'Česko · sportovní rybník Malý Sporťáček' }), { dx: -9.5, dz: 3.6, at: 1.0, res: 2.2, yaw: 0.05 });
 put(...angler(2, 1), { dx: -16.5, dz: 1.5 }); put(...angler(5, -1), { dx: -6, dz: -1.5 });
 for (const [x, z] of [[8, -8.5], [13, -9], [18, -8.4]]) house(CUR, x, z, { w: 2.6, d: 2.2, h: 1.8, wall: '#c8442e', roofC: '#5a2a1e', windows: 1, yaw: 0 });
 for (const x of [5, 21, 24]) tree('pine', x, -12 + rnd() * 2, 0.9);
 put(...nationFlag('pl'), { dx: 23, dz: 2 });
-put(...logoCard(IMG.klonowiec, { w: 5.2, h: 5.0, legH: 0.8, cap: 'Kolorowe Pstrągi', sub: 'Polsko · Łowisko Klonówiec u Lešna' }), { dx: 12.5, dz: 6, at: 7.2, res: 2.2, yaw: -0.05 });
-put(...angler(7, 1), { dx: 8.8, dz: 4.4, at: 7.0 }); put(...angler(3, -1), { dx: 17.3, dz: 4.4, at: 7.1 });
-backdrop(192, { z0: -16, z1: -13, x0: -26, x1: 0, kinds: ['birch', 'rowan', 'pine'] });
-leap(CUR, 2.6, -12, -1); leap(CUR, 9.2, 10.8, -2, { span: 2.2, h: 2 }); leap(CUR, 12.0, 15.2, -1, { span: 2.2, h: 2, kind: 'char' });
+put(...logoCard(IMG.klonowiec, { w: 5.2, h: 5.0, legH: 0.8, cap: 'Kolorowe Pstrągi', sub: 'Polsko · Łowisko Klonówiec u Lešna' }), { dx: 12.5, dz: 4.0, at: 4.4, res: 2.2, yaw: -0.05 });
+put(...angler(7, 1), { dx: 8.8, dz: 4.4, at: 4.2 }); put(...angler(3, -1), { dx: 17.3, dz: 4.4, at: 4.3 });
+backdrop(192, { z0: -19, z1: -16, x0: -26, x1: -8, kinds: ['birch', 'rowan', 'pine'] });
+bigScreen(1, -10, { w: 8, legH: 0.5, at: 0.6, program: [{ t0: 0.9, t1: 4.4, clip: 'libechov' }, { t0: 4.4, t1: 16, clip: 'klon' }] });
+leap(CUR, 2.6, -12, -1); leap(CUR, 7.4, 10.8, -2, { span: 2.2, h: 2 }); leap(CUR, 11.0, 15.2, -1, { span: 2.2, h: 2, kind: 'char' });
 TL(CUR, [
   { t0: 0.35, x: L0, y: 150, text: 'Naše revíry', style: 'kick', hinge: 'left' },
   { t0: 0.35 + B(1), x: L0, y: 200, text: 'Závodíme doma i v zahraničí.', style: 'h2', rot: -0.5 },
@@ -898,18 +938,16 @@ TL(CUR, [
   { t0: 4.9, x: 960, y: 958, anchor: 'tc', text: 'Otevřeni další spolupráci · pro rozvoj tohoto sportu', style: 'chipB', variant: 'navy', hinge: 'bottom' },
 ]);
 function ghMark(st, t0, t1, x, y, { label = null } = {}) {
-  const it = hud.add({ t0, t1, x, y, img: IMG.ghWord, h: 34, fill: BRAND.navy, pad: 18, extraW: 86 + (label ? 120 : 0), anchor: 'tc', hinge: 'bottom', out: 0.32,
-    draw: label ? (g, w, h) => { g.font = '800 22px Montserrat'; g.fillStyle = '#c9cfe0'; g.fillText(label, 0, 0); } : null });
-  // the word sits right of the gear: shift it with a redraw-free trick: the gear goes in the left padding
-  const gear = 58, gx = 18 + gear / 2, gy = (34 + 36) / 2;
+  const it = hud.add({ t0, t1, x, y, img: IMG.ghWord, h: 34, fill: BRAND.navy, pad: 18, padL: 96, anchor: 'tc', hinge: 'bottom', out: 0.32 });
+  const gear = 58, gx = 20 + gear / 2, gy = (34 + 36) / 2;   // the gear sits in the left margin, the word line right of it
   hud.addChild(it, { img: IMG.ghCore, size: [gear, gear], at: [gx, gy] });
   hud.addChild(it, { img: IMG.ghRing, size: [gear, gear], at: [gx, gy], spin: 360 / 14, center: [256.5 / 512, 257 / 512] });
   return it;
 }
-ghMark(CUR, CUR.a + 2.8, CUR.b - 0.62, 960, 862);
+ghMark(CUR, CUR.a + 2.8, CUR.b - 0.62, 1500, 112);
 
 // --- 19 CTA: the trout area again with the round TA logo standing over the far bank
-shot('cta', { yaw: [-14, 4], pitch: [34, 40], dist: [34, 46], off: [[1, 4.5, -4], [1, 3.6, -3]] });
+shot('cta', { yaw: [-14, 4], pitch: [30, 36], dist: [40, 50], off: [[1, 5.2, -8], [1, 4.4, -5]] });
 CUR = ST.cta; setBuildCamera(CUR);
 pondWorld(CUR, 211, { tent: false, trees: true, pegs: [3.2, 3.9, 5.5, 6.1, 0.5, 2.6] });
 rnd = P2.rng(212);
@@ -923,7 +961,7 @@ TL(CUR, [
   { t0: B(4), x: 1830, y: 760, anchor: 'tr', text: 'Pravidla · termíny · výsledky · registrace', style: 'small', variant: 'navy', hinge: 'top' },
   { t0: B(4.5), x: 1830, y: 810, anchor: 'tr', text: 'troutareacz.cz', style: 'h2', variant: 'white', stripe: C.red, rot: -0.4 },
 ]);
-ghMark(CUR, CUR.a + B(10), null, 1600, 965, { label: '' });
+ghMark(CUR, CUR.a + B(10), null, 1480, 965);
 
 // the TA logo bug: the horizontal logo printed on a navy tab, top left, from "what" until the CTA
 hud.add({ t0: ST.what.a + 0.25, t1: ST.cta.a - 0.5, x: 40, y: 30, img: IMG.ta, h: 54, fill: BRAND.navy, pad: 12, hinge: 'top', rot: -0.6 });
@@ -974,7 +1012,10 @@ H.onStep((t) => {
 });
 // stations far from the clock are hidden (their pieces lie flat anyway): the frame only pays for what it can show
 H.onRestart(() => { for (const st of STL) st.vis = null; });
-H.onStep((t) => { for (const st of STL) { const v = t >= st.a - 1.8 && t <= st.b + 1.8; if (v !== st.vis) { st.vis = v; for (const h of st.pieces) h.group.visible = v; } } });
+// a piece that rises late in its scene (a score digit, a summed row, a word sign) lies hidden until just before its cue,
+// so the flat stack never gives the story away; a piece folded mid-scene (an old score digit) goes once it lies flat
+const pieceVis = (h, t) => (h.riseT - h.st.a < 2.5 || t >= h.riseT - 0.04) && (h.fallT >= h.st.b - 1.5 || t < h.fallT + 0.9);
+H.onStep((t) => { for (const st of STL) { const v = t >= st.a - 1.8 && t <= st.b + 1.8; st.vis = v; for (const h of st.pieces) h.group.visible = v && pieceVis(h, t); } });
 // rotation round the pond: every round odd pegs move +2, even -2 (ROT[k].dir), gliding along the bank
 H.onStep((t) => {
   const st = ST.duel, ts = t - st.a;
@@ -994,6 +1035,24 @@ H.onStep((t) => {
   H.onStep((t) => { const ts = t - st.a, vis = ts > 0.6 && ts < st.b - st.a - 0.9;
     for (const F of SWIM) { F.g.visible = vis; if (!vis) continue; const L = 52, x = ((F.x0 + 28 + F.dir * F.sp * ts) % L + L) % L - 26;
       F.g.position.set(st.x + x, 0, st.z + F.dz + Math.sin(ts * 1.3 + F.x0) * 0.4); F.g.rotation.y = F.dir > 0 ? 0 : Math.PI; F.card.rotation.z = Math.sin(ts * 6 + F.x0) * 0.08; } }); }
+
+// the billboard prints: frame by frame on the fixed clock (videos at 12 fps: a stop-motion cadence), stills pan slowly
+H.onStep((t) => {
+  for (const S of SCREENS) {
+    const rel = t - S.st.a, seg = S.program.find((p) => rel >= p.t0 && rel < p.t1);
+    if (!seg || !S.h.group.visible) { S.mesh.visible = false; continue; }
+    const c = SCREEN[seg.clip], u = rel - seg.t0; if (!c) continue;
+    const img = c.kind === 'video' ? c.frames[Math.min(c.n - 1, Math.floor(u * (seg.fps || 12)))] : c.frames[0];
+    if (!img) continue;
+    S.mesh.visible = true;
+    if (S.cur !== img) { S.tex.image = img; S.tex.needsUpdate = true; S.cur = img; }
+    if (c.kind === 'photo') { const k = clamp(u / (seg.t1 - seg.t0), 0, 1), zz = lerp(seg.kb?.[0] ?? 1, seg.kb?.[1] ?? 1.12, ease(k)), r = 1 / zz, f = seg.focus || [0.5, 0.5];
+      S.tex.repeat.set(r, r); S.tex.offset.set((1 - r) * f[0], (1 - r) * (1 - f[1])); } else { S.tex.repeat.set(1, 1); S.tex.offset.set(0, 0); }
+    const sy = clamp(u / 0.35, 0, 1), e = 1 - (1 - sy) ** 3;            // each new print unrolls from the top of the frame
+    S.mesh.scale.y = Math.max(0.001, e); S.mesh.position.y = S.base + S.hgt / 2 * (1 - e);
+  }
+});
+H.onRestart(() => { for (const S of SCREENS) S.cur = null; });
 
 // ---- 13. the camera: per-station shots, crane moves between stations on the bar lines ---------------------------------------
 const TA = 0.4, TB = 0.6;
@@ -1017,7 +1076,7 @@ if (!H.flags.TEST) H.setCameraController((t, dt, ctx) => {
   ctx.target.set(...c.tgt); ctx.camera.position.set(...c.pos); ctx.camera.lookAt(ctx.target); ctx.setFocus(...c.tgt);
   ctx.fitShadow(ctx.lights, ctx.target);
 });
-const visAt = (t) => { for (const st of STL) { const v = t >= st.a - 1.8 && t <= st.b + 1.8; st.vis = v; for (const h of st.pieces) h.group.visible = v; } };
+const visAt = (t) => { for (const st of STL) { const v = t >= st.a - 1.8 && t <= st.b + 1.8; st.vis = v; for (const h of st.pieces) h.group.visible = v && pieceVis(h, t); } };
 visAt(0);
 window.__nabor = { H, ST, STL, hud, camAt, SCENES, DUR };
 H.start();

@@ -601,7 +601,7 @@ def main():
                 deadline = time.monotonic() + 300.0
                 while time.monotonic() < deadline and len(errors) == e0:
                     try:
-                        pg.wait_for_function(f'{hk} && {hk}.ready', timeout=3000, polling=250)   # local patch: interval polling (a software-GL frame outlasts raf polling)
+                        pg.wait_for_function(f'{hk} && {hk}.ready', timeout=30000, polling=1000)   # local patch: interval polling (a software-GL frame outlasts raf polling)
                         ready = True
                         break
                     except Exception:

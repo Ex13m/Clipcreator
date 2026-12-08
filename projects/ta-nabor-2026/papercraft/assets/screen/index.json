@@ -1,0 +1,65 @@
+{
+ "comp": {
+  "n": 132,
+  "kind": "video",
+  "w": 640,
+  "h": 360,
+  "src": "vid/comp.mp4"
+ },
+ "duel": {
+  "n": 72,
+  "kind": "video",
+  "w": 640,
+  "h": 360,
+  "src": "vid/duel.mp4"
+ },
+ "libechov": {
+  "n": 84,
+  "kind": "video",
+  "w": 640,
+  "h": 360,
+  "src": "vid/flyover.mp4"
+ },
+ "klon": {
+  "n": 84,
+  "kind": "video",
+  "w": 640,
+  "h": 360,
+  "src": "vid/flyover_klonowiec.mp4"
+ },
+ "release": {
+  "n": 1,
+  "kind": "photo",
+  "w": 1280,
+  "h": 720,
+  "src": "photos/p9014.jpg"
+ },
+ "netw": {
+  "n": 1,
+  "kind": "photo",
+  "w": 1280,
+  "h": 720,
+  "src": "photos/p86438.jpg"
+ },
+ "group": {
+  "n": 1,
+  "kind": "photo",
+  "w": 1280,
+  "h": 720,
+  "src": "photos/p9033.jpg"
+ },
+ "podium": {
+  "n": 1,
+  "kind": "photo",
+  "w": 1280,
+  "h": 720,
+  "src": "photos/p9714.jpg"
+ },
+ "worldc": {
+  "n": 1,
+  "kind": "photo",
+  "w": 1280,
+  "h": 720,
+  "src": "photos/p9901.jpg"
+ }
+}

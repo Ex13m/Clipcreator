@@ -1,2 +1,3 @@
 node_modules/
 frames/*_verify/
+renders/*.log

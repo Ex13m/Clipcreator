@@ -120,12 +120,12 @@ function makeTextCard(spec, seed) {
 function makeImageCard(spec, seed) {
   const r = rng(seed), im = spec.img, ar = im.naturalWidth / im.naturalHeight;
   const ih = spec.h, iw = ih * ar, pad = spec.pad ?? 16;
-  const w = Math.ceil(iw + pad * 2 + (spec.extraW || 0)), h = Math.ceil(ih + pad * 2 + (spec.extraH || 0));
+  const padL = spec.padL ?? pad, w = Math.ceil(iw + padL + pad + (spec.extraW || 0)), h = Math.ceil(ih + pad * 2 + (spec.extraH || 0));
   const M = 4, cv = document.createElement('canvas'); cv.width = w + M * 2; cv.height = h + M * 2;
   const g = cv.getContext('2d'); g.translate(M, M);
   const pts = spec.round ? Array.from({ length: 64 }, (_, i) => { const a = i / 64 * Math.PI * 2, k = 1 + (r() - 0.5) * 0.006; return [w / 2 + Math.cos(a) * w / 2 * k, h / 2 + Math.sin(a) * h / 2 * k]; }) : cutOutline(w, h, r);
   paperFill(g, pts, w, h, spec.fill || BRAND.paper, r);
-  g.drawImage(im, pad, pad, iw, ih);
+  g.drawImage(im, padL, pad, iw, ih);
   if (spec.draw) spec.draw(g, w, h, pad, iw, ih);
   cutEdge(g, pts, spec.fill || BRAND.paper);
   return { canvas: cv, w, h, M, pts };
