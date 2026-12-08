@@ -149,7 +149,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
         <g id="krh"><path d="M0 0 L0 -190" stroke="#333" stroke-width="22" stroke-linecap="round"/><ellipse cx="0" cy="-200" rx="26" ry="38" fill="#c99a5b" stroke="#333" stroke-width="6"/></g></g>
       <path d="M640 590 Q700 560 760 585 Q790 610 760 640 Q720 650 680 630 Z" fill="#f1c7a0"/>
     </svg><div class="kcam"><i></i>${nb('DETAIL – NAVIJÁK')}</div>`;
-    const DN = ['Petr Hrabalík', 'Alexandr Kulaev'];   // jména dle operátora 8. 12.: šedá čepice = Hrabalík, kapuce = Kulaev
+    const DN = ['Petr Hrabalík', 'Alex Kulaev'];   // jména dle operátora 8. 12.: šedá čepice = Hrabalík, kapuce = Kulaev
     const preD = `<div class="flyw" id="dlw"><video id="dlv" class="clip fly" src="assets/vid/duel.mp4" muted playsinline data-start="${(a - 0.4).toFixed(3)}" data-duration="${len(a - 0.4, b + 0.4)}" data-track-index="3"></video></div>`;
     scene(id, a, b, `<div class="flyo lflyo"></div><div class="kwide" id="kwide"><div class="kcamw" id="kcamw">${WIDE}</div></div>
       <div class="kshot" id="kun">${UNDER}</div><div class="kshot" id="kre">${REEL}</div><i class="kflash" id="kflash"></i>
