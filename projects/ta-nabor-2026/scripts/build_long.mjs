@@ -373,16 +373,17 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     const NM = { A: ['a16', 'Denis Zaikin'], B: ['a08', 'Dominik Švub'], C: ['a11', 'Alexandr Kulaev'], D: ['a14', 'Radim Tosecký'], E: ['a21', 'Miroslav Kučera'] };
     const K = Object.keys(R), CC = { A: '#ffd36b', B: '#d0d6e2', C: '#e0a066', D: '#7fd0ff', E: '#7fd0ff' }, ND = 8;
     const sum = (k, n = ND) => R[k].slice(0, n).reduce((x, y) => x + y, 0);
-    const avg = (k, n = ND) => sum(k, n), cz = (v) => String(Math.round(v));
+    // pravidlo TA CZ (oprava operátora 8. 12.): Ø = součet umístění / počet závodů (web: „Sum of places“ = 4.25 …); do konečného pořadí 6 nejlepších z 8
+    const avg = (k, n = ND) => sum(k, n) / n, cz = (v) => v.toFixed(2).replace('.', ',');
     const worst2 = (k) => R[k].map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 2).map(([, i]) => i);
-    const fin = (k) => sum(k) - worst2(k).reduce((s2, i) => s2 + R[k][i], 0);
+    const fin = (k) => (sum(k) - worst2(k).reduce((s2, i) => s2 + R[k][i], 0)) / (ND - 2);
     const RH = P ? 9.2 * u : 6.4 * u;
     scene(id, a, b, `<div class="rbg"></div>
-      <div class="blk rkh" id="rkh">${kick('Celoroční žebříček')}<h2><span>${nb('Umístění = body.')}</span></h2><h2 class="red"><span>${nb('Nejnižší součet vede.')}</span></h2></div>
-      <div class="tbl t8" id="tbl"><div class="thd"><span></span>${Array.from({ length: ND }, (_, n) => `<span>${n + 1}</span>`).join('')}<span>Σ</span></div>
+      <div class="blk rkh" id="rkh">${kick('Celoroční žebříček')}<h2><span>${nb('Umístění = body.')}</span></h2><h2 class="red"><span>${nb('Nejnižší průměr vede.')}</span></h2></div>
+      <div class="tbl t8" id="tbl"><div class="thd"><span></span>${Array.from({ length: ND }, (_, n) => `<span>${n + 1}</span>`).join('')}<span>Ø</span></div>
         <div class="tbd" style="height:${(RH * 5).toFixed(0)}px">${K.map((k) => `<div class="tr" id="tr${k}" style="height:${RH.toFixed(0)}px"><span class="who" style="--c:${CC[k]}"><i class="wav" style="background-image:url(assets/av/${NM[k][0]}.jpg)"></i><b>${NM[k][1]}</b></span>${R[k].map((v, c) => `<span class="cl${v === AB ? ' ab' : ''}" id="c${k}${c}"><em>${v === AB ? '×' : v}</em><s class="x" id="x${k}${c}"></s></span>`).join('')}<span class="sm" id="sm${k}">0</span><i class="lead" id="ld${k}">1.</i></div>`).join('')}</div>
         <div class="tleg"><span><i>×</i> ${nb('neúčast = počet závodníků + 20 bodů')}</span></div></div>
-      <div class="rksrc" id="rksrc">${nb('Skutečný žebříček sezóny 2026 · troutareacz.cz')}</div><div class="rnote" id="rnote"><b>${nb('Σ = součet umístění, nejnižší vede')}</b><small>${nb('z 8 dnů se 2 nejhorší škrtají · pojistka, když nestihneš víkend')}</small></div>`);
+      <div class="rksrc" id="rksrc">${nb('Skutečný žebříček sezóny 2026 · troutareacz.cz')}</div><div class="rnote" id="rnote"><b>${nb('Ø = součet umístění / počet závodů')}</b><small>${nb('do pořadí 6 nejlepších z 8 · 2 nejhorší se škrtají · pojistka, když nestihneš víkend')}</small></div>`);
     rise('#rkh .kick', a + 0.05); rise('#rkh h2:nth-of-type(1) span', a + BEAT); rise('#rkh h2:nth-of-type(2) span', a + BEAT * 8);
     K.forEach((k, r) => SET(`#tr${k}`, { y: r * RH }, a));
     T0('#tbl', { opacity: 0, y: 4 * u }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out' }, a + BEAT * 2);
@@ -397,7 +398,7 @@ T0('#whv', { opacity: 0 }, { opacity: 1, duration: 0.4 }, a - 0.4); T('#whv', { 
     K.forEach((k) => { worst2(k).forEach((w, j) => {
         T0(`#x${k}${w}`, { scaleX: 0, rotation: -14 }, { scaleX: 1, rotation: -14, duration: 0.3, ease: 'power2.out' }, t2 + j * 0.25);
         T(`#c${k}${w} em`, { opacity: 1 }, { opacity: 0.35, duration: 0.3 }, t2 + 0.1 + j * 0.25); });
-      out.push(`{ const o={v:${avg(k)}}, el=document.getElementById("sm${k}"); tl.fromTo(o,{v:${avg(k)}},{v:${fin(k)},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate(){el.textContent=String(Math.round(o.v));}}, ${(t2 + 0.5).toFixed(3)}); }`); });
+      out.push(`{ const o={v:${avg(k)}}, el=document.getElementById("sm${k}"); tl.fromTo(o,{v:${avg(k)}},{v:${fin(k)},duration:0.8,ease:"power2.out",immediateRender:false,onUpdate(){el.textContent=o.v.toFixed(2).replace(\".\",\",\");}}, ${(t2 + 0.5).toFixed(3)}); }`); });
     const ord2 = sortRows(fin, t2 + BEAT * 3);
     T0('#rksrc', { opacity: 0 }, { opacity: 1, duration: 0.5 }, a + BEAT * 3);
     T0(`#ld${ord2[0]}`, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(3)' }, t2 + BEAT * 5);
