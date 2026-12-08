@@ -6,9 +6,9 @@ Rybaření, jak ho neznáš. 🎣
 
 Trout Area je moderní sportovní přívlač z Japonska. Lov pstruhů a sivenů na menších, dobře zarybněných vodách. Souboje jeden na jednoho, 20 minut na kolo, po každém kole nové místo i nový soupeř. Rozhoduje rybář, ne místo.
 
-📅 Kalendář sezóny 2027 už brzy zveřejníme. Počítejte opět se dvěma dvoudenními závody na jaře a dvěma na podzim, včetně Mistrovství České republiky Trout Area.
+📅 Kalendář závodů sezóny 2027 zveřejníme v nejbližších dnech. Počítejte opět se dvěma dvoudenními závody na jaře a dvěma na podzim, včetně Mistrovství České republiky Trout Area.
 
-🏆 Body z každého závodního dne se sčítají do celoročního žebříčku. Vítěz sezóny se stává Mistrem ČR Trout Area a žebříček otevírá cestu na mezinárodní závody – H-Battle, ATLAS i mistrovství světa FIPSed.
+🏆 Umístění z každého závodního dne se započítávají do celoročního žebříčku – rozhoduje průměr, dva nejhorší výsledky se škrtají. Vítěz sezóny se stává Mistrem ČR Trout Area a žebříček otevírá cestu na mezinárodní závody – H-Battle, ATLAS i mistrovství světa FIPSed.
 
 👉 Chcete to zkusit? Zaregistrujte se už teď na troutareacz.cz, vytvořte si profil a buďte připraveni, až spustíme přihlašování na první závody 2027. Muži, ženy, junioři i začátečníci – všichni za stejných podmínek.
 
@@ -24,7 +24,7 @@ Ve spolupráci s Českým rybářským svazem.
 
 ## Krátká verze (Stories / Reels / Shorts)
 
-Kalendář sezóny 2027 už brzy! 🎣
+Kalendář závodů 2027 zveřejníme v nejbližších dnech! 🎣
 Chceš závodit v Trout Area? Zaregistruj se na troutareacz.cz a buď připraven na první závod.
 Účastníci mezinárodních závodů 2026 = stříbrný účet na rok 2027 🥈 · Denis Zaikin = zlatý účet na rok 2027 🥇
 #troutarea #přívlač #pstruh
