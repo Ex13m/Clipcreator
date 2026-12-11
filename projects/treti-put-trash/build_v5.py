@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Нейроподкаст v5: ты (идея, просто) ↔ вымышленный гость-силуэт (развивает заумно). Одна студия, общая музыка.
+raw/v5/i*.wav, g*.wav + raw/v5/vid/*.mp4 -> comp5/assets + comp5/timeline.json
+"""
+import json, os, re, subprocess, wave
+import numpy as np
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+V = f'{ROOT}/raw/v5'; VID = f'{V}/vid'
+A = f'{ROOT}/comp5/assets'; os.makedirs(A, exist_ok=True)
+SR = 48000; FPS = 30; INTRO = 5.0; OUTRO = 4.5; GAP = 0.25
+
+def run(*a): subprocess.run(a, check=True)
+def dur(p): w = wave.open(p); return w.getnframes() / w.getframerate()
+def have(n): return os.path.exists(f'{VID}/{n}.mp4')
+
+# --- текст для титров -------------------------------------------------------
+TXT = {
+ 'i1': 'Есть два пути. Ломать систему — или раствориться в ней. Я выбрал третий.',
+ 'i2': 'Двадцать лет я жил в тесном сатанистском пространстве. Ипотека, дедлайны, чаты в субботу.',
+ 'i3': 'И я понял: путь не вперёд и не вбок. Путь — вверх.',
+ 'i4': 'Нейрон, который понял, что он нейрон, — уже не совсем нейрон.',
+ 'i5': 'Бессмертие — это не фантазия.',
+ 'i6': 'То есть бессмертие — не раскрутка. Это кешбэк.',
+ 'i7': 'Вот. А я просто говорю — вверх. Передай.',
+ 'g1': 'То, что вы называете третьим путём, в теории систем выглядит как отказ от бинарной оптимизации. Доминирование и диссипация — два аттрактора одной плоскости. Вы предлагаете не выбирать точку на ней, а сменить размерность пространства.',
+ 'g2': 'Классическое равновесие Нэша. Каждый участник действует локально рационально, никому не выгодно менять стратегию в одиночку, а совокупный результат — коллективная клетка. Как парадокс Браеса: строят новую дорогу — и все стоят дольше.',
+ 'g3': 'Иными словами — выход на метауровень. Элемент, который начинает моделировать систему целиком, перестаёт быть её функцией. Нейрон, получивший доступ к целеполаганию организма. Эмерджентность, обращённая внутрь.',
+ 'g4': 'Это, кстати, точнее, чем всё, что я написал за десять лет.',
+ 'g5': 'Разумеется. Фантазия — ожидать его как дар извне. Вы же описываете накопление: каждый год давления, который не превратился ни в агрессию, ни в капитуляцию, становится капиталом. Сложный процент сознания. Термодинамически — локальное снижение энтропии ценой долгой работы.',
+ 'g6': 'Кешбэк системы тому, кто так и не стал её функцией. Заслуженная награда за сохранённый центр. Quacumque via ad astra — каким бы путём, к звёздам.',
+}
+KEYS = ['третий', 'третьим путём', 'сатанистском', 'вверх', 'нейрон', 'фантазия', 'кешбэк', 'бинарной оптимизации', 'Доминирование', 'диссипация', 'аттрактора',
+        'размерность', 'равновесие Нэша', 'локально рационально', 'клетка', 'парадокс Браеса', 'метауровень', 'целеполаганию', 'Эмерджентность', 'капиталом',
+        'Сложный процент', 'энтропии', 'сохранённый центр', 'ad astra']
+
+ORDER = ['i1', 'g1', 'i2', 'g2', 'i3', 'g3', 'i4', 'g4', 'i5', 'g5', 'i6', 'g6', 'i7']
+# визуал под репликами гостя: (доля длительности, источник) — источник = клип из vid/ или 'mg:<id>'
+GVIS = {
+ 'g1': [(.34, 'ots'), (.36, 'mg:attr'), (.30, 'roof')],
+ 'g2': [(.32, 'car'), (.38, 'mg:nash'), (.30, 'office')],
+ 'g3': [(.34, 'lift'), (.36, 'mg:neuron'), (.30, 'listen')],
+ 'g4': [(1.0, 'laugh')],
+ 'g5': [(.36, 'bong'), (.34, 'mg:capital'), (.30, 'c4')],
+ 'g6': [(.42, 'ecu'), (.58, 'mg:astra')],
+}
+TAIL = {'i7': 1.6}
+
+def speech_spans(p):
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'silencedetect=n=-40dB:d=0.18', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    st = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', o)]; en = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', o)]
+    D = dur(p); sil = list(zip(st, en + [D] * (len(st) - len(en))))
+    spans, t = [], 0.0
+    for a, b in sorted(sil):
+        if a - t > 0.05: spans.append((t, a))
+        t = b
+    if D - t > 0.05: spans.append((t, D))
+    return spans
+
+def chunks(text, n_words=5):
+    w = text.split(); out = []; cur = []
+    for x in w:
+        cur.append(x)
+        if len(cur) >= n_words or re.search(r'[.:;?!—]$', x) or x == '—':
+            if cur and cur != ['—']: out.append(' '.join(cur))
+            cur = []
+    if cur: out.append(' '.join(cur))
+    return out
+
+def mark(s):
+    for k in sorted(KEYS, key=len, reverse=True):
+        s = re.sub('(?i)(' + re.escape(k) + ')', lambda m: '<b>' + m.group(1).upper() + '</b>', s, count=1)
+    return s
+
+def timed_caps(key, t0):
+    p = f'{V}/{key}.wav'; spans = speech_spans(p); total = sum(b - a for a, b in spans)
+    cs = chunks(TXT[key]); L = sum(len(c) for c in cs); res = []; acc = 0
+    def at(frac):  # доля речи -> абсолютное время
+        x = frac * total
+        for a, b in spans:
+            if x <= b - a: return a + x
+            x -= b - a
+        return spans[-1][1]
+    for c in cs:
+        a = at(acc / L); acc += len(c); b = at(acc / L)
+        res.append([round(t0 + a, 3), round(t0 + b + .1, 3), mark(c)])
+    return res
+
+# --- lip-sync offset ----------------------------------------------------------
+def xoff(vfile, wfile):
+    def ld(p):
+        b = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], capture_output=True).stdout
+        return np.frombuffer(b, np.int16).astype(float)
+    v, r = ld(vfile), ld(wfile)
+    if len(v) < 8000: return 0.0
+    e = lambda x: (lambda q: q - q.mean())(np.sqrt(np.convolve(x ** 2, np.ones(80) / 80, 'same')))
+    a, b = e(v), e(r); n = len(a) + len(b)
+    c = np.fft.irfft(np.fft.rfft(a, n) * np.conj(np.fft.rfft(b, n)), n); lag = int(np.argmax(c)); lag = lag if lag < n // 2 else lag - n
+    return max(0.0, min(2.0, round(lag / 8000, 3)))
+
+# --- timeline -----------------------------------------------------------------
+VF = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p'
+def cut(src, ss, d, out):
+    run('ffmpeg', '-v', 'error', '-y', '-ss', str(ss), '-i', src, '-t', str(d), '-vf', VF + ',tpad=stop_mode=clone:stop_duration=4', '-an',
+        '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', out)
+def srcpath(n):
+    return f'{VID}/{n}.mp4' if have(n) else (f'{ROOT}/raw/{n}.mp4' if os.path.exists(f'{ROOT}/raw/{n}.mp4') else f'{ROOT}/raw/th25.mp4')
+
+t = INTRO; segs, vis, caps, mgs = [], [], [], []
+for key in ORDER:
+    d = dur(f'{V}/{key}.wav') + TAIL.get(key, 0.0)
+    segs.append(dict(key=key, who='I' if key[0] == 'i' else 'G', t=round(t, 3), d=round(d, 3)))
+    caps += [c + [key[0]] for c in timed_caps(key, t)]
+    if key[0] == 'i':
+        f = f'{key}.mp4'; src = srcpath(key); off = xoff(src, f'{V}/{key}.wav') if have(key) else 0.0
+        cut(src, off, d, f'{A}/{f}'); vis.append(dict(t=round(t, 3), d=round(d, 3), file=f, kind='studio', off=off))
+    else:
+        tt = t
+        for k, (fr, s) in enumerate(GVIS[key]):
+            dd = d * fr
+            if s.startswith('mg:'): mgs.append(dict(t=round(tt, 3), d=round(dd, 3), id=s[3:]))
+            else:
+                f = f'{key}_{k}_{s}.mp4'; cut(srcpath(s), 0.4, dd, f'{A}/{f}'); vis.append(dict(t=round(tt, 3), d=round(dd, 3), file=f, kind=s))
+            tt += dd
+    t += d + GAP
+TOTAL = float(np.ceil((t - GAP + OUTRO) * FPS) / FPS)
+# заставка/финал: общий план с бонгом
+for nm, ss, d, f in [('bong', 0.0, INTRO, 'intro.mp4'), ('bong', 4.0, OUTRO, 'outro.mp4')]:
+    cut(srcpath(nm), ss, d, f'{A}/{f}')
+
+# --- audio --------------------------------------------------------------------
+N = int(TOTAL * SR); voice = np.zeros((N, 2)); sfx = np.zeros((N, 2))
+def load(p, chain=None):
+    a = ['ffmpeg', '-v', 'error', '-i', p] + (['-af', chain] if chain else []) + ['-f', 's16le', '-ac', '2', '-ar', str(SR), '-']
+    return np.frombuffer(subprocess.run(a, capture_output=True, check=True).stdout, np.int16).reshape(-1, 2).astype(float) / 32768
+def put(buf, x, at, g=1.0):
+    i = int(at * SR); n = min(len(x), N - i)
+    if n > 0: buf[i:i + n] += x[:n] * g
+def gain_to(x, db):
+    r = np.sqrt(np.mean(x[np.abs(x).max(1) > 0.01] ** 2) + 1e-12); return 10 ** ((db - 20 * np.log10(r)) / 20)
+# общая «подкастная» цепочка для обоих голосов: HPF, de-mud, presence, компрессия, одна и та же комната
+CHAIN = 'highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4000:t=q:w=1:g=2.5,acompressor=threshold=-22dB:ratio=3:attack=8:release=140:makeup=3,aecho=0.9:0.55:19|31:0.10|0.06'
+for s in segs:
+    x = load(f'{V}/{s["key"]}.wav', CHAIN); put(voice, x, s['t'], gain_to(x, -19.0))
+# музыка: луп трека на всю длину, дакинг под голос
+m = load(f'{ROOT}/raw/music_bed.wav'); reps = int(np.ceil(N / len(m))) + 1; xf = int(1.5 * SR)
+mus = m.copy()
+for _ in range(reps):
+    tail = mus[-xf:] * np.linspace(1, 0, xf)[:, None]; head = m[:xf] * np.linspace(0, 1, xf)[:, None]
+    mus = np.concatenate([mus[:-xf], tail + head, m[xf:]])
+mus = mus[:N] * gain_to(m, -27.0)
+env = np.sqrt(np.convolve(np.mean(voice ** 2, 1), np.ones(int(.05 * SR)) / int(.05 * SR), 'same'))
+duck = np.clip(1 - (env > 0.01) * 0.45, 0.55, 1.0); k = int(.3 * SR); duck = np.convolve(duck, np.ones(k) / k, 'same')
+mus *= duck[:, None]
+mus[:int(INTRO * SR)] *= 1.6  # заставка громче
+fo = int(3 * SR); mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
+# SFX
+rng = np.random.default_rng(5)
+def tt_(d): return np.arange(int(d * SR)) / SR
+def st(x): return np.stack([x, x], 1)
+def bonk():
+    q = tt_(.35); return st(np.sin(2 * np.pi * np.cumsum(420 * np.exp(-q * 6) + 120) / SR) * np.exp(-q * 9) * .9 + rng.standard_normal(len(q)) * .2 * np.exp(-q * 40))
+def ding():
+    q = tt_(1.2); return st(sum(np.sin(2 * np.pi * f * q) * np.exp(-q * 4) * a for f, a in [(1568, .35), (2093, .25), (3136, .1)]))
+def whistle():
+    q = tt_(.9); return st(np.sin(2 * np.pi * np.cumsum(np.linspace(500, 2400, len(q))) / SR) * .3 * np.minimum(1, (0.9 - q) * 10))
+def whoosh():
+    q = int(.5 * SR); return st(np.convolve(rng.standard_normal(q), np.ones(40) / 40, 'same') * np.sin(np.linspace(0, np.pi, q)) * 1.1)
+def hit():
+    q = tt_(1.4); return st(np.sin(2 * np.pi * (38 + 50 * np.exp(-q * 9)) * q) * np.exp(-q * 2.5) * .8 + rng.standard_normal(len(q)) * .12 * np.exp(-q * 14))
+S = {s['key']: s for s in segs}
+put(sfx, hit(), INTRO - .05, .7)
+for mg in mgs: put(sfx, whoosh(), mg['t'] - .2, .45)
+put(sfx, whistle(), S['i3']['t'] + 3.4, .5)
+put(sfx, ding(), S['i6']['t'] + 2.55, .5)
+put(sfx, ding(), S['g6']['t'] + .25, .35)
+put(sfx, bonk(), S['i7']['t'] + 3.75, .6)
+put(sfx, hit(), TOTAL - OUTRO, .5)
+mix = voice + mus + sfx * .8
+pk = np.max(np.abs(mix)); mix *= min(1.0, 10 ** (-1.5 / 20) / pk)
+w = wave.open(f'{A}/master.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
+
+json.dump(dict(total=TOTAL, intro=INTRO, outro=OUTRO, segs=segs, vis=vis, mgs=mgs, caps=caps), open(f'{ROOT}/comp5/timeline.json', 'w'), ensure_ascii=False, indent=1)
+print('TOTAL', TOTAL, 'vis', len(vis), 'mg', len(mgs), 'caps', len(caps), 'missing', [n for n in ['i1', 'i2', 'i3', 'i4', 'i5', 'i6', 'i7', 'ots', 'roof', 'car', 'office', 'lift', 'listen', 'laugh', 'bong', 'ecu'] if not have(n)])
