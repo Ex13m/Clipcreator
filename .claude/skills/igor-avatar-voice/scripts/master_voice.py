@@ -49,7 +49,8 @@ def master(tl, music, sfx=None):
     mus *= np.convolve(duck, np.ones(k) / k, 'same')[:, None]; fo = int(3 * SR); mus[-fo:] *= np.linspace(1, 0, fo)[:, None]
     mix = voice + mus + (load(sfx)[:N] * .8 if sfx else 0)
     mix *= 10 ** ((MASTER_LUFS - lufs(mix)) / 20)
-    lim = 10 ** (CEIL_DB / 20); gr = np.minimum(1.0, lim / np.maximum(np.abs(mix).max(1), 1e-9))
+    lim = 10 ** (CEIL_DB / 20); from scipy.signal import resample_poly; tp = np.abs(resample_poly(mix, 4, 1, axis=0)).reshape(-1, 4, 2).max((1, 2))[:len(mix)]  # true peak 4x
+    gr = np.minimum(1.0, lim / np.maximum(tp, 1e-9))
     gr = uniform_filter1d(minimum_filter1d(gr, int(.010 * SR)), int(.005 * SR)); mix *= gr[:, None]
     return mix
 

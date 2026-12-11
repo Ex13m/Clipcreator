@@ -28,7 +28,7 @@ description: Голос и мастеринг для роликов с AI-ава
 - Каждая фраза статично к **−19 LUFS** (не loudnorm-динамика).
 - Музыка: луп с кроссфейдом 2 с, уровень **−29 dB RMS**, дакинг 0.72 под голос (огибающая 50 мс, сглаживание 0.3 с), фейд 3 с в конце.
 - SFX ×0.8 в миксе (оператору синтез-SFX «так себе» — по возможности брать библиотечные: `search_audio_sounds`).
-- Мастер: статический гейн до **−14.0 LUFS integrated**, пиковый лимитер look-ahead ~5 мс до **−1.8 dBFS**.
+- Мастер: статический гейн до **−14.0 LUFS integrated**, лимитер по true peak (4× оверсемплинг, look-ahead ~5 мс) до **−1.8 dBTP** — без оверсемплинга межсэмпловые пики доходили до −0.4.
 - Отправка: `ffmpeg -i render.mp4 -i master.wav -map 0:v -map 1:a -c:v libx264 -crf 20 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -shortest -movflags +faststart`.
 - Контроль: `ebur128=peak=true` (I ≈ −14.0, TP ≤ −1.7) + `blackdetect` = 0.
 

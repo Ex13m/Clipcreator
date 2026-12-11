@@ -239,7 +239,8 @@ put(sfx, hit(), TOTAL - OUTRO, .4)
 mix = voice + mus + sfx * .8
 g = -14.0 - lufs(mix); mix *= 10 ** (g / 20)
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
-lim = 10 ** (-1.8 / 20); gr = np.minimum(1.0, lim / np.maximum(np.abs(mix).max(1), 1e-9))
+lim = 10 ** (-1.8 / 20); from scipy.signal import resample_poly; tp = np.abs(resample_poly(mix, 4, 1, axis=0)).reshape(-1, 4, 2).max((1, 2))[:len(mix)]  # true peak 4x
+gr = np.minimum(1.0, lim / np.maximum(tp, 1e-9))
 gr = uniform_filter1d(minimum_filter1d(gr, int(.010 * SR)), int(.005 * SR))  # look-ahead ~5 мс, плавно
 mix *= gr[:, None]; print('master gain', round(g, 2), 'dB, LUFS', round(lufs(mix), 2))
 w = wave.open(f'{A}/master.wav', 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes()); w.close()
