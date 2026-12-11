@@ -18,7 +18,7 @@ MG = {
    <circle class="ln p" cx="540" cy="1050" r="260"/>
    <path class="ln p r" d="M540 1050 L540 790"/><path class="ln p r" d="M540 1050 L765 1180"/><path class="ln p r" d="M540 1050 L315 1180"/>
    <circle class="pt" cx="540" cy="1050" r="14" fill="#fff"/></svg>
-   <div class="lb" style="left:0;right:0;text-align:center;top:1360px;color:#aaa">+1 у одного = −1 у другого</div>''',
+   <div class="lb" style="left:0;right:0;text-align:center;top:1360px;color:#aaa">бухгалтерия одной комнаты: +1 = −1</div>''',
  'vector': '''<div class="mt">сменить вектор</div><svg viewBox="0 0 1080 1920">
    <path class="ln p" d="M540 1150 H170" style="stroke:#888"/><path class="ln p" d="M200 1120 L170 1150 L200 1180" style="stroke:#888"/>
    <path class="ln p" d="M540 1150 H910" style="stroke:#888"/><path class="ln p" d="M880 1120 L910 1150 L880 1180" style="stroke:#888"/>
@@ -30,8 +30,8 @@ MG = {
    <path class="ln p g" d="M540 1150 L540 640"/><path class="ln p g" d="M540 1150 L190 1380"/><path class="ln p g" d="M540 1150 L890 1380"/>
    <circle class="pt" cx="540" cy="640" r="26" fill="var(--g)"/><circle class="pt" cx="190" cy="1380" r="26" fill="var(--g)"/><circle class="pt" cx="890" cy="1380" r="26" fill="var(--g)"/>
    <circle class="pt" cx="540" cy="1150" r="14" fill="#fff"/></svg>
-   <div class="lb" style="left:590px;top:610px;">космос</div><div class="lb" style="left:120px;top:1420px;">разум + ИИ</div><div class="lb" style="left:800px;top:1420px;">время</div>''',
- 'values': '''<div class="mt">функция полезности</div>
+   <div class="lb" style="left:590px;top:610px;">космос · Кардашёв</div><div class="lb" style="left:60px;top:1420px;">разум · экзоскелет</div><div class="lb" style="left:650px;top:1420px;white-space:nowrap;">время · старение</div>''',
+ 'values': '''<div class="mt">целевая функция</div>
    <div class="tbl"><div class="row"><span class="o">обладание</span><span class="a">→</span><span class="n">созидание</span></div>
    <div class="row"><span class="o">потребление</span><span class="a">→</span><span class="n">познание</span></div>
    <div class="row"><span class="o">господство</span><span class="a">→</span><span class="n">самостоятельность</span></div>
@@ -108,7 +108,7 @@ svg{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;
  <div id="ttl"><span class="a">НЕЙРОПОДКАСТ</span><span class="b">выпуск: третий путь</span></div>
  <div id="cast"><div>ведущий — Игорь <i>· говорит просто</i></div><div>гость — <span style="background:#fff;color:#111;padding:0 10px;">███████</span> <i>· говорит сложно</i></div></div>
  <div class="ov" id="end">
-  <div class="q" style="top:640px;"><span style="display:inline-block;transform:scaleX(.84);font-size:150px;color:var(--g);text-transform:uppercase;">третий путь</span><div style="font-size:46px;margin-top:14px;color:#fff;">НЕ ПРОТИВ СКАЙНЕТА. ЗА <span style=\"color:var(--g)\">SKY.</span></div><div style="font-size:40px;margin-top:8px;color:#bbb;">NOT LEFT. NOT RIGHT. <span style=\"color:var(--g)\">UP.</span></div></div>
+  <div class="q" style="top:640px;"><span style="display:inline-block;transform:scaleX(.84);font-size:150px;color:var(--g);text-transform:uppercase;">третий путь</span><div style="font-size:46px;margin-top:14px;color:#fff;">ЗА ДВИЖЕНИЕ ЧЕЛОВЕЧЕСТВА <span style=\"color:var(--g)\">ВВЕРХ.</span></div><div style="font-size:40px;margin-top:8px;color:#bbb;">NOT LEFT. NOT RIGHT. <span style=\"color:var(--g)\">UP.</span></div></div>
   <div class="q" style="top:1010px;font-size:40px;letter-spacing:.22em;">QUACUMQUE VIA AD ASTRA</div>
   <div class="q" style="top:1080px;font-size:34px;font-weight:700;color:#bbb;">не ломать · не растворяться · вверх</div>
   <div class="q" style="top:1380px;font-size:28px;font-weight:600;color:#bbb;padding:0 80px;">Гость и его голос вымышлены. Видео и голоса — AI (Seedance 2.5, HeyGen). Некоммерческая пародия.</div>
