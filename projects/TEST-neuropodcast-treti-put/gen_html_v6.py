@@ -24,7 +24,7 @@ MG = {
    <path class="ln p" d="M540 1150 H910" style="stroke:#888"/><path class="ln p" d="M880 1120 L910 1150 L880 1180" style="stroke:#888"/>
    <path class="ln p g" d="M540 1150 V600"/><path class="ln p g" d="M505 640 L540 600 L575 640"/>
    <circle class="pt" cx="540" cy="1150" r="16" fill="#fff"/></svg>
-   <div class="lb" style="left:110px;top:1190px;color:#999">не вправо</div><div class="lb" style="left:760px;top:1190px;color:#999">не влево</div>
+   <div class="lb" style="left:110px;top:1190px;color:#999">не влево</div><div class="lb" style="left:740px;top:1190px;color:#999">не вправо</div>
    <div class="lb" style="left:580px;top:600px;color:var(--g)">вверх: 0 → +</div>''',
  'three': '''<div class="mt">три цели</div><svg viewBox="0 0 1080 1920">
    <path class="ln p g" d="M540 1150 L540 640"/><path class="ln p g" d="M540 1150 L190 1380"/><path class="ln p g" d="M540 1150 L890 1380"/>
@@ -70,7 +70,7 @@ svg{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;
 #ttl{{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0;}}
 #ttl .a{{display:inline-block;font-size:108px;font-weight:900;transform:scaleX(.84);background:var(--k);padding:8px 26px 16px;}}
 #ttl .b{{display:block;width:max-content;margin:18px auto 0;font-size:44px;font-weight:800;background:var(--g);color:var(--k);padding:8px 22px;}}
-#cast{{position:absolute;left:60px;right:60px;top:1450px;opacity:0;}}
+#cast{{position:absolute;left:60px;right:60px;top:330px;opacity:0;}}
 #cast div{{font-size:40px;font-weight:800;margin:10px 0;}} #cast i{{font-style:normal;color:#999;font-weight:600;}}
 #sticker{{position:absolute;left:470px;top:940px;width:540px;opacity:0;transform:rotate(-7deg);}}
 #sticker .s1{{background:#FFE100;color:#111;font-weight:900;font-size:64px;text-align:center;padding:12px 10px 6px;border:8px solid #111;box-shadow:14px 14px 0 #111;}}
