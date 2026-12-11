@@ -8,7 +8,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
 V = f'{ROOT}/raw/v6'; VID = f'{V}/vid'; VID5 = f'{ROOT}/raw/v5/vid'
 A = f'{ROOT}/comp6/assets'; os.makedirs(A, exist_ok=True)
-SR = 48000; FPS = 30; INTRO = 0.0; OUTRO = 3.5; GAP = 0.0
+SR = 48000; FPS = 30; INTRO = 0.0; OUTRO = 4.7; GAP = 0.0
 
 def run(*a): subprocess.run(a, check=True)
 def dur(p): w = wave.open(p); return w.getnframes() / w.getframerate()
@@ -38,7 +38,7 @@ ORDER = ['h1', 'g1', 'h2', 'g2', 'h3', 'g3', 'h4', 'g4', 'h5', 'g5', 'h6', 'g6',
 GVIS = {  # v6c: MG-диаграммы убраны (оператор сделает в Remotion), вместо них живые кадры + курение
  'g1': [(.45, 'sil_talk', 0.3), (.55, 'office', 0.4)],
  'g2': [(.45, 'sil_side', 0.3), (.55, 'roof', 0.4)],
- 'g3': [(.30, 'bong', 0.3), (.45, 'inhale', 0.0), (.25, 'lift', 0.4)],
+ 'g3': [(.40, 'bong', 0.3), (.30, 'inhale', 0.0), (.30, 'lift', 0.4)],
  'g4': [(.40, 'sil_talk', 4.0), (.60, 'listen', 0.4)],
  'g5': [(.45, 'sil_side', 4.0), (.55, 'ecu', 0.4)],
  'g6': [(1.0, 'sil_drop', 0.2)],
@@ -153,7 +153,7 @@ for key in ORDER:
     t += d + GAP
 TOTAL = float(np.ceil((t - GAP + OUTRO) * FPS) / FPS)
 # финал: выдох и передача шланга кальяна («Передай»)
-for nm, ss, d, f in [('exhale' if have('exhale') else 'bong', 0.8 if have('exhale') else 5.0, OUTRO, 'outro.mp4')]:
+for nm, ss, d, f in [('exhale' if have('exhale') else 'bong', 0.3 if have('exhale') else 5.0, OUTRO, 'outro.mp4')]:
     cut(srcpath(nm), ss, d, f'{A}/{f}')
 
 # --- audio --------------------------------------------------------------------

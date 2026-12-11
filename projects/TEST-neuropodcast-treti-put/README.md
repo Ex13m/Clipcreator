@@ -37,3 +37,8 @@ v6 lip-sync fix (11. 12.): голос ведущего в Seedance-клипах 
 - Все реплики ведущего: HeyGen create_lipsync (precision) на Seedance-клипы + чистая TTS клона (без переозвучки Seedance, без aecho).
 - renders/neuropodcast_v6b_send.mp4 — 1:43.7, −14.0 LUFS, TP −1.8 dBFS, чёрных кадров нет.
 - Известное: h3 микрофон частично у рта; жесты Seedance могут не совпадать со словами (аудио заменено).
+
+## v6c (11. 12. 2026)
+- По фидбеку: MG-диаграммы убраны (оператор сделает в Remotion → docs/MG_SLOTS_remotion.md), SVG-ракета убрана, кальян оставлен.
+- Новые Seedance-кадры курения: inhale `5e506f6eb3225d45805c13275e8e0e0d` (затяжка+облако, в g3), exhale `d14fe717e3ba5b1ea083ec9260121b60` (выдох в профиль + передаёт шланг, аутро). Аутро 4.7 с, карта с 2.6 с.
+- Голос/мастеринг утверждён → скилл `.claude/skills/igor-avatar-voice`.
