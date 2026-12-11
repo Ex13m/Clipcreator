@@ -26,3 +26,8 @@ v4 монолог-локации (без речи): пробка cb8b84943889598
 Студия-липсинк I1–I7: 15a1d476eab256fd892700aef76bdbc8, 9745e7b91f6b55ee93a748befed3955a, 21148d1d18325345a9daf5e2cbd2c346, 2868c606f955501bbfe715dbd3d74506, fd3dedc2c002566bbcbff457e46af662, c189771d70c85dcabb12019c27d5d166, 6588ce32b34f50c59bc054c46cbcb7ad.
 
 **v5 сдан 11. 12.** `renders/neuropodcast_v5_send.mp4` (2:11, 1080×1920, −14 LUFS). Урок: Seedance lip-sync перетаймливает речь (паузы длиннее, дрейф до 1,7 с) → голос ведущего берём из звука самого клипа (ca_iN.wav), не из TTS. Бонг — content_policy, в кадре кальян (9d9d…), бонг = наклейка.
+
+## v6 — по манифесту (docs/MANIFEST_treti_put.md), ~85 с
+Аудио raw/v6/h1–h7 (ведущий), g1–g5 (гость), g6 = v5 g4 («точнее, чем всё…»).
+Студия-липсинк h1–h7: 63c99b9491cf54889cd0aedcee347133, 04c43ad092495bb692757d0dcd1a48e2, 91c2f6805adb55b093d4be96a0109adc, b0bba0755d145adb88af23952474179c, 533f9c1732a7585b9c174c59657fa1ab, 2b6ff6ac89a454a3962ac98ea3e9d196, c54076303ee85beb8cd5749657205e34.
+Силуэт гостя (короткая стрижка, очки): sil_talk 3e184be3428f5ee595978b0ac19d0fb4 · sil_side 0b9c6b7dfdd45356acb26df6af783b35 · sil_drop (роняет блокнот) 041690f0ead655d08410b825d4a36537.
