@@ -32,3 +32,8 @@ v4 монолог-локации (без речи): пробка cb8b84943889598
 Студия-липсинк h1–h7: 63c99b9491cf54889cd0aedcee347133, 04c43ad092495bb692757d0dcd1a48e2, 91c2f6805adb55b093d4be96a0109adc, b0bba0755d145adb88af23952474179c, 533f9c1732a7585b9c174c59657fa1ab, 2b6ff6ac89a454a3962ac98ea3e9d196, c54076303ee85beb8cd5749657205e34.
 Силуэт гостя (короткая стрижка, очки): sil_talk 3e184be3428f5ee595978b0ac19d0fb4 · sil_side 0b9c6b7dfdd45356acb26df6af783b35 · sil_drop (роняет блокнот) 041690f0ead655d08410b825d4a36537.
 v6 lip-sync fix (11. 12.): голос ведущего в Seedance-клипах искажён (переозвучка Seedance + эхо в цепочке) → HeyGen create_lipsync (precision) на клипы h1–h7 с чистой TTS-озвучкой клона: 8396098fbb164ea68c25f4a95bb40492, c1d9967e29bf483f9280e8546cefa66f, 7e49f33afc09428e8cbc99aafacbdcbc, c9a982262ddb492086ee15de91007c73, dd96be9b305e4ab5a425414232f00339, 07ce524ebbd747159c4251488035ef05, e342cac6642b45298da6ec854a120108 → raw/v6/vid/ls_hN.mp4. aecho из CHAIN убран. h2–h7 упали (аудио короче видео >15%) → WAV добиты тишиной до длины клипа, перезапуск: a92f6d3b71574a7682138d8582810087, ec167830402b4aa9ae0cb6cea30e40a2, 556abf6bd222419387bc54e08c17fbcb, 6cc8a62392ed41489ce8bd847fa4fbb8, 909ec3d43d084c55ab5e66781fabeba7, 9a0eeae1f3f94e4f89c466b6e1e7f10b. Урок: create_lipsync требует |audio−video| ≤ 15% — паддить аудио заранее.
+
+## v6b (11. 12. 2026)
+- Все реплики ведущего: HeyGen create_lipsync (precision) на Seedance-клипы + чистая TTS клона (без переозвучки Seedance, без aecho).
+- renders/neuropodcast_v6b_send.mp4 — 1:43.7, −14.0 LUFS, TP −1.8 dBFS, чёрных кадров нет.
+- Известное: h3 микрофон частично у рта; жесты Seedance могут не совпадать со словами (аудио заменено).
