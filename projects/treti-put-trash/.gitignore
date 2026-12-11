@@ -6,3 +6,5 @@ raw/*.mp4
 comp2/assets/*.mp4
 comp2/assets/*.jpg
 raw/r/*.mp4
+ref/
+raw/*.wav

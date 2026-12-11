@@ -12,3 +12,7 @@ R1 студия e9ca5411d47b5db88a098f1f2e6ddada · R2 пробка c55129ede199
 ## v3 — интервью (Игорь ведущий, гость = его оригинальные фрагменты)
 Вопросы Q0–Q7 (r10–r17.wav, студия Seedance, ref studio_ref asset f87be5ce904e4708b14807235ee8df12): 8f63916333c65c1397bb9f36be835ca0, a7cf01aa0eb558acb6e49ff60b9c985a, 1ebf33d289be56388ed125d28cd17b1e, 18df4c9be00a5a9a96727b33bccd9121, 8ea53141a81d59459f9d448491778285, 3137be6ec4be511fac9876e2619c25e3, d274dfb959a5520d81b8fde48c2c4b4f, 12e907999883554db53928e7a6712ad9.
 Сборка: `python3 build_v3.py && python3 gen_html_v3.py` → comp3. Клон голоса гостя не делаем (нет согласия).
+
+## v4 — одно интервью (его голос без видео, силуэт гостя, общая музыка, бонг)
+Студийные планы (без речи): бонг-передача 7c17bbcfa65c5ba28fb94a37a7c2e1b7 · кальян-запаска 9d9d1aca02dc59d58c95a9a2a174fd6d · слушает/дым 824836afdeae58ae9a0ed5e038d8641a · OTS на силуэт 3b944d03c321530da6c2c99925a52b5f · беззвучный смех 60ba1d8be01a5d87add4b3f7e2028d3c · ECU глаза fa442aa3c46356d697339046a52b363c.
+Музыка: HeyGen astral e8f3433560f14294aa16e33df6fe446d (trip-hop 52 s, луп). Голос гостя: demucs htdemucs → ref/sep/.
