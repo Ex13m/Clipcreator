@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<title>Третий путь — трэш-проба v1</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  :root{--r:#E5372A;--g:#7CFF3A;--w:#F2F2EE;--k:#0E0E0F;}
+  html,body{margin:0;background:#000;}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--k);font-family:'Inter Display','Inter',sans-serif;color:var(--w);}
+  .clip{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;}
+  #thw{position:absolute;inset:0;}
+  .ins{position:absolute;inset:0;background:var(--k);opacity:0;}
+  .ins::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.05),transparent 60%);}
+  .h{position:absolute;left:0;right:0;text-align:center;font-weight:800;line-height:1.08;}
+  .h1{font-size:62px;} .h2{font-size:96px;font-weight:900;text-transform:uppercase;transform:scaleX(.86);}
+  .red{color:var(--r);} .grn{color:var(--g);}
+  svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;}
+  .ln{fill:none;stroke:var(--w);stroke-width:4;stroke-linecap:round;}
+  .dot{fill:var(--w);}
+  #cap{position:absolute;left:40px;right:40px;top:1180px;text-align:center;font-weight:800;font-size:46px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.8);}
+  #key{position:absolute;left:0;right:0;top:1150px;text-align:center;opacity:0;}
+  #key span{display:inline-block;background:var(--r);color:#fff;font-weight:900;font-size:92px;padding:6px 22px 10px;text-transform:uppercase;transform:scaleX(.86);}
+  #fl{position:absolute;inset:0;background:#fff;opacity:0;}
+  #grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none;}
+  .chip{display:inline-block;background:var(--r);color:#fff;padding:2px 14px 6px;}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1080" data-height="1920">
+  <div id="thw"><video id="th" class="clip" src="assets/th.mp4" muted playsinline data-start="0" data-duration="25" data-track-index="1"></video></div>
+  <video id="c1" class="clip" src="assets/c1.mp4" muted playsinline data-start="0" data-duration="1.25" data-track-index="2"></video>
+  <video id="c2" class="clip" src="assets/c2.mp4" muted playsinline data-start="5.25" data-duration="3.1" data-track-index="3"></video>
+  <video id="c3" class="clip" src="assets/c3.mp4" muted playsinline data-start="14.15" data-duration="3.55" data-track-index="4"></video>
+  <video id="c4" class="clip" src="assets/c4.mp4" muted playsinline data-start="20.45" data-duration="2.0" data-track-index="5"></video>
+
+  <!-- I1: два пути → третий -->
+  <div class="ins" id="i1">
+    <div class="h h1" style="top:300px;">есть <b class="h2" style="display:inline-block;font-size:110px;">два пути</b></div>
+    <svg viewBox="0 0 1080 1920">
+      <path id="p1a" class="ln" d="M540 1300 L540 1050 L250 760"/>
+      <path id="p1b" class="ln" d="M540 1050 L830 760"/>
+      <path id="p1c" class="ln" d="M540 1050 L540 560" style="stroke:var(--g);stroke-width:8;"/>
+      <circle class="dot" cx="540" cy="1050" r="14"/>
+      <g id="d1a"><circle cx="250" cy="760" r="22" fill="var(--r)"/><path d="M215 725 L285 795 M285 725 L215 795" stroke="var(--r)" stroke-width="8"/></g>
+      <g id="d1b"></g>
+      <circle id="d1c" cx="540" cy="560" r="22" fill="var(--g)"/>
+    </svg>
+    <div class="h h1" id="t1a" style="top:640px;left:60px;right:auto;width:380px;">ломать<br><b class="red">систему</b></div>
+    <div class="h h1" id="t1b" style="top:640px;right:60px;left:auto;width:380px;color:#999;">раствориться<br>в ней</div>
+    <div class="h h2 grn" id="t1c" style="top:420px;">третий</div>
+  </div>
+
+  <!-- I2: тесное пространство -->
+  <div class="ins" id="i2">
+    <div class="h h1" style="top:300px;">двадцать лет в</div>
+    <div class="h h2" style="top:380px;"><span class="chip">сатанистском</span></div>
+    <div class="h h1" style="top:520px;">пространстве</div>
+    <svg viewBox="0 0 1080 1920"><rect id="box" class="ln" x="240" y="760" width="600" height="600" style="stroke:var(--r);"/><g id="dots2"></g></svg>
+    <div class="h h1" id="yr" style="top:1420px;font-size:54px;color:#aaa;">2006</div>
+  </div>
+
+  <!-- I3: не вперёд, не вбок, вверх -->
+  <div class="ins" id="i3">
+    <svg viewBox="0 0 1080 1920">
+      <g stroke="rgba(255,255,255,.12)" stroke-width="2">
+        <path d="M140 600 H940 M140 800 H940 M140 1000 H940 M140 1200 H940 M140 1400 H940"/>
+        <path d="M140 600 V1400 M340 600 V1400 M540 600 V1400 M740 600 V1400 M940 600 V1400"/></g>
+      <path id="a1" class="ln" d="M540 1300 L900 1300" />
+      <path id="a2" class="ln" d="M540 1300 L180 1300" />
+      <path id="a3" class="ln" d="M540 1300 L540 520" style="stroke:var(--g);stroke-width:10;"/>
+      <circle class="dot" cx="540" cy="1300" r="14"/>
+    </svg>
+    <div class="h h1" id="t3a" style="top:1340px;left:600px;right:auto;">не вперёд</div>
+    <div class="h h1" id="t3b" style="top:1340px;right:600px;left:auto;">не вбок</div>
+    <div class="h h2 grn" id="t3c" style="top:360px;">вверх</div>
+  </div>
+
+  <!-- I4: страдания → кешбэк -->
+  <div class="ins" id="i4">
+    <div class="h h1" style="top:300px;">бессмертие —</div>
+    <div class="h h2" style="top:380px;">не раскрутка</div>
+    <svg viewBox="0 0 1080 1920">
+      <path class="ln" d="M160 1400 H920" style="stroke-width:3;"/>
+      <path class="ln" d="M160 1100 H920" style="stroke-width:2;stroke-dasharray:10 12;opacity:.35"/>
+      <rect class="bar" x="200" y="1400" width="90" height="0" fill="#bbb"/>
+      <rect class="bar" x="330" y="1400" width="90" height="0" fill="#bbb"/>
+      <rect class="bar" x="460" y="1400" width="90" height="0" fill="#bbb"/>
+      <rect class="bar" x="590" y="1400" width="90" height="0" fill="#bbb"/>
+      <rect id="cb" x="760" y="1400" width="120" height="0" fill="var(--g)"/>
+    </svg>
+    <div class="h h1" style="top:1430px;color:#888;font-size:40px;">годы страданий · · · · · · · · · · · · кешбэк</div>
+  </div>
+
+  <!-- END -->
+  <div class="ins" id="i5">
+    <svg viewBox="0 0 1080 1920"><circle cx="540" cy="1150" r="300" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="3"/><g id="net"></g></svg>
+    <div class="h h1" style="top:420px;">а бессмертие —</div>
+    <div class="h h2 grn" style="top:500px;font-size:130px;">третий путь</div>
+    <div class="h" style="top:1560px;font-size:40px;letter-spacing:.2em;font-weight:800;">QUACUMQUE VIA AD ASTRA</div>
+    <div class="h" style="top:1640px;font-size:28px;color:#888;font-weight:600;">трэш-проба · некоммерческое · не является учением</div>
+  </div>
+
+  <div id="cap"></div>
+  <div id="key"><span id="keyT"></span></div>
+  <div id="grain"></div>
+  <div id="fl"></div>
+  <audio id="mix" class="clip" data-start="0" data-duration="27" data-track-index="0" src="assets/mix.wav" data-volume="1"></audio>
+</div>
+<script>
+  // procedural decorations (deterministic)
+  (function(){let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+    const d2=document.getElementById('dots2');let h='';for(let i=0;i<46;i++){h+=`<circle class="dt" cx="${270+R()*540}" cy="${790+R()*540}" r="7" fill="#ddd"/>`;}d2.innerHTML=h;
+    const d1=document.getElementById('d1b');h='';for(let i=0;i<14;i++){h+=`<circle class="dd" cx="${830+(R()-.5)*60}" cy="${760+(R()-.5)*60}" r="${4+R()*6}" fill="#999"/>`;}d1.innerHTML=h;
+    const net=document.getElementById('net');const P=[];for(let i=0;i<22;i++){const a=R()*6.283,r=Math.sqrt(R())*280;P.push([540+Math.cos(a)*r,1150+Math.sin(a)*r]);}
+    h='';P.forEach((p,i)=>{const q=P[(i*7+3)%P.length],q2=P[(i+1)%P.length];h+=`<path class="nl" d="M${p[0]} ${p[1]} L${q[0]} ${q[1]} M${p[0]} ${p[1]} L${q2[0]} ${q2[1]}" stroke="var(--g)" stroke-width="2" opacity=".7"/>`;});
+    P.forEach(p=>{h+=`<circle class="nd" cx="${p[0]}" cy="${p[1]}" r="7" fill="var(--g)"/>`;});net.innerHTML=h;})();
+
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const T = (sel, from, to, at) => tl.fromTo(sel, from, Object.assign({immediateRender:false}, to), at);
+  const draw = (sel, at, d=.5) => { document.querySelectorAll(sel).forEach(el=>{const L=el.getTotalLength();el.style.strokeDasharray=L;el.style.strokeDashoffset=L;}); T(sel,{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:d,ease:'power2.out'},at); };
+  const ins = (id,a,b) => { T(id,{opacity:0},{opacity:1,duration:.12},a); T(id,{opacity:1},{opacity:0,duration:.12},b-.12); };
+  const fl = (at) => T('#fl',{opacity:.5},{opacity:0,duration:.15},at);
+  const fadeIn = (sel,at,y=30) => T(sel,{opacity:0,y},{opacity:1,y:0,duration:.3,ease:'power3.out'},at);
+
+  // talking-head slow push
+  T('#thw',{scale:1.0},{scale:1.08,duration:25,ease:'none'},0);
+  [1.25,5.25,8.35,11.0,14.15,17.7,20.45,22.45].forEach(fl);
+
+  // I1 1.25–5.25
+  ins('#i1',1.25,5.25);
+  tl.set(['#t1a','#t1b','#t1c','#d1a','#d1b','#d1c'],{opacity:0},0);
+  draw('#p1a',1.3,.45); fadeIn('#t1a',1.35); T('#d1a',{opacity:0,scale:0,transformOrigin:'250px 760px'},{opacity:1,scale:1,duration:.25,ease:'back.out(3)'},1.8);
+  draw('#p1b',2.65,.45); fadeIn('#t1b',2.65); T('#d1b',{opacity:1},{opacity:1,duration:.01},2.9);
+  T('.dd',{x:0,y:0,opacity:1},{x:(i)=>((i*37)%120)-60,y:(i)=>((i*53)%140)-90,opacity:0,duration:1.1,ease:'power1.out'},3.0);
+  draw('#p1c',3.95,.45); T('#d1c',{opacity:0,scale:0,transformOrigin:'540px 560px'},{opacity:1,scale:1,duration:.25,ease:'back.out(3)'},4.35); fadeIn('#t1c',4.4,-30);
+
+  // I2 8.35–11.0
+  ins('#i2',8.35,11.0);
+  T('#box',{attr:{x:240,y:760,width:600,height:600}},{attr:{x:390,y:910,width:300,height:300},duration:2.4,ease:'power2.in'},8.4);
+  T('.dt',{x:0,y:0},{x:(i,el)=>(540-el.cx.baseVal.value)*0.5,y:(i,el)=>(1060-el.cy.baseVal.value)*0.5,duration:2.4,ease:'power2.in'},8.4);
+  (function(){const o={v:2006};T(o,{v:2006},{v:2026,duration:2.4,ease:'power1.in',onUpdate(){document.getElementById('yr').textContent=Math.round(o.v)+' · ипотека · дедлайны · чаты в субботу';}},8.4);})();
+
+  // I3 11.0–14.15
+  ins('#i3',11.0,14.15);
+  tl.set(['#t3a','#t3b','#t3c'],{opacity:0},0);
+  draw('#a1',12.0,.35); fadeIn('#t3a',12.0); T(['#a1','#t3a'],{opacity:1},{opacity:.25,duration:.2},12.7);
+  draw('#a2',12.95,.35); fadeIn('#t3b',12.95); T(['#a2','#t3b'],{opacity:1},{opacity:.25,duration:.2},13.5);
+  draw('#a3',13.7,.4); fadeIn('#t3c',13.75,-40);
+
+  // I4 17.7–20.45
+  ins('#i4',17.7,20.45);
+  T('.bar',{attr:{y:1400,height:0}},{attr:{y:(i)=>1400-[180,240,150,210][i],height:(i)=>[180,240,150,210][i]},duration:.5,stagger:.12,ease:'power2.out'},18.0);
+  T('#cb',{attr:{y:1400,height:0}},{attr:{y:640,height:760},duration:.7,ease:'power4.out'},19.8);
+
+  // END 22.45–27
+  ins('#i5',22.45,27.12);
+  T('.nl',{opacity:0},{opacity:.7,duration:.6,stagger:.04},22.6);
+  T('.nd',{opacity:0,scale:0,transformOrigin:'center'},{opacity:1,scale:1,duration:.3,stagger:.03},22.5);
+  T('#net',{rotation:0,transformOrigin:'540px 1150px'},{rotation:25,duration:4.5,ease:'none'},22.5);
+
+  // captions: words (VO at 0)
+  const W=[[0.256,'есть'],[0.555,'два'],[0.725,'пути'],[1.323,'ломать'],[1.707,'систему'],[2.645,'или'],[2.859,'раствориться'],[3.456,'в ней'],[3.968,'я'],[4.139,'выбрал'],[4.437,'ТРЕТИЙ'],
+   [5.291,'двадцать'],[5.76,'лет'],[6.016,'в тесном'],[6.443,'САТАНИСТСКОМ'],[7.083,'пространстве'],[7.936,'ипотека'],[8.704,'дедлайны'],[9.6,'рабочие'],[10.112,'чаты'],[10.453,'в субботу'],
+   [11.093,'и я'],[11.52,'понял'],[11.947,'путь'],[12.16,'не'],[12.288,'вперёд'],[13.002,'не'],[13.216,'вбок'],[13.771,'путь —'],[14.24,'ВВЕРХ'],
+   [15.05,'это не'],[15.434,'ФАНТАЗИЯ'],[16.16,'это'],[16.373,'физика'],[16.843,'страдания'],[17.824,'БЕССМЕРТИЕ'],[18.805,'не'],[18.976,'раскрутка'],[19.787,'это'],[20.043,'КЕШБЭК'],
+   [20.811,'за все'],[21.195,'годы'],[21.664,'с'],[21.749,'ПРОЦЕНТАМИ'],[22.517,'третий'],[22.944,'путь'],[23.456,'ад астра'],[24.4,'']];
+  const cap=document.getElementById('cap'), key=document.getElementById('key'), kt=document.getElementById('keyT');
+  const INS=[[1.25,5.25],[8.35,11.0],[11.0,14.15],[17.7,20.45],[22.45,99]];
+  W.forEach(([t,w],i)=>{const hide=INS.some(([a,b])=>t>=a-0.05&&t<b);tl.call(()=>{ if(hide){cap.textContent='';key.style.opacity=0;return;} if(w===w.toUpperCase() && w.length>2 && /[А-Я]/.test(w)){cap.textContent='';kt.textContent=w;key.style.opacity=1;}
+      else {key.style.opacity=0;cap.textContent=w;} },null,t);});
+  tl.set({}, {}, 27);
+  window.__timelines["main"] = tl;
+</script>
+</body></html>

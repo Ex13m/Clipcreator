@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<title>Третий путь — трэш-проба</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  :root{--g:#7CFF3A;--r:#FF2A2A;--w:#F4F4EF;--k:#0B0B0B;}
+  html,body{margin:0;background:#000;}
+  #root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Inter Display','Inter',sans-serif;color:var(--w);}
+  .clip{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;}
+  #shake{position:absolute;inset:0;}
+  .layer{position:absolute;inset:0;pointer-events:none;}
+  .scan{background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 5px);mix-blend-mode:multiply;}
+  .vign{background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.65) 100%);}
+  #tint{background:rgba(255,20,20,.0);mix-blend-mode:multiply;}
+  #flash{background:#fff;opacity:0;}
+  .tag{position:absolute;font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:.92;}
+  .mono{font-family:'DejaVu Sans Mono',monospace;font-weight:700;}
+  #inst{left:48px;top:64px;font-size:30px;padding:10px 16px;background:var(--g);color:var(--k);}
+  #inst small{display:block;font-size:20px;font-weight:700;letter-spacing:.08em;}
+  #disc{left:48px;bottom:46px;font-size:22px;opacity:.75;font-weight:600;text-transform:none;letter-spacing:0;}
+  #rec{right:48px;top:72px;font-size:28px;color:var(--r);}
+  #rec i{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--r);margin-right:10px;vertical-align:-2px;}
+  .big{font-size:150px;text-shadow:0 8px 0 rgba(0,0,0,.45);}
+  .chip{font-size:64px;padding:14px 26px;background:var(--k);color:var(--w);border:6px solid var(--w);}
+  .chip.red{background:var(--r);border-color:var(--r);}
+  .chip.grey{background:#8a8a8a;border-color:#8a8a8a;color:#111;}
+  .chip.green{background:var(--g);border-color:var(--g);color:var(--k);}
+  .strike{position:absolute;left:-4%;top:46%;width:108%;height:14px;background:var(--g);transform-origin:left center;transform:scaleX(0);}
+  #three{left:0;right:0;top:640px;text-align:center;font-size:560px;color:var(--g);-webkit-text-stroke:8px var(--k);opacity:0;}
+  #threeT{left:0;right:0;top:1180px;text-align:center;font-size:120px;color:var(--w);opacity:0;}
+  #warn{left:0;right:0;top:220px;height:120px;background:repeating-linear-gradient(-45deg,#ffd400 0 40px,#111 40px 80px);opacity:0;}
+  #warnT{left:0;right:0;top:350px;text-align:center;font-size:58px;color:#ffd400;opacity:0;text-shadow:0 4px 0 #000;}
+  #years{right:48px;top:470px;font-size:44px;text-align:right;color:var(--w);opacity:0;}
+  #years b{display:block;font-size:150px;color:var(--r);}
+  #alt{right:40px;top:300px;bottom:420px;width:110px;opacity:0;}
+  #alt .rail{position:absolute;right:40px;top:0;bottom:0;width:8px;background:rgba(255,255,255,.35);}
+  #alt .fill{position:absolute;right:40px;bottom:0;width:8px;height:0;background:var(--g);box-shadow:0 0 24px var(--g);}
+  #altN{right:48px;top:220px;font-size:40px;color:var(--g);opacity:0;text-align:right;}
+  #up{left:0;right:0;top:620px;text-align:center;font-size:260px;color:var(--g);-webkit-text-stroke:6px var(--k);opacity:0;}
+  #formula{left:60px;right:60px;top:1300px;text-align:center;font-size:64px;padding:22px;background:rgba(0,0,0,.75);border:4px solid var(--g);opacity:0;}
+  #receipt{left:200px;width:680px;top:1060px;padding:34px 40px;background:#fffdf3;color:#111;font-size:34px;opacity:0;box-shadow:0 30px 60px rgba(0,0,0,.5);}
+  #receipt hr{border:0;border-top:4px dashed #111;margin:14px 0;}
+  #receipt .row{display:flex;justify-content:space-between;}
+  #receipt .tot{font-size:52px;font-weight:900;}
+  #bar{left:90px;right:90px;top:1560px;opacity:0;}
+  #bar .lbl{font-size:36px;margin-bottom:12px;}
+  #bar .tr{height:46px;border:5px solid var(--w);padding:5px;}
+  #bar .fl{height:100%;width:0;background:var(--g);}
+  #end{inset:0;background:var(--k);opacity:0;}
+  #endT{left:0;right:0;top:700px;text-align:center;font-size:150px;color:var(--g);opacity:0;}
+  #endS{left:0;right:0;top:1000px;text-align:center;font-size:46px;letter-spacing:.18em;color:var(--w);opacity:0;}
+  #endF{left:0;right:0;top:1120px;text-align:center;font-size:30px;color:#999;opacity:0;font-weight:600;text-transform:none;letter-spacing:0;}
+  .cap{left:60px;right:60px;bottom:250px;text-align:center;font-size:64px;font-weight:900;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 6px 0 #000;opacity:0;text-transform:uppercase;}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="27" data-width="1080" data-height="1920">
+  <div id="shake">
+    <video id="c1" class="clip" src="assets/c1.mp4" muted playsinline data-start="0" data-duration="5.5" data-track-index="1"></video>
+    <video id="c2" class="clip" src="assets/c2.mp4" muted playsinline data-start="5.5" data-duration="5.9" data-track-index="2"></video>
+    <video id="c3" class="clip" src="assets/c3.mp4" muted playsinline data-start="11.4" data-duration="6.3" data-track-index="3"></video>
+    <video id="c4" class="clip" src="assets/c4.mp4" muted playsinline data-start="17.7" data-duration="8" data-track-index="4"></video>
+    <div class="layer" id="tint"></div>
+  </div>
+  <div class="layer scan"></div><div class="layer vign"></div>
+
+  <div class="tag" id="inst">Институт Третьего Пути<small>документальное кино*</small></div>
+  <div class="tag mono" id="rec"><i></i>REC</div>
+  <div class="tag" id="disc">* не документальное. Трэш-проба, некоммерческое.</div>
+
+  <!-- A: два пути -->
+  <div class="tag chip red" id="pA" style="left:70px;top:1180px;">ЛОМАТЬ<br>СИСТЕМУ<span class="strike" id="sA"></span></div>
+  <div class="tag chip grey" id="pB" style="right:70px;top:1380px;">РАСТВОРИТЬСЯ<br>В НЕЙ<span class="strike" id="sB"></span></div>
+  <div class="tag" id="three">III</div>
+  <div class="tag" id="threeT">ТРЕТИЙ</div>
+
+  <!-- B: сатанистское пространство -->
+  <div class="tag" id="warn"></div>
+  <div class="tag" id="warnT">⚠ ТЕСНОЕ САТАНИСТСКОЕ ПРОСТРАНСТВО ⚠</div>
+  <div class="tag" id="years">страдание<b id="yN">2006</b></div>
+  <div class="tag chip red" id="k1" style="left:70px;top:1100px;">ИПОТЕКА</div>
+  <div class="tag chip" id="k2" style="left:150px;top:1250px;">ДЕДЛАЙНЫ</div>
+  <div class="tag chip red" id="k3" style="left:90px;top:1400px;">ЧАТЫ В СУББОТУ</div>
+
+  <!-- C: вверх -->
+  <div class="tag chip" id="n1" style="left:70px;top:1140px;">НЕ ВПЕРЁД →</div>
+  <div class="tag chip" id="n2" style="left:70px;top:1290px;">НЕ ВБОК ↔</div>
+  <div class="tag" id="up">↑ ВВЕРХ</div>
+  <div class="tag" id="alt"><div class="rail"></div><div class="fill" id="altF"></div></div>
+  <div class="tag mono" id="altN">0 м</div>
+  <div class="tag chip green" id="nf" style="left:70px;top:1140px;">НЕ ФАНТАЗИЯ</div>
+  <div class="tag mono" id="formula">E = mc² × ИПОТЕКА²</div>
+
+  <!-- D: бессмертие -->
+  <div class="tag big" id="imm" style="left:0;right:0;top:300px;text-align:center;color:var(--g);font-size:120px;">БЕССМЕРТИЕ</div>
+  <div class="tag chip red" id="ne" style="left:0;right:0;margin:auto;width:max-content;top:460px;">≠ РАСКРУТКА</div>
+  <div class="tag mono" id="receipt">
+    <div style="text-align:center;font-weight:900;">ЧЕК № 3 · ВСЕЛЕННАЯ</div><hr>
+    <div class="row"><span>Страдания, лет</span><span>20</span></div>
+    <div class="row"><span>Ипотека</span><span>✓</span></div>
+    <div class="row"><span>Чаты в субботу</span><span>∞</span></div><hr>
+    <div class="row tot"><span>КЕШБЭК</span><span>100%+%</span></div>
+  </div>
+  <div class="tag" id="bar"><div class="lbl mono">бессмертие загружается… <span id="pct">0</span>%</div><div class="tr"><div class="fl" id="barF"></div></div></div>
+
+  <div class="tag cap" id="cap"></div>
+
+  <div class="layer" id="end"></div>
+  <div class="tag" id="endT">ТРЕТИЙ<br>ПУТЬ</div>
+  <div class="tag" id="endS">QUACUMQUE VIA AD ASTRA</div>
+  <div class="tag" id="endF">не ломать. не растворяться. подниматься.</div>
+
+  <div class="layer" id="flash"></div>
+  <audio id="mix" class="clip" data-start="0" data-duration="27" data-track-index="0" src="assets/mix.wav" data-volume="1"></audio>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const T = (sel, from, to, at) => tl.fromTo(sel, from, Object.assign({immediateRender:false}, to), at);
+  const pop = (sel, at, out) => { T(sel,{opacity:0,scale:.4,rotation:-6},{opacity:1,scale:1,rotation:0,duration:.22,ease:'back.out(3)'},at); if(out!=null) T(sel,{opacity:1},{opacity:0,duration:.15},out); };
+  const slam = (at) => { T('#flash',{opacity:.85},{opacity:0,duration:.18},at); T('#shake',{x:-26,y:14},{x:0,y:0,duration:.35,ease:'elastic.out(1,.3)'},at); };
+  tl.set(['#pA','#pB','#three','#threeT','#k1','#k2','#k3','#n1','#n2','#nf','#imm','#ne','#years'],{opacity:0},0);
+
+  // persistent
+  T('#inst',{opacity:0,x:-200},{opacity:1,x:0,duration:.4,ease:'power3.out'},.1);
+  T('#rec',{opacity:1},{opacity:.15,duration:.5,repeat:24,yoyo:true,ease:'steps(1)'},0);
+  T('#disc',{opacity:0},{opacity:.75,duration:.4},.4);
+  T(['#inst','#rec','#disc'],{opacity:1},{opacity:0,duration:.3},24.4);
+
+  // A
+  pop('#pA',1.3); pop('#pB',2.6);
+  T('#sA',{scaleX:0},{scaleX:1,duration:.18,ease:'power2.in'},3.75);
+  T('#sB',{scaleX:0},{scaleX:1,duration:.18,ease:'power2.in'},3.85);
+  T(['#pA','#pB'],{opacity:1},{opacity:0,y:80,duration:.25},4.3);
+  slam(4.4);
+  T('#three',{opacity:0,scale:3},{opacity:1,scale:1,duration:.25,ease:'power4.in'},4.3);
+  T('#threeT',{opacity:0,y:60},{opacity:1,y:0,duration:.2},4.5);
+  T(['#three','#threeT'],{opacity:1},{opacity:0,duration:.2},5.35);
+
+  // B
+  slam(5.5);
+  T('#tint',{backgroundColor:'rgba(255,40,40,0)'},{backgroundColor:'rgba(255,40,40,.35)',duration:.3},5.5);
+  T('#tint',{backgroundColor:'rgba(255,40,40,.35)'},{backgroundColor:'rgba(255,40,40,0)',duration:.2},11.3);
+  T('#warn',{opacity:0},{opacity:1,duration:.15},6.4);
+  T('#warn',{backgroundPositionX:0},{backgroundPositionX:226,duration:4.8,ease:'none'},6.4);
+  T('#warnT',{opacity:0},{opacity:1,duration:.15},6.45);
+  T('#years',{opacity:0},{opacity:1,duration:.2},5.3);
+  (function(){const o={v:2006};T(o,{v:2006},{v:2026,duration:4.6,ease:'power1.in',onUpdate(){document.getElementById('yN').textContent=Math.round(o.v);}},5.6);})();
+  pop('#k1',7.93); pop('#k2',8.7); pop('#k3',9.6);
+  T('#shake',{rotation:0},{rotation:.6,duration:.08,repeat:30,yoyo:true,ease:'none'},8.6);
+  T(['#warn','#warnT','#years','#k1','#k2','#k3'],{opacity:1},{opacity:0,duration:.2},11.15);
+
+  // C
+  slam(11.4);
+  pop('#n1',12.29,13.6); pop('#n2',13.0,13.6);
+  T('#up',{opacity:0,y:300,scale:.6},{opacity:1,y:0,scale:1,duration:.3,ease:'back.out(2)'},14.2);
+  slam(14.24);
+  T('#up',{opacity:1},{opacity:0,y:-300,duration:.35,ease:'power2.in'},15.0);
+  T(['#alt','#altN'],{opacity:0},{opacity:1,duration:.3},11.6);
+  T('#altF',{height:'0%'},{height:'100%',duration:5.8,ease:'power2.in'},11.6);
+  (function(){const o={v:0};T(o,{v:0},{v:8848,duration:5.8,ease:'power2.in',onUpdate(){document.getElementById('altN').textContent=Math.round(o.v).toLocaleString('ru-RU')+' м';}},11.6);})();
+  pop('#nf',15.4,16.15);
+  T('#formula',{opacity:0,scaleX:0},{opacity:1,scaleX:1,duration:.25,ease:'power3.out'},16.15);
+  T(['#formula','#alt','#altN'],{opacity:1},{opacity:0,duration:.2},17.45);
+
+  // D
+  slam(17.7);
+  T('#imm',{opacity:0,letterSpacing:'0.6em'},{opacity:1,letterSpacing:'0.02em',duration:.6,ease:'power3.out'},17.8);
+  pop('#ne',18.95);
+  T('#ne',{opacity:1},{opacity:0,duration:.2},19.75);
+  T('#receipt',{opacity:0,y:400,rotation:8},{opacity:1,y:0,rotation:-3,duration:.4,ease:'back.out(1.6)'},19.85);
+  T('#bar',{opacity:0},{opacity:1,duration:.2},20.7);
+  T('#barF',{width:'0%'},{width:'99%',duration:1.0,ease:'power2.out'},20.75);
+  T('#barF',{width:'99%'},{width:'100%',duration:.15},22.2);
+  (function(){const o={v:0};T(o,{v:0},{v:99,duration:1.0,ease:'power2.out',onUpdate(){document.getElementById('pct').textContent=Math.round(o.v);}},20.75);
+    tl.call(()=>{document.getElementById('pct').textContent='100';},null,22.25);
+    tl.call(()=>{document.getElementById('pct').textContent='99';},null,22.24);})();
+  T(['#imm','#receipt','#bar'],{opacity:1},{opacity:0,duration:.25},22.35);
+
+  // END
+  slam(22.5);
+  T('#endT',{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.3,ease:'power4.out'},22.5);
+  T('#end',{opacity:0},{opacity:.55,duration:.4},22.5);
+  T('#end',{opacity:.55},{opacity:1,duration:1.2},25.2);
+  T('#endS',{opacity:0,letterSpacing:'0.5em'},{opacity:1,letterSpacing:'0.18em',duration:.8},23.4);
+  T('#endF',{opacity:0},{opacity:1,duration:.5},24.4);
+
+  // captions (VO offset +0.3)
+  const CAP=[[0.55,'есть два пути'],[1.6,'ломать систему'],[2.9,'или раствориться в ней'],[4.25,'я выбрал третий'],
+    [5.55,'20 лет в тесном сатанистском пространстве'],[11.35,'и я понял'],[12.2,'путь не вперёд'],[13.3,'не вбок'],[14.05,'путь — вверх'],
+    [15.33,'это не фантазия'],[16.43,'это физика страдания'],[18.1,'бессмертие — не раскрутка'],[20.07,'это кешбэк'],[21.1,'за все годы'],[21.95,'с процентами']];
+  CAP.forEach(([a,txt],i)=>{const b=i+1<CAP.length?CAP[i+1][0]:22.6;
+    tl.call(()=>{const c=document.getElementById('cap');c.textContent=txt;},null,a);
+    T('#cap',{opacity:0,y:20},{opacity:1,y:0,duration:.12},a);
+    T('#cap',{opacity:1},{opacity:0,duration:.08},b-0.08);});
+  tl.set({}, {}, 27);
+  window.__timelines["main"] = tl;
+</script>
+</body></html>
