@@ -46,8 +46,8 @@ GVIS = {
 }
 TAIL = {'i7': 1.6}
 
-def speech_spans(p):
-    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', 'silencedetect=n=-40dB:d=0.18', '-f', 'null', '-'], capture_output=True, text=True).stderr
+def speech_spans(p, n=-40):
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', p, '-af', f'silencedetect=n={n}dB:d=0.18', '-f', 'null', '-'], capture_output=True, text=True).stderr
     st = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', o)]; en = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', o)]
     D = dur(p); sil = list(zip(st, en + [D] * (len(st) - len(en))))
     spans, t = [], 0.0
@@ -72,8 +72,15 @@ def mark(s):
         s = re.sub('(?i)(' + re.escape(k) + ')', lambda m: '<b>' + m.group(1).upper() + '</b>', s, count=1)
     return s
 
+def vsrc(key):
+    ca = f'{V}/ca_{key}.wav'
+    if key[0] == 'i' and have(key):
+        if not os.path.exists(ca): run('ffmpeg', '-v', 'error', '-y', '-i', f'{VID}/{key}.mp4', '-vn', '-ac', '1', '-ar', '48000', ca)
+        return ca, -35
+    return f'{V}/{key}.wav', -40
+
 def timed_caps(key, t0):
-    p = f'{V}/{key}.wav'; spans = speech_spans(p); total = sum(b - a for a, b in spans)
+    p, th = vsrc(key); spans = speech_spans(p, th); total = sum(b - a for a, b in spans)
     cs = chunks(TXT[key]); L = sum(len(c) for c in cs); res = []; acc = 0
     def at(frac):  # доля речи -> абсолютное время
         x = frac * total
@@ -96,7 +103,14 @@ def xoff(vfile, wfile):
     e = lambda x: (lambda q: q - q.mean())(np.sqrt(np.convolve(x ** 2, np.ones(80) / 80, 'same')))
     a, b = e(v), e(r); n = len(a) + len(b)
     c = np.fft.irfft(np.fft.rfft(a, n) * np.conj(np.fft.rfft(b, n)), n); lag = int(np.argmax(c)); lag = lag if lag < n // 2 else lag - n
-    return max(0.0, min(2.0, round(lag / 8000, 3)))
+    off = lag / 8000
+    if off < 0 or off > 2.0:  # корреляция промахнулась -> по началу речи
+        def on(f):
+            o = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'silencedetect=n=-35dB:d=0.15', '-f', 'null', '-'], capture_output=True, text=True).stderr
+            st = re.findall(r'silence_start: ([0-9.]+)', o); en = re.findall(r'silence_end: ([0-9.]+)', o)
+            return float(en[0]) if st and float(st[0]) < 0.05 and en else 0.0
+        off = on(vfile) - on(wfile)
+    return max(0.0, min(2.0, round(off, 3)))
 
 # --- timeline -----------------------------------------------------------------
 VF = 'scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p'
@@ -108,11 +122,12 @@ def srcpath(n):
 
 t = INTRO; segs, vis, caps, mgs = [], [], [], []
 for key in ORDER:
-    d = dur(f'{V}/{key}.wav') + TAIL.get(key, 0.0)
+    p, th = vsrc(key)
+    d = (min(dur(p), speech_spans(p, th)[-1][1] + 0.35) if p.endswith(f'ca_{key}.wav') else dur(p)) + TAIL.get(key, 0.0)
     segs.append(dict(key=key, who='I' if key[0] == 'i' else 'G', t=round(t, 3), d=round(d, 3)))
     caps += [c + [key[0]] for c in timed_caps(key, t)]
     if key[0] == 'i':
-        f = f'{key}.mp4'; src = srcpath(key); off = xoff(src, f'{V}/{key}.wav') if have(key) else 0.0
+        f = f'{key}.mp4'; src = srcpath(key); off = 0.0 if have(key) else 0.0
         cut(src, off, d, f'{A}/{f}'); vis.append(dict(t=round(t, 3), d=round(d, 3), file=f, kind='studio', off=off))
     else:
         tt = t
@@ -141,7 +156,7 @@ def gain_to(x, db):
 # общая «подкастная» цепочка для обоих голосов: HPF, de-mud, presence, компрессия, одна и та же комната
 CHAIN = 'highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4000:t=q:w=1:g=2.5,acompressor=threshold=-22dB:ratio=3:attack=8:release=140:makeup=3,aecho=0.9:0.55:19|31:0.10|0.06'
 for s in segs:
-    x = load(f'{V}/{s["key"]}.wav', CHAIN); put(voice, x, s['t'], gain_to(x, -19.0))
+    p, _ = vsrc(s['key']); x = load(p, CHAIN)[:int(s['d'] * SR)]; put(voice, x, s['t'], gain_to(x, -19.0))
 # музыка: луп трека на всю длину, дакинг под голос
 m = load(f'{ROOT}/raw/music_bed.wav'); reps = int(np.ceil(N / len(m))) + 1; xf = int(1.5 * SR)
 mus = m.copy()
@@ -171,10 +186,13 @@ def hit():
 S = {s['key']: s for s in segs}
 put(sfx, hit(), INTRO - .05, .7)
 for mg in mgs: put(sfx, whoosh(), mg['t'] - .2, .45)
-put(sfx, whistle(), S['i3']['t'] + 3.4, .5)
-put(sfx, ding(), S['i6']['t'] + 2.55, .5)
+def kw(seg, word):
+    s0 = S[seg]; c = [c for c in caps if s0['t'] - .01 <= c[0] < s0['t'] + s0['d'] and word.lower() in c[2].lower()]
+    return c[0][0] if c else s0['t'] + s0['d'] * .7
+put(sfx, whistle(), kw('i3', 'вверх') - .1, .5)
+put(sfx, ding(), kw('i6', 'кешбэк') + .05, .5)
 put(sfx, ding(), S['g6']['t'] + .25, .35)
-put(sfx, bonk(), S['i7']['t'] + 3.75, .6)
+put(sfx, bonk(), kw('i7', 'передай') + .35, .6)
 put(sfx, hit(), TOTAL - OUTRO, .5)
 mix = voice + mus + sfx * .8
 pk = np.max(np.abs(mix)); mix *= min(1.0, 10 ** (-1.5 / 20) / pk)

@@ -148,9 +148,9 @@ svg{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;
    F('#cap',{{opacity:0,y:16}},{{opacity:1,y:0,duration:.1}},a); F('#cap',{{opacity:1}},{{opacity:0,duration:.06}},b); }});
  D.segs.forEach(s=>{{F('#who',{{opacity:0}},{{opacity:1,duration:.15}},s.t);F('#who',{{opacity:1}},{{opacity:0,duration:.1}},s.t+s.d-.1);}});
  // бонг-гэг в финальной реплике
- const s7=D.segs[D.segs.length-1];
- F('#sticker',{{opacity:0,scale:2.4,rotation:20}},{{opacity:1,scale:1,rotation:-7,duration:.25,ease:'back.out(2)'}},s7.t+3.7);
- F('#sticker',{{x:-6}},{{x:6,duration:.06,repeat:9,yoyo:true}},s7.t+3.95);
+ const s7=D.segs[D.segs.length-1]; const kp=D.caps.find(c=>c[2].toLowerCase().includes('передай')); const st0=kp?kp[0]+.3:s7.t+3.7;
+ F('#sticker',{{opacity:0,scale:2.4,rotation:20}},{{opacity:1,scale:1,rotation:-7,duration:.25,ease:'back.out(2)'}},st0);
+ F('#sticker',{{x:-6}},{{x:6,duration:.06,repeat:9,yoyo:true}},st0+.25);
  F('#sticker',{{opacity:1}},{{opacity:0,duration:.15}},s7.t+s7.d-.05);
  // финал
  show('#end',{T}-{O}+.2,{T}+.3,.4,.01); F('#end .q',{{y:30,opacity:0}},{{y:0,opacity:1,duration:.4,stagger:.25}},{T}-{O}+.4);
