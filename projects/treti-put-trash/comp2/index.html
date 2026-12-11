@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<title>Нейроподкаст — Третий путь</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+:root{--r:#E5372A;--g:#7CFF3A;--w:#F4F4F0;--k:#0E0E0F;}
+html,body{margin:0;background:#000;}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--k);font-family:'Inter Display','Inter',sans-serif;color:var(--w);}
+.clip{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;}
+#vw{position:absolute;inset:0;}
+.ov{position:absolute;inset:0;opacity:0;}
+.dk{background:var(--k);}
+.h{position:absolute;left:0;right:0;text-align:center;font-weight:800;line-height:1.06;}
+.cond{display:inline-block;transform:scaleX(.84);text-transform:uppercase;font-weight:900;}
+svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;}
+.ln{fill:none;stroke:var(--w);stroke-width:5;stroke-linecap:round;}
+#cap{position:absolute;left:50px;right:50px;top:1210px;text-align:center;font-weight:800;font-size:50px;line-height:1.25;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.85),0 0 2px #000;}
+#cap b{display:inline-block;background:var(--r);color:#fff;font-weight:900;font-size:84px;padding:2px 20px 8px;margin:6px 0;transform:scaleX(.86);text-shadow:none;}
+#brand{position:absolute;left:44px;top:60px;font-weight:900;font-size:26px;letter-spacing:.12em;padding:8px 14px;background:rgba(0,0,0,.55);border-left:6px solid var(--g);opacity:0;}
+.lt{position:absolute;left:44px;top:1500px;opacity:0;}
+.lt .n{display:inline-block;font-size:44px;font-weight:900;background:var(--w);color:var(--k);padding:6px 16px;text-transform:uppercase;}
+.lt .s{display:block;margin-top:6px;font-size:28px;font-weight:700;background:var(--r);color:#fff;padding:4px 14px;width:max-content;}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;}
+#grain{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 3px);pointer-events:none;}
+#sticker{position:absolute;left:150px;top:520px;width:780px;opacity:0;transform:rotate(-7deg);}
+#sticker .s1{background:#FFE100;color:#111;font-weight:900;font-size:86px;text-align:center;padding:18px 10px 10px;border:8px solid #111;box-shadow:14px 14px 0 #111;}
+#sticker .s2{background:#111;color:#FFE100;font-weight:800;font-size:34px;text-align:center;padding:10px;}
+/* intro */
+#in .half{position:absolute;top:0;width:540px;height:1920px;overflow:hidden;}
+#in .half img{position:absolute;left:-270px;top:0;width:1080px;height:1920px;object-fit:cover;filter:grayscale(.25) contrast(1.1);}
+#inL{left:0;} #inR{left:540px;}
+#inR img{filter:none;}
+#seam{position:absolute;left:532px;top:0;width:16px;height:1920px;background:var(--k);}
+#vs{position:absolute;left:340px;top:760px;width:400px;height:400px;}
+#ttl{position:absolute;left:0;right:0;top:220px;text-align:center;}
+#ttl .a{display:inline-block;font-size:128px;font-weight:900;letter-spacing:-.01em;background:var(--k);padding:10px 26px 18px;transform:scaleX(.84);}
+#ttl .b{display:block;margin:18px auto 0;width:max-content;font-size:44px;font-weight:800;background:var(--r);padding:8px 22px;}
+#inTags .t{position:absolute;top:1560px;font-size:40px;font-weight:900;background:var(--k);padding:8px 16px;text-transform:uppercase;}
+/* outro */
+#out .q{position:absolute;left:0;right:0;font-weight:900;text-align:center;}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="137.2667" data-width="1080" data-height="1920">
+ <div id="vw">
+  <video id="v0" class="clip" src="assets/s00.mp4" muted playsinline data-start="5.0" data-duration="5.74" data-track-index="1"></video>
+<video id="v1" class="clip" src="assets/s01.mp4" muted playsinline data-start="10.74" data-duration="9.43" data-track-index="2"></video>
+<video id="v2" class="clip" src="assets/s02.mp4" muted playsinline data-start="20.17" data-duration="5.184" data-track-index="1"></video>
+<video id="v3" class="clip" src="assets/s03.mp4" muted playsinline data-start="25.354" data-duration="12.65" data-track-index="2"></video>
+<video id="v4" class="clip" src="assets/s04.mp4" muted playsinline data-start="38.004" data-duration="8.114" data-track-index="1"></video>
+<video id="v5" class="clip" src="assets/s05.mp4" muted playsinline data-start="46.118" data-duration="3.19" data-track-index="2"></video>
+<video id="v6" class="clip" src="assets/s06.mp4" muted playsinline data-start="49.308" data-duration="5.486" data-track-index="1"></video>
+<video id="v7" class="clip" src="assets/s07.mp4" muted playsinline data-start="54.794" data-duration="10.03" data-track-index="2"></video>
+<video id="v8" class="clip" src="assets/s08.mp4" muted playsinline data-start="64.824" data-duration="9.6" data-track-index="1"></video>
+<video id="v9" class="clip" src="assets/s09.mp4" muted playsinline data-start="74.425" data-duration="12.62" data-track-index="2"></video>
+<video id="v10" class="clip" src="assets/s10.mp4" muted playsinline data-start="87.045" data-duration="7.681" data-track-index="1"></video>
+<video id="v11" class="clip" src="assets/s11.mp4" muted playsinline data-start="94.726" data-duration="8.3" data-track-index="2"></video>
+<video id="v12" class="clip" src="assets/s12.mp4" muted playsinline data-start="103.026" data-duration="9.747" data-track-index="1"></video>
+<video id="v13" class="clip" src="assets/s13.mp4" muted playsinline data-start="112.772" data-duration="8.69" data-track-index="2"></video>
+<video id="v14" class="clip" src="assets/s14.mp4" muted playsinline data-start="121.462" data-duration="6.872" data-track-index="1"></video>
+<video id="v15" class="clip" src="assets/s15.mp4" muted playsinline data-start="128.334" data-duration="4.914" data-track-index="2"></video>
+<video id="b0" class="clip broll" src="assets/c2.mp4" muted playsinline data-start="71.874" data-duration="2.3" data-track-index="3"></video>
+<video id="b1" class="clip broll" src="assets/c1.mp4" muted playsinline data-start="89.345" data-duration="2.3" data-track-index="4"></video>
+<video id="b2" class="clip broll" src="assets/c3.mp4" muted playsinline data-start="107.126" data-duration="2.6" data-track-index="3"></video>
+<video id="b3" class="clip broll" src="assets/c4.mp4" muted playsinline data-start="123.962" data-duration="2.45" data-track-index="4"></video>
+ </div>
+
+ <!-- dark diagrams -->
+ <div class="ov dk" id="dg2">
+  <div class="h" style="top:330px;font-size:64px;">есть</div><div class="h" style="top:410px;"><span class="cond" style="font-size:130px;">два пути</span></div>
+  <svg viewBox="0 0 1080 1920"><path class="ln p" d="M540 1420 L540 1120 L230 800"/><path class="ln p" d="M540 1120 L850 800"/><circle cx="540" cy="1120" r="16" fill="#fff"/>
+   <circle class="pt" cx="230" cy="800" r="24" fill="var(--r)"/><circle class="pt" cx="850" cy="800" r="24" fill="#888"/></svg>
+  <div class="h" style="top:690px;left:40px;right:auto;width:400px;font-size:54px;">ломать<br><span style="color:var(--r)">систему</span></div>
+  <div class="h" style="top:690px;right:40px;left:auto;width:400px;font-size:54px;color:#999;">раствориться<br>в ней</div>
+ </div>
+ <div class="ov dk" id="dg3">
+  <svg viewBox="0 0 1080 1920"><path class="ln" d="M540 1420 L540 1120 L230 800" style="opacity:.25"/><path class="ln" d="M540 1120 L850 800" style="opacity:.25"/>
+   <path class="ln p" d="M540 1120 L540 560" style="stroke:var(--g);stroke-width:12;"/><circle cx="540" cy="1120" r="16" fill="#fff"/><circle class="pt" cx="540" cy="560" r="30" fill="var(--g)"/></svg>
+  <div class="h" style="top:360px;"><span class="cond" style="font-size:140px;color:var(--g);">третий путь</span></div>
+ </div>
+
+ <div id="cap"></div>
+ <div id="brand">НЕЙРОПОДКАСТ · ТРЕТИЙ ПУТЬ</div>
+ <div class="lt" id="ltH"><span class="n">Собеседник</span><span class="s">теория: человечество = Скайнет</span></div>
+ <div class="lt" id="ltR"><span class="n">Игорь</span><span class="s">третий путь · 20 лет стажа страданий</span></div>
+ <div id="sticker"><div class="s1">БОНГ</div><div class="s2">вырезан цензурой нейросети</div></div>
+
+ <!-- intro -->
+ <div class="ov" id="in" style="opacity:1;">
+  <div class="half" id="inL"><img src="assets/him.jpg"></div>
+  <div class="half" id="inR"><img src="assets/me.jpg"></div>
+  <div id="seam"></div>
+  <svg id="vs" viewBox="0 0 400 400"><polygon points="200,10 240,140 390,120 270,210 360,350 210,280 120,390 140,250 10,200 150,160" fill="#FFE100" stroke="#111" stroke-width="10"/>
+   <text x="200" y="245" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="120" fill="#111">VS</text></svg>
+  <div id="ttl"><span class="a">НЕЙРОПОДКАСТ</span><span class="b">Скайнет против Третьего пути</span></div>
+  <div id="inTags"><span class="t" style="left:40px;">человечество = Скайнет</span><span class="t" style="right:40px;color:var(--g);">третий путь</span></div>
+ </div>
+
+ <!-- outro -->
+ <div class="ov dk" id="out">
+  <div class="q" style="top:600px;"><span class="cond" style="font-size:150px;color:var(--g);">третий путь</span></div>
+  <div class="q" style="top:800px;font-size:40px;letter-spacing:.22em;">QUACUMQUE VIA AD ASTRA</div>
+  <div class="q" style="top:900px;font-size:34px;font-weight:700;color:#bbb;">не ломать · не растворяться · вверх</div>
+  <div class="q" style="top:1560px;font-size:24px;font-weight:600;color:#777;line-height:1.4;padding:0 80px;">Реплики собеседника — фрагменты оригинального видео.<br>Ответы и локации — AI (Seedance 2.5). Некоммерческая пародия.</div>
+ </div>
+
+ <div id="grain"></div>
+ <div id="fl"></div>
+ <audio id="mix" class="clip" data-start="0" data-duration="137.2667" data-track-index="0" src="assets/master.wav" data-volume="1"></audio>
+</div>
+<script>
+ const D={"caps": [[20.49, 21.17, "то есть я"], [21.24, 22.52, "вычислительная <b>ОПЕРАЦИЯ?</b>"], [22.62, 23.39, "отлично."], [23.45, 24.75, "тогда я требую <b>ПРЕМИЮ</b>"], [38.304, 40.514, "вот почему я 20 лет стоял в пробке"], [40.734, 41.384, "я думал —"], [41.474, 42.384, "это <b>ИПОТЕКА</b>"], [42.574, 44.334, "а это, оказывается,"], [44.374, 45.574, "равновесие <b>НЭША</b>"], [49.598, 50.238, "я читал."], [50.368, 51.068, "два раза."], [51.338, 53.048, "богатым стал только <b>ПАПА</b>"], [65.114, 65.824, "нейрон,"], [65.924, 68.364, "который не понимает, зачем он работает…"], [68.774, 70.494, "это я на <b>ПЛАНЁРКЕ</b> в понедельник"], [70.774, 71.594, "20 лет."], [71.954, 73.984, "в тесном <b>САТАНИСТСКОМ</b> пространстве"], [87.355, 87.815, "смотри."], [89.385, 90.475, "ломать систему —"], [90.595, 91.705, "или раствориться в ней"], [92.085, 93.105, "но оба пути —"], [93.155, 94.285, "внутри <b>СКАЙНЕТА</b>"], [105.076, 105.876, "не ломать."], [106.016, 107.046, "не растворяться."], [107.176, 107.836, "<b>ВВЕРХ</b>"], [107.966, 109.806, "нейрон, который понял, что он нейрон, —"], [109.836, 110.746, "уже не совсем"], [110.906, 112.126, "<b>НЕЙРОН</b>"], [121.772, 122.792, "а бессмертие —"], [122.872, 123.902, "это не раскрутка"], [124.032, 124.912, "это <b>КЕШБЭК</b>"], [125.032, 126.502, "за все годы страданий"], [126.962, 127.852, "с <b>ПРОЦЕНТАМИ</b>"], [128.644, 130.864, "ад астра, друзья"], [130.934, 132.264, "<b>БОНГ</b> передай"]], "diag": [[87.845, 89.345, "dg2"], [103.326, 105.026, "dg3"]], "cuts": [5.0, 10.74, 20.17, 25.354, 38.004, 46.118, 49.308, 54.794, 64.824, 74.425, 87.045, 94.726, 103.026, 112.772, 121.462, 128.334], "segs": [{"kind": "H", "id": 1, "t": 5.0, "d": 5.74}, {"kind": "H", "id": 1, "t": 10.74, "d": 9.43}, {"kind": "R", "id": 1, "t": 20.17, "d": 5.184}, {"kind": "H", "id": 3, "t": 25.354, "d": 12.65}, {"kind": "R", "id": 2, "t": 38.004, "d": 8.114}, {"kind": "H", "id": 4, "t": 46.118, "d": 3.19}, {"kind": "R", "id": 3, "t": 49.308, "d": 5.486}, {"kind": "H", "id": 5, "t": 54.794, "d": 10.03}, {"kind": "R", "id": 4, "t": 64.824, "d": 9.6}, {"kind": "H", "id": 6, "t": 74.425, "d": 12.62}, {"kind": "R", "id": 5, "t": 87.045, "d": 7.681}, {"kind": "H", "id": 7, "t": 94.726, "d": 8.3}, {"kind": "R", "id": 6, "t": 103.026, "d": 9.747}, {"kind": "H", "id": 8, "t": 112.772, "d": 8.69}, {"kind": "R", "id": 7, "t": 121.462, "d": 6.872}, {"kind": "R", "id": 8, "t": 128.334, "d": 4.914}]};
+ window.__timelines = window.__timelines || {};
+ const tl = gsap.timeline({ paused: true });
+ const F = (sel, from, to, at) => tl.fromTo(sel, from, Object.assign({immediateRender:false}, to), at);
+ const show = (sel,a,b,fi=.1,fo=.1)=>{F(sel,{opacity:0},{opacity:1,duration:fi},a);F(sel,{opacity:1},{opacity:0,duration:fo},b-fo);};
+
+ // INTRO
+ F('#inL img',{scale:1.15,x:-40},{scale:1.0,x:0,duration:5.0,ease:'none'},0);
+ F('#inR img',{scale:1.15,x:40},{scale:1.0,x:0,duration:5.0,ease:'none'},0);
+ F('#inL',{x:-560},{x:0,duration:.45,ease:'power3.out'},0.2);
+ F('#inR',{x:560},{x:0,duration:.45,ease:'power3.out'},0.2);
+ F('#ttl .a',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.35,ease:'power4.in'},1.2);
+ F('#ttl .b',{opacity:0,y:-30},{opacity:1,y:0,duration:.3},1.8);
+ F('#vs',{opacity:0,scale:0,rotation:-200},{opacity:1,scale:1,rotation:0,duration:.45,ease:'back.out(2.5)'},3.0);
+ F('#vs',{scale:1},{scale:1.08,duration:.12,yoyo:true,repeat:5},3.5);
+ F('#inTags .t',{opacity:0,y:40},{opacity:1,y:0,duration:.25,stagger:.25},2.2);
+ F('#in',{opacity:1},{opacity:0,duration:.2},5.0-.2);
+ F('#fl',{opacity:.9},{opacity:0,duration:.2},1.2);
+
+ // brand + lower thirds
+ F('#brand',{opacity:0},{opacity:1,duration:.4},5.0+.3);
+ F('#brand',{opacity:1},{opacity:0,duration:.3},137.2667-4.0);
+ show('#ltH',5.0+.6,5.0+4.2,.2,.2); F('#ltH',{x:-500},{x:0,duration:.35,ease:'power3.out'},5.0+.6);
+ show('#ltR',20.17+.4,20.17+3.6,.2,.2); F('#ltR',{x:-500},{x:0,duration:.35,ease:'power3.out'},20.17+.4);
+
+ // cuts: punch-in + flash on every switch
+ D.segs.forEach((s,k)=>{ if(k===0) return; F('#fl',{opacity:s.kind==='R'?.55:.3},{opacity:0,duration:.14},s.t);
+   F('#vw',{scale:1.06},{scale:1,duration:.3,ease:'power2.out'},s.t); });
+ // slow push on Igor segments
+ D.segs.filter(s=>s.kind==='R').forEach(s=>F('#vw',{scale:1},{scale:1.05,duration:s.d-.3,ease:'none'},s.t+.3));
+
+ // diagrams
+ D.diag.forEach(([a,b,id])=>{ show('#'+id,a,b,.08,.08);
+   document.querySelectorAll('#'+id+' .p').forEach(el=>{const L=el.getTotalLength();el.style.strokeDasharray=L;});
+   F('#'+id+' .p',{strokeDashoffset:(i,el)=>el.getTotalLength()},{strokeDashoffset:0,duration:.45,stagger:.25,ease:'power2.out'},a+.05);
+   F('#'+id+' .pt',{scale:0,transformOrigin:'center'},{scale:1,duration:.25,stagger:.25,ease:'back.out(3)'},a+.3);
+ });
+
+ // captions (Igor only; his clips have burned-in captions)
+ const cap=document.getElementById('cap');
+ D.caps.forEach(([a,b,h])=>{ tl.call(()=>{cap.innerHTML=h;},null,a);
+   F('#cap',{opacity:0,y:18,scale:.96},{opacity:1,y:0,scale:1,duration:.12},a);
+   F('#cap',{opacity:1},{opacity:0,duration:.06},b); });
+
+ // bong sticker
+ F('#sticker',{opacity:0,scale:2.5,rotation:20},{opacity:1,scale:1,rotation:-7,duration:.25,ease:'back.out(2)'},128.334+2.55);
+ F('#sticker',{opacity:1},{opacity:0,duration:.15},133.248-.1);
+ F('#sticker',{x:-6},{x:6,duration:.06,repeat:9,yoyo:true},128.334+2.8);
+
+ // OUTRO
+ show('#out',137.2667-4.0,137.2667+.2,.3,.01);
+ F('#out .q',{opacity:0,y:30},{opacity:1,y:0,duration:.4,stagger:.25},137.2667-4.0+.2);
+ tl.set({},{},137.2667);
+ window.__timelines["main"] = tl;
+</script>
+</body></html>
