@@ -8,7 +8,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
 V = f'{ROOT}/raw/v6'; VID = f'{V}/vid'; VID5 = f'{ROOT}/raw/v5/vid'
 A = f'{ROOT}/comp6/assets'; os.makedirs(A, exist_ok=True)
-SR = 48000; FPS = 30; INTRO = 0.0; OUTRO = 10.5; GAP = 0.0
+SR = 48000; FPS = 30; INTRO = 0.0; OUTRO = 12.42; GAP = 0.0
 
 def run(*a): subprocess.run(a, check=True)
 def dur(p): w = wave.open(p); return w.getnframes() / w.getframerate()
@@ -153,10 +153,10 @@ for key in ORDER:
     t += d + GAP
 TOTAL = float(np.ceil((t - GAP + OUTRO) * FPS) / FPS)
 # финал v6d: затяжка (правильный хват) -> выдох вверх -> дым превращается в галактику (Higgsfield grok_video_v15, кроп 16:9 -> 9:16)
-FIN_A = 5.0
+FIN_A = 4.42  # затяжка 0.98→5.4; кадр 5.4 = стартовый кадр морфинга Veo -> склейка встык
 cut(srcpath('inhale2'), 0.98, FIN_A, f'{A}/_fa.mp4')
-run('ffmpeg', '-v', 'error', '-y', '-i', f'{VID}/galaxy.mp4', '-t', str(OUTRO - FIN_A + 0.5), '-vf', 'crop=405:720:(iw-405)/2:0,scale=1080:1920:flags=lanczos,fps=30,setsar=1', '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', f'{A}/_fg.mp4')
-run('ffmpeg', '-v', 'error', '-y', '-i', f'{A}/_fa.mp4', '-i', f'{A}/_fg.mp4', '-filter_complex', '[0:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p,settb=AVTB[a];[1:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p,settb=AVTB[b];[a][b]xfade=transition=fade:duration=0.5:offset=' + str(FIN_A - 0.5) + '[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', f'{A}/outro.mp4')
+cut(srcpath('morph'), 0.0, OUTRO - FIN_A, f'{A}/_fm.mp4')  # Veo 3.1 Lite start/end frame: дым -> галактика -> корабли
+run('ffmpeg', '-v', 'error', '-y', '-i', f'{A}/_fa.mp4', '-i', f'{A}/_fm.mp4', '-filter_complex', '[0:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p[a];[1:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p[b];[a][b]concat=n=2:v=1:a=0[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', f'{A}/outro.mp4')
 
 # --- audio --------------------------------------------------------------------
 N = int(TOTAL * SR); voice = np.zeros((N, 2)); sfx = np.zeros((N, 2))
@@ -243,8 +243,8 @@ put(sfx, sf('clock', 0, 2.2, .3), kw('g3', 'инженерная') + .1, .3)
 put(sfx, sf('pig', 0, 0.6), kw('h6', 'свиньи') + .45, .5)
 put(sfx, sf('trombone', 0, 3.6, .8), S['g6']['t'] + S['g6']['d'] - .4, .4)
 put(sfx, sf('bonk'), kw('h7', 'передай') + .45, .35)
-put(sfx, sf('whoosh'), TOTAL - OUTRO + FIN_A - 0.9, .3)
-put(sfx, sf('boom'), TOTAL - OUTRO + FIN_A - 0.2, .5)
+put(sfx, sf('whoosh'), TOTAL - OUTRO + FIN_A + 1.6, .3)
+put(sfx, sf('boom'), TOTAL - OUTRO + FIN_A + 3.0, .5)
 mix = voice + mus + sfx * .8
 g = -14.0 - lufs(mix); mix *= 10 ** (g / 20)
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
