@@ -78,6 +78,8 @@ def mark(s):
 
 def vsrc(key):
     ca = f'{V}/ca_{key}.wav'
+    if key[0] == 'h' and have(f'ls_{key}'):  # липсинк HeyGen под чистую озвучку клона -> голос = TTS
+        return f'{V}/{key}.wav', -40
     if key[0] == 'h' and have(key):
         if not os.path.exists(ca): run('ffmpeg', '-v', 'error', '-y', '-i', f'{VID}/{key}.mp4', '-vn', '-ac', '1', '-ar', '48000', ca)
         return ca, -35
@@ -85,7 +87,7 @@ def vsrc(key):
 
 def lead(key):
     p, th = vsrc(key)
-    return max(0.0, round(speech_spans(p, th)[0][0] - 0.12, 3)) if p.endswith(f'ca_{key}.wav') else 0.0
+    return max(0.0, round(speech_spans(p, th)[0][0] - 0.12, 3)) if key[0] == 'h' else 0.0
 
 def timed_caps(key, t0):
     t0 = t0 - lead(key)
@@ -134,11 +136,11 @@ t = INTRO; segs, vis, caps, mgs = [], [], [], []
 for key in ORDER:
     p, th = vsrc(key)
     L0 = lead(key)
-    d = (min(dur(p), speech_spans(p, th)[-1][1] + 0.3) - L0 if p.endswith(f'ca_{key}.wav') else dur(p)) + TAIL.get(key, 0.0)
+    d = (min(dur(p), speech_spans(p, th)[-1][1] + 0.3) - L0 if key[0] == 'h' else dur(p)) + TAIL.get(key, 0.0)
     segs.append(dict(key=key, who='I' if key[0] == 'h' else 'G', t=round(t, 3), d=round(d, 3)))
     caps += [c + ['i' if key[0] == 'h' else 'g'] for c in timed_caps(key, t)]
     if key[0] == 'h':
-        f = f'{key}.mp4'; src = srcpath(key); off = L0
+        f = f'{key}.mp4'; src = srcpath(f'ls_{key}') if have(f'ls_{key}') else srcpath(key); off = L0
         cut(src, off, d, f'{A}/{f}'); vis.append(dict(t=round(t, 3), d=round(d, 3), file=f, kind='studio', off=off))
     else:
         tt = t
@@ -170,7 +172,7 @@ def lufs(x):
 def gain_to(x, db):
     r = np.sqrt(np.mean(x[np.abs(x).max(1) > 0.01] ** 2) + 1e-12); return 10 ** ((db - 20 * np.log10(r)) / 20)
 # общая «подкастная» цепочка для обоих голосов: HPF, de-mud, presence, компрессия, одна и та же комната
-CHAIN = 'highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4000:t=q:w=1:g=2.5,acompressor=threshold=-22dB:ratio=3:attack=8:release=140:makeup=3,aecho=0.9:0.55:19|31:0.10|0.06,alimiter=limit=0.5:attack=1:release=30:level=disabled'
+CHAIN = 'highpass=f=80,equalizer=f=300:t=q:w=1.2:g=-3,equalizer=f=4000:t=q:w=1:g=2.5,acompressor=threshold=-20dB:ratio=2:attack=10:release=150:makeup=2,alimiter=limit=0.5:attack=1:release=30:level=disabled'
 for s in segs:
     p, _ = vsrc(s['key']); L0 = lead(s['key']) if s['who'] == 'I' else 0.0
     x = load(p, CHAIN)[int(L0 * SR):int((L0 + s['d']) * SR)]; put(voice, x, s['t'], 10 ** ((-19.0 - lufs(x)) / 20))
