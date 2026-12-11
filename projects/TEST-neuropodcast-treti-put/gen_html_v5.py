@@ -27,7 +27,7 @@ MG = {
    <path class="ln p" d="M140 700 C 400 700, 400 1300, 540 1300 C 680 1300, 680 700, 940 700"/>
    <path class="ln p" d="M140 1500 H940" style="stroke:#666"/><path class="ln p r" d="M540 700 V1500"/>
    <g class="cars"></g></svg><div class="lb" style="left:560px;top:1080px;color:var(--r)">новая дорога</div>
-   <div class="lb" style="left:580px;top:1420px;color:#aaa">все стоят дольше</div>''',
+   <div class="lb" style="left:560px;top:1420px;color:#aaa">все стоят дольше</div>''',
  'neuron': '''<div class="mt">метауровень</div><svg viewBox="0 0 1080 1920"><g class="net"></g>
    <circle class="ln p g" cx="540" cy="1100" r="330"/><circle class="pt" cx="540" cy="1100" r="22" fill="var(--g)"/></svg>
    <div class="lb" style="left:0;right:0;text-align:center;top:1480px;color:var(--g)">элемент видит систему</div>''',
@@ -56,11 +56,11 @@ svg{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;
 .ln{{fill:none;stroke:var(--w);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;}} .ln.g{{stroke:var(--g);stroke-width:9;}} .ln.r{{stroke:var(--r);}}
 .mt{{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:96px;text-transform:uppercase;transform:scaleX(.84);}}
 .lb{{position:absolute;font-weight:800;font-size:44px;}}
-#cap{{position:absolute;left:46px;right:46px;top:1300px;text-align:center;font-weight:800;font-size:48px;line-height:1.28;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.9),0 0 2px #000;}}
+#cap{{position:absolute;left:46px;right:46px;top:1600px;text-align:center;font-weight:800;font-size:48px;line-height:1.28;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.9),0 0 2px #000;}}
 #cap b{{display:inline-block;background:var(--r);color:#fff;font-weight:900;font-size:66px;padding:0 16px 6px;margin:4px 0;transform:scaleX(.88);text-shadow:none;}}
-#cap.low{{top:1640px;}} #who.low{{top:1575px;}}
+#cap.low{{top:1600px;}} #who.low{{top:1535px;}}
 #cap.G b{{background:var(--w);color:var(--k);}}
-#who{{position:absolute;left:0;right:0;top:1230px;text-align:center;opacity:0;}}
+#who{{position:absolute;left:0;right:0;top:1535px;text-align:center;opacity:0;}}
 #who span{{display:inline-block;font-weight:900;font-size:26px;letter-spacing:.2em;padding:6px 14px;}}
 #brand{{position:absolute;left:44px;top:60px;font-weight:900;font-size:26px;letter-spacing:.12em;padding:8px 14px;background:rgba(0,0,0,.55);border-left:6px solid var(--g);opacity:0;}}
 #rec{{position:absolute;right:48px;top:66px;font-weight:800;font-size:26px;color:var(--r);opacity:0;}}
