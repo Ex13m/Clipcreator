@@ -42,3 +42,10 @@ v6 lip-sync fix (11. 12.): голос ведущего в Seedance-клипах 
 - По фидбеку: MG-диаграммы убраны (оператор сделает в Remotion → docs/MG_SLOTS_remotion.md), SVG-ракета убрана, кальян оставлен.
 - Новые Seedance-кадры курения: inhale `5e506f6eb3225d45805c13275e8e0e0d` (затяжка+облако, в g3), exhale `d14fe717e3ba5b1ea083ec9260121b60` (выдох в профиль + передаёт шланг, аутро). Аутро 4.7 с, карта с 2.6 с.
 - Голос/мастеринг утверждён → скилл `.claude/skills/igor-avatar-voice`.
+
+## v6d (11. 12. 2026)
+- SFX: синтез заменён библиотекой (raw/sfx): Epidemic Sound (через Higgsfield) — свинья, грустный тромбон, slide whistle, bonk; HeyGen SFX — касса, whoosh, bloop, часы, boom. Хосты pdn.epidemicsound.com и d8j0ntlcm91z4.cloudfront.net добавлены в окружение.
+- Прыщ на кадыке (h1, Seedance) — ретушь: трекинг matchTemplate + cv2.inpaint с перьевой маской (ls_h1_orig.mp4 — исходник).
+- Затяжка: старый inhale (хват «щепоткой», выдох с мундштуком у рта) убран; новый `da6b022705d658f4984be4d55cfee21b` (кулак, мундштук от рта, потом выдох) → финал. В g3 — выдох в профиль.
+- Финал: «Летим на звёзды. … Передай.» (новая TTS, пауза +0.7 с, lipsync `6067816b55834e2ca5b6cc3468d890d3`) → затяжка → дым → галактика с вспышками кораблей (Higgsfield grok_video_v15 job 8b48e632-4606-4d45-ba2a-fc9f263f5bfe, 16:9 → кроп 9:16) → карта.
+- HeyGen-кредиты на 11. 12.: 117/1000 — Seedance не проходит (reset 19.05.2027). Higgsfield 324 → ~297.

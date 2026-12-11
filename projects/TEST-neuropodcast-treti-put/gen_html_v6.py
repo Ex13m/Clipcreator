@@ -150,7 +150,7 @@ svg{{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;
    const cs=D.caps.filter(c=>c[0]>=s.t-.05&&c[0]<s.t+s.d); if(!cs.length) return; const a=cs[0][0], b=cs[cs.length-1][1];
    F('#who',{{opacity:0}},{{opacity:1,duration:.12}},a); F('#who',{{opacity:1}},{{opacity:0,duration:.1}},Math.min(b,s.t+s.d)-.05); }});
  // финал
- show('#end',{T}-{O}+2.6,{T}+.3,.4,.01); F('#end .q',{{y:30,opacity:0}},{{y:0,opacity:1,duration:.4,stagger:.25}},{T}-{O}+2.8);
+ show('#end',{T}-{O}+7.6,{T}+.3,.4,.01); F('#end .q',{{y:30,opacity:0}},{{y:0,opacity:1,duration:.4,stagger:.25}},{T}-{O}+7.8);
  tl.set({{}},{{}},{T});
  window.__timelines["main"] = tl;
 </script>

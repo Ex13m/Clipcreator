@@ -8,7 +8,7 @@ import numpy as np
 ROOT = os.path.dirname(os.path.abspath(__file__))
 V = f'{ROOT}/raw/v6'; VID = f'{V}/vid'; VID5 = f'{ROOT}/raw/v5/vid'
 A = f'{ROOT}/comp6/assets'; os.makedirs(A, exist_ok=True)
-SR = 48000; FPS = 30; INTRO = 0.0; OUTRO = 4.7; GAP = 0.0
+SR = 48000; FPS = 30; INTRO = 0.0; OUTRO = 10.5; GAP = 0.0
 
 def run(*a): subprocess.run(a, check=True)
 def dur(p): w = wave.open(p); return w.getnframes() / w.getframerate()
@@ -22,7 +22,7 @@ TXT = {
  'h4': 'И никто никого не заставляет.',
  'h5': 'Гордиться не тем, что у тебя есть. А тем, что ты создал.',
  'h6': 'Человек тем и отличается от свиньи, что иногда отрывает голову от корыта и смотрит на небо.',
- 'h7': 'На звёзды. Передай.',
+ 'h7': 'Летим на звёзды. Передай.',
  'g1': 'Точнее — замкнутая система с нулевой суммой. Пока энергия и пространство конечны, любая политика сводится к перераспределению. История цивилизаций — по сути, бухгалтерия одной комнаты.',
  'g2': 'Вы меняете не идеологию, а размерность задачи. Левые и правые спорят, как делить пирог. Вы предлагаете печь новый. В теории игр это переход к положительной сумме — стратегия, где выигрыш не требует чьего-то проигрыша.',
  'g3': 'Три фундаментальных ограничения. Пространство — шкала Кардашёва: от планеты к звезде. Разум — когнитивная аугментация, искусственный интеллект как экзоскелет мышления. Время — старение как инженерная задача: когда наука продлевает жизнь быстрее, чем идут годы.',
@@ -38,7 +38,7 @@ ORDER = ['h1', 'g1', 'h2', 'g2', 'h3', 'g3', 'h4', 'g4', 'h5', 'g5', 'h6', 'g6',
 GVIS = {  # v6c: MG-диаграммы убраны (оператор сделает в Remotion), вместо них живые кадры + курение
  'g1': [(.45, 'sil_talk', 0.3), (.55, 'office', 0.4)],
  'g2': [(.45, 'sil_side', 0.3), (.55, 'roof', 0.4)],
- 'g3': [(.40, 'bong', 0.3), (.30, 'inhale', 0.0), (.30, 'lift', 0.4)],
+ 'g3': [(.40, 'bong', 0.3), (.30, 'exhale', 0.3), (.30, 'lift', 0.4)],
  'g4': [(.40, 'sil_talk', 4.0), (.60, 'listen', 0.4)],
  'g5': [(.45, 'sil_side', 4.0), (.55, 'ecu', 0.4)],
  'g6': [(1.0, 'sil_drop', 0.2)],
@@ -152,9 +152,11 @@ for key in ORDER:
             tt += dd
     t += d + GAP
 TOTAL = float(np.ceil((t - GAP + OUTRO) * FPS) / FPS)
-# финал: выдох и передача шланга кальяна («Передай»)
-for nm, ss, d, f in [('exhale' if have('exhale') else 'bong', 0.3 if have('exhale') else 5.0, OUTRO, 'outro.mp4')]:
-    cut(srcpath(nm), ss, d, f'{A}/{f}')
+# финал v6d: затяжка (правильный хват) -> выдох вверх -> дым превращается в галактику (Higgsfield grok_video_v15, кроп 16:9 -> 9:16)
+FIN_A = 5.0
+cut(srcpath('inhale2'), 0.98, FIN_A, f'{A}/_fa.mp4')
+run('ffmpeg', '-v', 'error', '-y', '-i', f'{VID}/galaxy.mp4', '-t', str(OUTRO - FIN_A + 0.5), '-vf', 'crop=405:720:(iw-405)/2:0,scale=1080:1920:flags=lanczos,fps=30,setsar=1', '-an', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', f'{A}/_fg.mp4')
+run('ffmpeg', '-v', 'error', '-y', '-i', f'{A}/_fa.mp4', '-i', f'{A}/_fg.mp4', '-filter_complex', '[0:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p,settb=AVTB[a];[1:v]scale=1080:1920,fps=30,setsar=1,format=yuv420p,settb=AVTB[b];[a][b]xfade=transition=fade:duration=0.5:offset=' + str(FIN_A - 0.5) + '[v]', '-map', '[v]', '-c:v', 'libx264', '-crf', '16', '-preset', 'veryfast', f'{A}/outro.mp4')
 
 # --- audio --------------------------------------------------------------------
 N = int(TOTAL * SR); voice = np.zeros((N, 2)); sfx = np.zeros((N, 2))
@@ -227,15 +229,22 @@ def trombone():
         out.append(x * np.minimum(1, q * 30) * np.minimum(1, (d - q) * 12))
     return st(np.concatenate(out))
 for mg in mgs: put(sfx, whoosh(), mg['t'] - .2, .4)
-put(sfx, kaching(), kw('g1', 'бухгалтерия') + .9, .35)
-put(sfx, whistle(), kw('h2', 'Вверх') + .55, .25)
-put(sfx, rocket(), kw('g3', 'Кардашёва') + .3, .3)
-put(sfx, beep(), kw('g3', 'экзоскелет') + .3, .3)
-put(sfx, tick(), kw('g3', 'инженерная') + .2, .35)
-put(sfx, oink(), kw('h6', 'свиньи') + .45, .35)
-put(sfx, trombone(), S['g6']['t'] + S['g6']['d'] - .6, .35)
-put(sfx, bonk(), kw('h7', 'передай') + .45, .33)
-put(sfx, hit(), TOTAL - OUTRO, .4)
+# SFX v6d: библиотечные (raw/sfx: Epidemic Sound + HeyGen SFX) вместо синтеза
+def sf(name, a=0.0, b=None, fade=0.05, peak=0.6):
+    x = load(f'{ROOT}/raw/sfx/{name}.mp3')[int(a * SR):(int(b * SR) if b else None)]
+    f = int(fade * SR)
+    if f: x[-f:] *= np.linspace(1, 0, f)[:, None]
+    return x * (peak / max(np.abs(x).max(), 1e-9))
+put(sfx, sf('kassa'), kw('g1', 'бухгалтерия') + .9, .45)
+put(sfx, sf('whistle'), kw('h2', 'Вверх') + .5, .35)
+put(sfx, sf('whoosh'), kw('g3', 'Кардашёва') + .2, .35)
+put(sfx, sf('bloop'), kw('g3', 'экзоскелет') + .3, .3)
+put(sfx, sf('clock', 0, 2.2, .3), kw('g3', 'инженерная') + .1, .3)
+put(sfx, sf('pig', 0, 0.6), kw('h6', 'свиньи') + .45, .5)
+put(sfx, sf('trombone', 0, 3.6, .8), S['g6']['t'] + S['g6']['d'] - .4, .4)
+put(sfx, sf('bonk'), kw('h7', 'передай') + .45, .35)
+put(sfx, sf('whoosh'), TOTAL - OUTRO + FIN_A - 0.9, .3)
+put(sfx, sf('boom'), TOTAL - OUTRO + FIN_A - 0.2, .5)
 mix = voice + mus + sfx * .8
 g = -14.0 - lufs(mix); mix *= 10 ** (g / 20)
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
